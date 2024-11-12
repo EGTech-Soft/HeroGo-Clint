@@ -9,6 +9,7 @@ import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/domain/enum/centralize_login_enum.dart';
 import 'package:sixam_mart/features/auth/screens/new_user_setup_screen.dart';
+import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/features/auth/widgets/sign_in/manual_login_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/sign_in/otp_login_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/social_login_widget.dart';
@@ -75,6 +76,7 @@ class _SignInViewState extends State<SignInView> {
       });
     }
   }
+
 
   @override
   Widget build(BuildContext context) {

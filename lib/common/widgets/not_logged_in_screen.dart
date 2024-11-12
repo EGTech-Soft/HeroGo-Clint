@@ -18,7 +18,7 @@ class NotLoggedInScreen extends StatelessWidget {
     return SingleChildScrollView(
       child: FooterView(
         child: Center(
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: <Widget>[
 
             Image.asset(
               Images.guest,
@@ -46,7 +46,8 @@ class NotLoggedInScreen extends StatelessWidget {
               child: CustomButton(buttonText: 'login'.tr, height: 40, onPressed: () async {
 
                 if(!ResponsiveHelper.isDesktop(context)) {
-                  await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
+                  print(Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute)));
+                  print("asa");
                 }else{
                   Get.dialog(const Center(child: AuthDialogWidget(exitFromApp: false, backFromThis: true)),barrierDismissible: false).then((value) => callBack(true));
                 }
