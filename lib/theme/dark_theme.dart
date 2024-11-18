@@ -4,7 +4,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 ThemeData dark({Color color = const Color(0xffff0000)}) => ThemeData(
   fontFamily: AppConstants.fontFamily,
   primaryColor: color,
-  secondaryHeaderColor: const Color(0xFFCA4848),
+  secondaryHeaderColor: const Color(0xFFE87C7C),
   disabledColor: const Color(0xffa2a7ad),
   brightness: Brightness.dark,
   hintColor: const Color(0xFFbebebe),
@@ -12,7 +12,8 @@ ThemeData dark({Color color = const Color(0xffff0000)}) => ThemeData(
   shadowColor: Colors.white.withOpacity(0.03),
   textTheme: const TextTheme(bodyMedium: TextStyle(color: Colors.white70)),
   textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: color)),
-  colorScheme: ColorScheme.dark(primary: color, secondary: color).copyWith(surface: const Color(0xFF191A26)).copyWith(error: const Color(0xFFdd3135)),
+  colorScheme: ColorScheme.dark(primary: color, secondary: color).copyWith(surface: const Color(
+      0xFF838385)).copyWith(error: const Color(0xFFdd3135)),
   popupMenuTheme: const PopupMenuThemeData(color: Color(0xFF29292D), surfaceTintColor: Color(0xFF29292D)),
   dialogTheme: const DialogTheme(surfaceTintColor: Colors.white10),
   floatingActionButtonTheme: FloatingActionButtonThemeData(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(500))),

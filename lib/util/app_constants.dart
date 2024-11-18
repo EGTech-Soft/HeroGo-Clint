@@ -10,10 +10,10 @@ class AppConstants {
   static const String fontFamily = 'Roboto';
   static const bool payInWevView = false;
   static const int balanceInputLen = 10;
-  static const String webHostedUrl = 'https://mrtayer.com';
+  static const String webHostedUrl = 'https://tayar.visions-tech.net';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'https://mrtayer.com';
+  static const String baseUrl = 'https://tayar.visions-tech.net';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';

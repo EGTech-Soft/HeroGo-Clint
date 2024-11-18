@@ -245,7 +245,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                           Row(children: [
                             Expanded(child: CustomTextField(
                               labelText: 'first_name'.tr,
-                              titleText: 'ex_jhon'.tr,
+                              // titleText: 'ex_jhon'.tr,
                               controller: _fNameController,
                               capitalization: TextCapitalization.words,
                               inputType: TextInputType.name,
@@ -260,7 +260,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
                             Expanded(child: CustomTextField(
                               labelText: 'last_name'.tr,
-                              titleText: 'ex_doe'.tr,
+                              // titleText: 'ex_doe'.tr,
                               controller: _lNameController,
                               capitalization: TextCapitalization.words,
                               inputType: TextInputType.name,
