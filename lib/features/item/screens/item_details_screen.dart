@@ -252,7 +252,8 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                           Text(
                             PriceConverter.convertPrice(itemController.cartIndex != -1
                                 ? _getItemDetailsDiscountPrice(cart: Get.find<CartController>().cartList[itemController.cartIndex])
-                                : priceWithAddons), textDirection: TextDirection.ltr,
+                                : priceWithAddons),
+                            // textDirection: TextDirection.ltr,
                             style:robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge),
                           ),
                         ]),

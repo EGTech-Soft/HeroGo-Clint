@@ -165,7 +165,8 @@ class ItemCard extends StatelessWidget {
                                 style: robotoMedium.copyWith(
                                   fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                                   decoration: TextDecoration.lineThrough,
-                                ), textDirection: TextDirection.ltr,
+                                ),
+                                // textDirection: TextDirection.ltr,
                               ) : const SizedBox(),
                               // SizedBox(height: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
@@ -174,7 +175,8 @@ class ItemCard extends StatelessWidget {
                                   Get.find<ItemController>().getStartingPrice(item), discount: discount,
                                   discountType: discountType,
                                 ),
-                                textDirection: TextDirection.ltr, style: robotoMedium,
+                                // textDirection: TextDirection.ltr,
+                                style: robotoMedium,
                               ),
 
                               const SizedBox(height: Dimensions.paddingSizeExtraSmall),

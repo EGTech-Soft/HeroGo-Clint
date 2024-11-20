@@ -30,7 +30,8 @@ class HistoryItemWidget extends StatelessWidget {
                 Text(data![index].transactionType == 'order_place' || data![index].transactionType == 'partial_payment'
                     ? '- ${PriceConverter.convertPrice(data![index].debit! + data![index].adminBonus!)}'
                     : '+ ${PriceConverter.convertPrice(data![index].credit! + data![index].adminBonus!)}',
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
+                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis,
+                  // textDirection: TextDirection.ltr,
                 ),
               ]) : Row(children: [
             

@@ -102,27 +102,34 @@ class OrderCalculationWidget extends StatelessWidget {
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('delivery_fee'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text(
-                        '(+) ${order.deliveryCharge}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
+                        '(+) ${order.deliveryCharge}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                        // textDirection: TextDirection.ltr,
                       ),
                     ]),
                     const SizedBox(height: 10),
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                         Text('delivery_man_tips'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                        Text('(+) ${order.dmTips}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                        Text('(+) ${order.dmTips}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            // textDirection: TextDirection.ltr
+                        ),
                     ]),
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                      Text('(+) ${PriceConverter.convertPrice(order.additionalCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                      Text('(+) ${PriceConverter.convertPrice(order.additionalCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                          // textDirection: TextDirection.ltr
+                      ),
                     ]) : const SizedBox(),
 
 
                   ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('item_price'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                      Text(PriceConverter.convertPrice(itemsPrice), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                      Text(PriceConverter.convertPrice(itemsPrice), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                          // textDirection: TextDirection.ltr
+                      ),
                     ]),
                     const SizedBox(height: 10),
 
@@ -130,7 +137,9 @@ class OrderCalculationWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('addons'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                        Text('(+) ${PriceConverter.convertPrice(addOns)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                        Text('(+) ${PriceConverter.convertPrice(addOns)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            // textDirection: TextDirection.ltr
+                        ),
                       ],
                     ) : const SizedBox(),
 
@@ -140,14 +149,18 @@ class OrderCalculationWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('${'subtotal'.tr} ${taxIncluded ? 'tax_included'.tr : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                        Text(PriceConverter.convertPrice(subTotal), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                        Text(PriceConverter.convertPrice(subTotal), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            // textDirection: TextDirection.ltr
+                        ),
                       ],
                     ) : const SizedBox(),
                     SizedBox(height: Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? 10 : 0),
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('discount'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                      Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                      Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                          // textDirection: TextDirection.ltr
+                      ),
                     ]),
                     const SizedBox(height: 10),
 
@@ -155,7 +168,8 @@ class OrderCalculationWidget extends StatelessWidget {
                       Text('coupon_discount'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text(
                         '(-) ${PriceConverter.convertPrice(couponDiscount)}',
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                        // textDirection: TextDirection.ltr,
                       ),
                     ]) : const SizedBox(),
                     SizedBox(height: couponDiscount > 0 ? 10 : 0),
@@ -164,20 +178,26 @@ class OrderCalculationWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('referral_discount'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                        Text('(+) ${PriceConverter.convertPrice(referrerBonusAmount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                        Text('(+) ${PriceConverter.convertPrice(referrerBonusAmount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            // textDirection: TextDirection.ltr
+                        ),
                       ],
                     ) : const SizedBox(),
                     SizedBox(height: referrerBonusAmount > 0 ? 10 : 0),
 
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                      Text('(+) ${PriceConverter.convertPrice(order.additionalCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                      Text('(+) ${PriceConverter.convertPrice(order.additionalCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                          // textDirection: TextDirection.ltr
+                      ),
                     ]) : const SizedBox(),
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''} (${order.taxPercentage ?? 0}%)', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                      Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                      Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                          // textDirection: TextDirection.ltr
+                      ),
                     ]),
                     const SizedBox(height: 10),
 
@@ -185,7 +205,9 @@ class OrderCalculationWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('delivery_man_tips'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                        Text('(+) ${PriceConverter.convertPrice(dmTips)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                        Text('(+) ${PriceConverter.convertPrice(dmTips)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            // textDirection: TextDirection.ltr
+                        ),
                       ],
                     ) : const SizedBox(),
                     SizedBox(height: dmTips > 0 ? 10 : 0),
@@ -194,7 +216,9 @@ class OrderCalculationWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('extra_packaging'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                        Text('(+) ${PriceConverter.convertPrice(extraPackagingAmount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                        Text('(+) ${PriceConverter.convertPrice(extraPackagingAmount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            // textDirection: TextDirection.ltr
+                        ),
                       ],
                     ) : const SizedBox(),
                     SizedBox(height: extraPackagingAmount > 0 ? 10 : 0),
@@ -202,7 +226,8 @@ class OrderCalculationWidget extends StatelessWidget {
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('delivery_fee'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       deliveryCharge > 0 ? Text(
-                        '(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
+                        '(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                        // textDirection: TextDirection.ltr,
                       ) : Text('free'.tr, style: robotoRegular.copyWith( fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
                     ]),
 
@@ -238,7 +263,8 @@ class OrderCalculationWidget extends StatelessWidget {
                         fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor,
                       )),
                       Text(
-                        PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+                        PriceConverter.convertPrice(total),
+                        // textDirection: TextDirection.ltr,
                         style: robotoMedium.copyWith(fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
                       ),
                     ]),
@@ -274,7 +300,8 @@ class OrderCalculationWidget extends StatelessWidget {
                   fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor,
                 )),
                 Text(
-                  PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+                  PriceConverter.convertPrice(total),
+                  // textDirection: TextDirection.ltr,
                   style: robotoMedium.copyWith(fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
                 ),
               ]),

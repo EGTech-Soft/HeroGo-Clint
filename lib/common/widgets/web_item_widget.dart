@@ -189,7 +189,8 @@ class WebItemWidget extends StatelessWidget {
                                   children: [
                                     Text(
                                       PriceConverter.convertPrice(item!.price, discount: discount, discountType: discountType),
-                                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall), textDirection: TextDirection.ltr,
+                                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                                      // textDirection: TextDirection.ltr,
                                     ),
                                     SizedBox(width: discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
@@ -199,7 +200,8 @@ class WebItemWidget extends StatelessWidget {
                                         fontSize: Dimensions.fontSizeOverSmall,
                                         color: Theme.of(context).disabledColor,
                                         decoration: TextDecoration.lineThrough,
-                                      ), textDirection: TextDirection.ltr,
+                                      ),
+                                      // textDirection: TextDirection.ltr,
                                     ) : const SizedBox(),
                                   ],
                                 ),

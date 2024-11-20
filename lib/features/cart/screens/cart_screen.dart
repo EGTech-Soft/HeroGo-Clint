@@ -275,7 +275,8 @@ class _CartScreenState extends State<CartScreen> {
                             Text('variations'.tr, style: robotoRegular),
                             Text(
                               '(+) ${PriceConverter.convertPrice(cartController.variationPrice)}',
-                              style: robotoRegular, textDirection: TextDirection.ltr,
+                              style: robotoRegular,
+                              // textDirection: TextDirection.ltr,
                             ),
                           ],
                         ) : const SizedBox(),
@@ -424,7 +425,9 @@ class _CartScreenState extends State<CartScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('variations'.tr, style: robotoRegular),
-                    Text('(+) ${PriceConverter.convertPrice(cartController.variationPrice)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                    Text('(+) ${PriceConverter.convertPrice(cartController.variationPrice)}', style: robotoRegular,
+                        // textDirection: TextDirection.ltr
+                    ),
                   ],
                 ) : const SizedBox(),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -443,7 +446,9 @@ class _CartScreenState extends State<CartScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('addons'.tr, style: robotoRegular),
-                    Text('(+) ${PriceConverter.convertPrice(cartController.addOns)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                    Text('(+) ${PriceConverter.convertPrice(cartController.addOns)}', style: robotoRegular,
+                        // textDirection: TextDirection.ltr
+                    ),
                   ],
                 ) : const SizedBox(),
               ]),
@@ -558,7 +563,8 @@ class CheckoutButton extends StatelessWidget {
 
                     Text(
                       PriceConverter.convertPrice(Get.find<SplashController>().configModel!.freeDeliveryOver! - cartController.subTotal),
-                      style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
+                      style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
+                      // textDirection: TextDirection.ltr,
                     ),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 

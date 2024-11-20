@@ -280,7 +280,8 @@ class _StoreScreenState extends State<StoreScreen> {
                                         ),
                                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                         Text(
-                                          PriceConverter.convertPrice(store.minimumOrder), textDirection: TextDirection.ltr,
+                                          PriceConverter.convertPrice(store.minimumOrder),
+                                          // textDirection: TextDirection.ltr,
                                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall - (scrollingRate * 2), color: Theme.of(context).primaryColor),
                                         ),
                                       ]),

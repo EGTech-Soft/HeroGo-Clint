@@ -195,7 +195,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                       Text('delivery_fee'.tr, style: robotoRegular),
                       Text(
                         parcelController.distance == -1 ? 'calculating'.tr : PriceConverter.convertPrice(charge),
-                        style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
+                        style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                        // textDirection: TextDirection.ltr,
                       ),
                     ]),
                   ]))
@@ -529,7 +530,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('delivery_man_tips'.tr, style: robotoRegular),
-                    Text('(+) ${PriceConverter.convertPrice(dmTips)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                    Text('(+) ${PriceConverter.convertPrice(dmTips)}', style: robotoRegular,
+                        // textDirection: TextDirection.ltr
+                    ),
                   ],
                 ) : const SizedBox.shrink(),
                 SizedBox(height: Get.find<SplashController>().configModel!.additionalChargeStatus! ? Dimensions.paddingSizeSmall : 0),
@@ -538,7 +541,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                   Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
                   Text(
                     '(+) ${PriceConverter.convertPrice(Get.find<SplashController>().configModel!.additionCharge)}',
-                    style: robotoRegular, textDirection: TextDirection.ltr,
+                    style: robotoRegular,
+                    // textDirection: TextDirection.ltr,
                   ),
                 ]) : const SizedBox(),
 

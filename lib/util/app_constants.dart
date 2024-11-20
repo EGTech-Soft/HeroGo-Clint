@@ -4,7 +4,7 @@ import 'package:sixam_mart/features/language/domain/models/language_model.dart';
 import 'package:sixam_mart/util/images.dart';
 
 class AppConstants {
-  static const String appName = 'ِapp_name';
+  static const String appName = 'مستر طاير';
   static const double appVersion = 2.11; ///Flutter Version: 3.24.4
 
   static const String fontFamily = 'Roboto';
