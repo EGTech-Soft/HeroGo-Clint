@@ -187,7 +187,7 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
                 barrierColor: widget.barrierColor,
                 hideSearch: widget.hideSearch!,
                 closeIcon: widget.closeIcon,
-                flagDecoration: widget.flagDecoration,
+                flagDecoration: widget.flagDecoration, hideHeaderText: true, headerAlignment: MainAxisAlignment.center, headerTextStyle: const TextStyle(), topBarPadding: EdgeInsets.zero
               ),
             ),
           ),
@@ -223,7 +223,7 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
             backgroundColor: widget.dialogBackgroundColor,
             barrierColor: widget.barrierColor,
             hideSearch: widget.hideSearch!,
-            closeIcon: widget.closeIcon,
+            closeIcon: widget.closeIcon, hideHeaderText: true, headerAlignment: MainAxisAlignment.center, headerTextStyle: const TextStyle(), topBarPadding: EdgeInsets.zero,
           ),
         ),
       ).then((e) {
