@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' hide Banner;
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/corner_banner/banner.dart';
-import 'package:sixam_mart/common/widgets/corner_banner/positioned_banner.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/util/styles.dart';
+import 'package:tayer/common/widgets/corner_banner/banner.dart';
+import 'package:tayer/common/widgets/corner_banner/positioned_banner.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/util/styles.dart';
 
 /// A [CornerBanner] that displays "Built with" and the Flutter logo, to
 /// let the world know that your product is built with Flutter.

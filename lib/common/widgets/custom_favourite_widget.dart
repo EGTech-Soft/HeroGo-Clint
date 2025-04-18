@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
-import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/features/store/domain/models/store_model.dart';
-import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:tayer/common/widgets/custom_snackbar.dart';
+import 'package:tayer/features/favourite/controllers/favourite_controller.dart';
+import 'package:tayer/features/item/domain/models/item_model.dart';
+import 'package:tayer/features/store/domain/models/store_model.dart';
+import 'package:tayer/helper/auth_helper.dart';
 
 class CustomFavouriteWidget extends StatefulWidget {
   final Store? store;

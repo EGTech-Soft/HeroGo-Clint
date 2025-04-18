@@ -3,13 +3,13 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
-import 'package:sixam_mart/features/home/widgets/views/promo_code_banner_view.dart';
-import 'package:sixam_mart/helper/price_converter.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
+import 'package:tayer/features/coupon/controllers/coupon_controller.dart';
+import 'package:tayer/features/home/widgets/views/promo_code_banner_view.dart';
+import 'package:tayer/helper/price_converter.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/images.dart';
+import 'package:tayer/util/styles.dart';
+import 'package:tayer/common/widgets/custom_snackbar.dart';
 
 class WebCouponBannerViewWidget extends StatefulWidget {
   const WebCouponBannerViewWidget({super.key});

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/controllers/theme_controller.dart';
-import 'package:sixam_mart/util/dimensions.dart';
+import 'package:tayer/common/controllers/theme_controller.dart';
+import 'package:tayer/util/dimensions.dart';
 
 class OnHover extends StatefulWidget {
   final Widget child;

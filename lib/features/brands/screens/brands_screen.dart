@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
-import 'package:sixam_mart/common/widgets/custom_image.dart';
-import 'package:sixam_mart/common/widgets/footer_view.dart';
-import 'package:sixam_mart/common/widgets/menu_drawer.dart';
-import 'package:sixam_mart/common/widgets/web_page_title_widget.dart';
-import 'package:sixam_mart/features/brands/controllers/brands_controller.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/styles.dart';
+import 'package:tayer/common/widgets/custom_app_bar.dart';
+import 'package:tayer/common/widgets/custom_image.dart';
+import 'package:tayer/common/widgets/footer_view.dart';
+import 'package:tayer/common/widgets/menu_drawer.dart';
+import 'package:tayer/common/widgets/web_page_title_widget.dart';
+import 'package:tayer/features/brands/controllers/brands_controller.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/helper/route_helper.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/styles.dart';
 
 class BrandsScreen extends StatefulWidget {
   const BrandsScreen({super.key});

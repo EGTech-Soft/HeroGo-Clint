@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/item/domain/models/basic_medicine_model.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/features/item/domain/models/basic_medicine_model.dart';
 
 class ItemModel {
   int? totalSize;

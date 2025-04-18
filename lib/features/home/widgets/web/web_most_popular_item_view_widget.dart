@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/item/controllers/item_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/features/home/widgets/web/web_special_offer_view_widget.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/common/widgets/title_widget.dart';
-import 'package:sixam_mart/common/widgets/card_design/item_card.dart';
-import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
+import 'package:tayer/features/item/controllers/item_controller.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/features/item/domain/models/item_model.dart';
+import 'package:tayer/features/home/widgets/web/web_special_offer_view_widget.dart';
+import 'package:tayer/helper/route_helper.dart';
+import 'package:tayer/util/app_constants.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/images.dart';
+import 'package:tayer/common/widgets/title_widget.dart';
+import 'package:tayer/common/widgets/card_design/item_card.dart';
+import 'package:tayer/features/home/widgets/web/widgets/arrow_icon_button.dart';
 
 class WebMostPopularItemViewWidget extends StatefulWidget {
   final bool isFood;

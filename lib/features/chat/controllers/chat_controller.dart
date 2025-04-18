@@ -1,17 +1,17 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
-import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/api/api_client.dart';
-import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
-import 'package:sixam_mart/features/chat/domain/models/chat_model.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/features/chat/domain/services/chat_service_interface.dart';
+import 'package:tayer/features/chat/domain/models/conversation_model.dart';
+import 'package:tayer/features/chat/enums/user_type_enum.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/features/profile/controllers/profile_controller.dart';
+import 'package:tayer/api/api_client.dart';
+import 'package:tayer/features/notification/domain/models/notification_body_model.dart';
+import 'package:tayer/features/chat/domain/models/chat_model.dart';
+import 'package:tayer/helper/date_converter.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/common/widgets/custom_snackbar.dart';
+import 'package:tayer/features/chat/domain/services/chat_service_interface.dart';
 
 class ChatController extends GetxController implements GetxService {
   final ChatServiceInterface chatServiceInterface;

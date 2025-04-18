@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
-import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/util/styles.dart';
+import 'package:tayer/common/widgets/custom_asset_image_widget.dart';
+import 'package:tayer/features/profile/controllers/profile_controller.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/util/app_constants.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/images.dart';
+import 'package:tayer/util/styles.dart';
 
 class ReferBottomSheetWidget extends StatelessWidget {
   const ReferBottomSheetWidget({super.key});

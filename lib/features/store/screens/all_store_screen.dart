@@ -1,14 +1,14 @@
-import 'package:sixam_mart/features/store/controllers/store_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
-import 'package:sixam_mart/common/widgets/footer_view.dart';
-import 'package:sixam_mart/common/widgets/item_view.dart';
+import 'package:tayer/features/store/controllers/store_controller.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/util/app_constants.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/common/widgets/custom_app_bar.dart';
+import 'package:tayer/common/widgets/footer_view.dart';
+import 'package:tayer/common/widgets/item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/menu_drawer.dart';
-import 'package:sixam_mart/common/widgets/web_page_title_widget.dart';
+import 'package:tayer/common/widgets/menu_drawer.dart';
+import 'package:tayer/common/widgets/web_page_title_widget.dart';
 
 class AllStoreScreen extends StatefulWidget {
   final bool isPopular;

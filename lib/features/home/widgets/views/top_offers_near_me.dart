@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/card_design/store_card.dart';
-import 'package:sixam_mart/common/widgets/title_widget.dart';
-import 'package:sixam_mart/features/home/widgets/web/web_new_on_view_widget.dart';
-import 'package:sixam_mart/features/store/controllers/store_controller.dart';
-import 'package:sixam_mart/features/store/domain/models/store_model.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
+import 'package:tayer/common/widgets/card_design/store_card.dart';
+import 'package:tayer/common/widgets/title_widget.dart';
+import 'package:tayer/features/home/widgets/web/web_new_on_view_widget.dart';
+import 'package:tayer/features/store/controllers/store_controller.dart';
+import 'package:tayer/features/store/domain/models/store_model.dart';
+import 'package:tayer/helper/route_helper.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/images.dart';
 class TopOffersNearMe extends StatelessWidget {
   const TopOffersNearMe({super.key});
 

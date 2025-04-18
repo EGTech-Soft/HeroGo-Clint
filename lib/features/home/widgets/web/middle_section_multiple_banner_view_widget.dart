@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart/common/widgets/hover/text_hover.dart';
-import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:tayer/common/widgets/hover/text_hover.dart';
+import 'package:tayer/features/item/controllers/campaign_controller.dart';
+import 'package:tayer/helper/route_helper.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/common/widgets/custom_image.dart';
 
 class MiddleSectionMultipleBannerViewWidget extends StatelessWidget {
   const MiddleSectionMultipleBannerViewWidget ({super.key});

@@ -3,15 +3,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/order/controllers/order_controller.dart';
-import 'package:sixam_mart/features/order/domain/models/order_model.dart';
-import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
-import 'package:sixam_mart/helper/address_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
-import 'package:sixam_mart/features/checkout/widgets/payment_failed_dialog.dart';
-import 'package:sixam_mart/features/wallet/widgets/fund_payment_dialog_widget.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/features/order/controllers/order_controller.dart';
+import 'package:tayer/features/order/domain/models/order_model.dart';
+import 'package:tayer/features/location/domain/models/zone_response_model.dart';
+import 'package:tayer/helper/address_helper.dart';
+import 'package:tayer/util/app_constants.dart';
+import 'package:tayer/common/widgets/custom_app_bar.dart';
+import 'package:tayer/features/checkout/widgets/payment_failed_dialog.dart';
+import 'package:tayer/features/wallet/widgets/fund_payment_dialog_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PaymentWebViewScreen extends StatefulWidget {

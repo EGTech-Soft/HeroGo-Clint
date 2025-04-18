@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/models/response_model.dart';
-import 'package:sixam_mart/features/splash/domain/models/landing_model.dart';
-import 'package:sixam_mart/common/models/module_model.dart';
-import 'package:sixam_mart/features/splash/domain/repositories/splash_repository_interface.dart';
-import 'package:sixam_mart/features/splash/domain/services/splash_service_interface.dart';
+import 'package:tayer/common/models/response_model.dart';
+import 'package:tayer/features/splash/domain/models/landing_model.dart';
+import 'package:tayer/common/models/module_model.dart';
+import 'package:tayer/features/splash/domain/repositories/splash_repository_interface.dart';
+import 'package:tayer/features/splash/domain/services/splash_service_interface.dart';
 
 class SplashService implements SplashServiceInterface {
   final SplashRepositoryInterface splashRepositoryInterface;

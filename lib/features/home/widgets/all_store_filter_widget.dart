@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/home/widgets/filter_view.dart';
-import 'package:sixam_mart/features/home/widgets/store_filter_button_widget.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/store/controllers/store_controller.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/styles.dart';
+import 'package:tayer/features/home/widgets/filter_view.dart';
+import 'package:tayer/features/home/widgets/store_filter_button_widget.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/features/store/controllers/store_controller.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/styles.dart';
 
 class AllStoreFilterWidget extends StatelessWidget {
   const AllStoreFilterWidget({super.key, });

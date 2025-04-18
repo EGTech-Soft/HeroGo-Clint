@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/api/api_client.dart';
-import 'package:sixam_mart/features/item/domain/models/basic_medicine_model.dart';
-import 'package:sixam_mart/features/item/domain/models/common_condition_model.dart';
-import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/features/item/domain/repositories/item_repository_interface.dart';
-import 'package:sixam_mart/util/app_constants.dart';
+import 'package:tayer/api/api_client.dart';
+import 'package:tayer/features/item/domain/models/basic_medicine_model.dart';
+import 'package:tayer/features/item/domain/models/common_condition_model.dart';
+import 'package:tayer/features/item/domain/models/item_model.dart';
+import 'package:tayer/features/item/domain/repositories/item_repository_interface.dart';
+import 'package:tayer/util/app_constants.dart';
 
 class ItemRepository implements ItemRepositoryInterface {
   final ApiClient apiClient;

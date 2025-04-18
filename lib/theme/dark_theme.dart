@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sixam_mart/util/app_constants.dart';
+import 'package:tayer/util/app_constants.dart';
 
 ThemeData dark({Color color = const Color(0xffff0000)}) => ThemeData(
   fontFamily: AppConstants.fontFamily,

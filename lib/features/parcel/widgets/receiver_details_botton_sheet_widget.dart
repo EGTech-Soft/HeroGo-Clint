@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
-import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/common/widgets/custom_button.dart';
-import 'package:sixam_mart/common/widgets/my_text_field.dart';
+import 'package:tayer/common/widgets/custom_snackbar.dart';
+import 'package:tayer/features/profile/controllers/profile_controller.dart';
+import 'package:tayer/features/address/domain/models/address_model.dart';
+import 'package:tayer/features/parcel/controllers/parcel_controller.dart';
+import 'package:tayer/features/parcel/domain/models/parcel_category_model.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/helper/route_helper.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/styles.dart';
+import 'package:tayer/common/widgets/custom_button.dart';
+import 'package:tayer/common/widgets/my_text_field.dart';
 
 class ReceiverDetailsBottomSheetWidget extends StatefulWidget {
   final ParcelCategoryModel category;

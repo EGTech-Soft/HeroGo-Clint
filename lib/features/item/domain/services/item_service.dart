@@ -1,12 +1,12 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/features/item/domain/models/basic_medicine_model.dart';
-import 'package:sixam_mart/features/item/domain/models/common_condition_model.dart';
-import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
-import 'package:sixam_mart/features/item/domain/repositories/item_repository_interface.dart';
-import 'package:sixam_mart/features/item/domain/services/item_service_interface.dart';
-import 'package:sixam_mart/helper/module_helper.dart';
+import 'package:tayer/common/widgets/custom_snackbar.dart';
+import 'package:tayer/features/item/domain/models/basic_medicine_model.dart';
+import 'package:tayer/features/item/domain/models/common_condition_model.dart';
+import 'package:tayer/features/item/domain/models/item_model.dart';
+import 'package:tayer/features/cart/domain/models/cart_model.dart';
+import 'package:tayer/features/item/domain/repositories/item_repository_interface.dart';
+import 'package:tayer/features/item/domain/services/item_service_interface.dart';
+import 'package:tayer/helper/module_helper.dart';
 
 class ItemService implements ItemServiceInterface {
   final ItemRepositoryInterface itemRepositoryInterface;

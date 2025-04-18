@@ -1,15 +1,15 @@
-import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
-import 'package:sixam_mart/features/item/domain/models/basic_campaign_model.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/common/widgets/custom_image.dart';
-import 'package:sixam_mart/common/widgets/footer_view.dart';
-import 'package:sixam_mart/common/widgets/item_view.dart';
-import 'package:sixam_mart/common/widgets/menu_drawer.dart';
-import 'package:sixam_mart/common/widgets/web_menu_bar.dart';
+import 'package:tayer/features/item/controllers/campaign_controller.dart';
+import 'package:tayer/features/item/domain/models/basic_campaign_model.dart';
+import 'package:tayer/helper/date_converter.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/images.dart';
+import 'package:tayer/util/styles.dart';
+import 'package:tayer/common/widgets/custom_image.dart';
+import 'package:tayer/common/widgets/footer_view.dart';
+import 'package:tayer/common/widgets/item_view.dart';
+import 'package:tayer/common/widgets/menu_drawer.dart';
+import 'package:tayer/common/widgets/web_menu_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

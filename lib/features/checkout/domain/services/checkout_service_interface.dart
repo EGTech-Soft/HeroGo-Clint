@@ -1,10 +1,10 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/api/api_client.dart';
-import 'package:sixam_mart/features/store/domain/models/store_model.dart';
-import 'package:sixam_mart/features/payment/domain/models/offline_method_model.dart';
-import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:sixam_mart/features/checkout/domain/models/timeslote_model.dart';
+import 'package:tayer/api/api_client.dart';
+import 'package:tayer/features/store/domain/models/store_model.dart';
+import 'package:tayer/features/payment/domain/models/offline_method_model.dart';
+import 'package:tayer/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:tayer/features/checkout/domain/models/timeslote_model.dart';
 
 abstract class CheckoutServiceInterface {
   Future<List<OfflineMethodModel>?> getOfflineMethodList();

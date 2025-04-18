@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/store/controllers/store_controller.dart';
-import 'package:sixam_mart/features/store/domain/models/store_model.dart';
-import 'package:sixam_mart/features/home/widgets/components/popular_store_card_widget.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/common/widgets/title_widget.dart';
+import 'package:tayer/features/store/controllers/store_controller.dart';
+import 'package:tayer/features/store/domain/models/store_model.dart';
+import 'package:tayer/features/home/widgets/components/popular_store_card_widget.dart';
+import 'package:tayer/helper/route_helper.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/common/widgets/title_widget.dart';
 import '../web/web_populer_store_view_widget.dart';
 
 

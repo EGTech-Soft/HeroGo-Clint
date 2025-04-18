@@ -1,14 +1,14 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/order/domain/models/order_model.dart';
-import 'package:sixam_mart/features/payment/controllers/payment_controller.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/common/widgets/custom_button.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:tayer/features/order/domain/models/order_model.dart';
+import 'package:tayer/features/payment/controllers/payment_controller.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/images.dart';
+import 'package:tayer/util/styles.dart';
+import 'package:tayer/common/widgets/custom_button.dart';
+import 'package:tayer/common/widgets/custom_snackbar.dart';
+import 'package:tayer/common/widgets/custom_text_field.dart';
 
 class OfflineInfoEditDialogWidget extends StatefulWidget {
   final OfflinePayment offlinePayment;

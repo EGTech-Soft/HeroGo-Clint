@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/api/api_client.dart';
-import 'package:sixam_mart/features/item/domain/models/basic_campaign_model.dart';
-import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/features/item/domain/repositories/campaign_repository_interface.dart';
-import 'package:sixam_mart/util/app_constants.dart';
+import 'package:tayer/api/api_client.dart';
+import 'package:tayer/features/item/domain/models/basic_campaign_model.dart';
+import 'package:tayer/features/item/domain/models/item_model.dart';
+import 'package:tayer/features/item/domain/repositories/campaign_repository_interface.dart';
+import 'package:tayer/util/app_constants.dart';
 
 class CampaignRepository implements CampaignRepositoryInterface {
   final ApiClient apiClient;

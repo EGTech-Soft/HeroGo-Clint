@@ -1,18 +1,18 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixam_mart/api/api_client.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/store/domain/models/cart_suggested_item_model.dart';
-import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/common/models/module_model.dart';
-import 'package:sixam_mart/features/store/domain/models/recommended_product_model.dart';
-import 'package:sixam_mart/features/store/domain/models/store_banner_model.dart';
-import 'package:sixam_mart/features/store/domain/models/store_model.dart';
-import 'package:sixam_mart/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart/features/store/domain/repositories/store_repository_interface.dart';
-import 'package:sixam_mart/helper/address_helper.dart';
-import 'package:sixam_mart/helper/header_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
+import 'package:tayer/api/api_client.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/features/store/domain/models/cart_suggested_item_model.dart';
+import 'package:tayer/features/item/domain/models/item_model.dart';
+import 'package:tayer/common/models/module_model.dart';
+import 'package:tayer/features/store/domain/models/recommended_product_model.dart';
+import 'package:tayer/features/store/domain/models/store_banner_model.dart';
+import 'package:tayer/features/store/domain/models/store_model.dart';
+import 'package:tayer/features/address/domain/models/address_model.dart';
+import 'package:tayer/features/store/domain/repositories/store_repository_interface.dart';
+import 'package:tayer/helper/address_helper.dart';
+import 'package:tayer/helper/header_helper.dart';
+import 'package:tayer/util/app_constants.dart';
 
 class StoreRepository implements StoreRepositoryInterface {
   final ApiClient apiClient;

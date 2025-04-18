@@ -1,22 +1,22 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
-import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
-import 'package:sixam_mart/features/item/controllers/item_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
-import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/price_converter.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/common/widgets/organic_tag.dart';
-import 'package:sixam_mart/common/widgets/rating_bar.dart';
+import 'package:tayer/common/widgets/custom_asset_image_widget.dart';
+import 'package:tayer/common/widgets/custom_tool_tip_widget.dart';
+import 'package:tayer/features/item/controllers/item_controller.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/features/favourite/controllers/favourite_controller.dart';
+import 'package:tayer/features/item/domain/models/item_model.dart';
+import 'package:tayer/helper/auth_helper.dart';
+import 'package:tayer/helper/price_converter.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/helper/route_helper.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/images.dart';
+import 'package:tayer/util/styles.dart';
+import 'package:tayer/common/widgets/custom_snackbar.dart';
+import 'package:tayer/common/widgets/organic_tag.dart';
+import 'package:tayer/common/widgets/rating_bar.dart';
 
 class ItemTitleViewWidget extends StatelessWidget {
   final Item? item;

@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/onboard/domain/repository/onboard_repository_interface.dart';
-import 'package:sixam_mart/features/onboard/domain/models/onboarding_model.dart';
-import 'package:sixam_mart/util/images.dart';
+import 'package:tayer/features/onboard/domain/repository/onboard_repository_interface.dart';
+import 'package:tayer/features/onboard/domain/models/onboarding_model.dart';
+import 'package:tayer/util/images.dart';
 
 class OnboardRepository implements OnboardRepositoryInterface {
 

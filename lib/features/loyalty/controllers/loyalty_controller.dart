@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/features/loyalty/domain/services/loyalty_service_interface.dart';
-import 'package:sixam_mart/common/models/transaction_model.dart';
-import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
+import 'package:tayer/common/widgets/custom_snackbar.dart';
+import 'package:tayer/features/loyalty/domain/services/loyalty_service_interface.dart';
+import 'package:tayer/common/models/transaction_model.dart';
+import 'package:tayer/features/profile/controllers/profile_controller.dart';
 
 class LoyaltyController extends GetxController implements GetxService {
   final LoyaltyServiceInterface loyaltyServiceInterface;

@@ -1,19 +1,19 @@
-import 'package:sixam_mart/features/auth/widgets/auth_dialog_widget.dart';
-import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/features/profile/domain/models/userinfo_model.dart';
-import 'package:sixam_mart/features/verification/controllers/verification_controller.dart';
-import 'package:sixam_mart/helper/validate_check.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
-import 'package:sixam_mart/common/widgets/custom_button.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:tayer/features/auth/widgets/auth_dialog_widget.dart';
+import 'package:tayer/features/profile/controllers/profile_controller.dart';
+import 'package:tayer/features/profile/domain/models/userinfo_model.dart';
+import 'package:tayer/features/verification/controllers/verification_controller.dart';
+import 'package:tayer/helper/validate_check.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/images.dart';
+import 'package:tayer/util/styles.dart';
+import 'package:tayer/common/widgets/custom_app_bar.dart';
+import 'package:tayer/common/widgets/custom_button.dart';
+import 'package:tayer/common/widgets/custom_snackbar.dart';
+import 'package:tayer/common/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/helper/route_helper.dart';
 
 
 class NewPassScreen extends StatefulWidget {

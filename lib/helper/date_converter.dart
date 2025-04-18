@@ -1,4 +1,4 @@
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 

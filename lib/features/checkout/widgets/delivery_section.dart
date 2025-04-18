@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
-import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/common/widgets/custom_dropdown.dart';
-import 'package:sixam_mart/common/widgets/custom_text_field.dart';
-import 'package:sixam_mart/features/checkout/widgets/guest_delivery_address.dart';
+import 'package:tayer/common/widgets/address_widget.dart';
+import 'package:tayer/features/address/domain/models/address_model.dart';
+import 'package:tayer/features/checkout/controllers/checkout_controller.dart';
+import 'package:tayer/helper/auth_helper.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/helper/route_helper.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/util/styles.dart';
+import 'package:tayer/common/widgets/custom_dropdown.dart';
+import 'package:tayer/common/widgets/custom_text_field.dart';
+import 'package:tayer/features/checkout/widgets/guest_delivery_address.dart';
 
 class DeliverySection extends StatelessWidget {
   final CheckoutController checkoutController;

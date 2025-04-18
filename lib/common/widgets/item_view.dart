@@ -1,13 +1,13 @@
-import 'package:sixam_mart/common/widgets/card_design/store_card_with_distance.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/features/store/domain/models/store_model.dart';
-import 'package:sixam_mart/features/home/widgets/web/widgets/store_card_widget.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/common/widgets/no_data_screen.dart';
-import 'package:sixam_mart/common/widgets/item_shimmer.dart';
-import 'package:sixam_mart/common/widgets/item_widget.dart';
+import 'package:tayer/common/widgets/card_design/store_card_with_distance.dart';
+import 'package:tayer/features/splash/controllers/splash_controller.dart';
+import 'package:tayer/features/item/domain/models/item_model.dart';
+import 'package:tayer/features/store/domain/models/store_model.dart';
+import 'package:tayer/features/home/widgets/web/widgets/store_card_widget.dart';
+import 'package:tayer/helper/responsive_helper.dart';
+import 'package:tayer/util/dimensions.dart';
+import 'package:tayer/common/widgets/no_data_screen.dart';
+import 'package:tayer/common/widgets/item_shimmer.dart';
+import 'package:tayer/common/widgets/item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
