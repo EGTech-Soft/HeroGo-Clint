@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:tayer/features/auth/controllers/auth_controller.dart';
@@ -10,6 +11,7 @@ import 'package:tayer/features/splash/controllers/splash_controller.dart';
 import 'package:tayer/common/controllers/theme_controller.dart';
 import 'package:tayer/features/favourite/controllers/favourite_controller.dart';
 import 'package:tayer/features/notification/domain/models/notification_body_model.dart';
+import 'package:tayer/firebase_options.dart';
 import 'package:tayer/helper/address_helper.dart';
 import 'package:tayer/helper/auth_helper.dart';
 import 'package:tayer/helper/notification_helper.dart';
@@ -38,39 +40,19 @@ Future<void> main() async {
   }
   setPathUrlStrategy();
 
-  /*///Pass all uncaught "fatal" errors from the framework to Crashlytics
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   FlutterError.onError = (errorDetails) {
     FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
   };
-
-
-  ///Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
+  // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
   PlatformDispatcher.instance.onError = (error, stack) {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;
-  };*/
-
-  if(GetPlatform.isWeb){
-    await Firebase.initializeApp(options: const FirebaseOptions(
-        apiKey: "AIzaSyD0Z911mOoWCVkeGdjhIKwWFPRgvd6ZyAw",
-        authDomain: "stackmart-500c7.firebaseapp.com",
-        projectId: "stackmart-500c7",
-        storageBucket: "stackmart-500c7.appspot.com",
-        messagingSenderId: "491987943015",
-        appId: "1:491987943015:web:d8bc7ab8dbc9991c8f1ec2"
-    ));
-  } else if(GetPlatform.isAndroid) {
-    await Firebase.initializeApp(
-      options: const FirebaseOptions(
-        apiKey: "AIzaSyA3xNA8NnArisDyLeEb8WH8Z3jqCdMfIvw",
-        appId: "1:935746854131:android:4073f030035d6766ca2b86",
-        messagingSenderId: "935746854131",
-        projectId: "mrtayer-b4324",
-      ),
-    );
-  } else {
-    await Firebase.initializeApp();
-  }
+  };
 
   Map<String, Map<String, String>> languages = await di.init();
 

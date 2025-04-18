@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "935746854131",
-    "project_id": "mrtayer-b4324",
-    "storage_bucket": "mrtayer-b4324.firebasestorage.app"
+    "project_number": "269151833269",
+    "project_id": "mrtayer-dcf3c",
+    "storage_bucket": "mrtayer-dcf3c.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:935746854131:android:4073f030035d6766ca2b86",
+        "mobilesdk_app_id": "1:269151833269:android:e956f3ebe4df96335bc2fc",
         "android_client_info": {
           "package_name": "com.mrtayer.app"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA3xNA8NnArisDyLeEb8WH8Z3jqCdMfIvw"
+          "current_key": "AIzaSyBst5jzKwtgZB19gm03egoIYG3OyViO4wY"
         }
       ],
       "services": {
