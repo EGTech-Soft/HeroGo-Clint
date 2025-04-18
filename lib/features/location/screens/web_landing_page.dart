@@ -142,9 +142,11 @@ class _WebLandingPageState extends State<WebLandingPage> {
                     padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                     child: Row(children: [
                       Expanded(child: TypeAheadField(
+                        controller: _controller,
                         builder: (context, controller, focusNode) {
                           return TextField(
-                            controller: _controller,
+                            controller: controller,
+                            focusNode: focusNode,
                             textInputAction: TextInputAction.search,
                             textCapitalization: TextCapitalization.words,
                             keyboardType: TextInputType.streetAddress,

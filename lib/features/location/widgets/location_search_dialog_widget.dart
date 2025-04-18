@@ -28,9 +28,11 @@ class LocationSearchDialogWidget extends StatelessWidget {
       child: Material(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
         child: SizedBox(width: ResponsiveHelper.isDesktop(context) ? 600 : Dimensions.webMaxWidth, child: TypeAheadField(
+          controller: controller,
           builder: (context, controller, focusNode) {
             return TextField(
               controller: controller,
+              focusNode: focusNode,
               textInputAction: TextInputAction.search,
               autofocus: true,
               textCapitalization: TextCapitalization.words,
