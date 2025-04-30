@@ -1,0 +1,2 @@
+/Users/shady/AndroidStudioProjects/Freelance/Tayer/tayer_client/android/app/.cxx/RelWithDebInfo/4z330674/arm64-v8a/CMakeFiles/edit_cache.dir
+/Users/shady/AndroidStudioProjects/Freelance/Tayer/tayer_client/android/app/.cxx/RelWithDebInfo/4z330674/arm64-v8a/CMakeFiles/rebuild_cache.dir

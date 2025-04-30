@@ -1,0 +1,1 @@
+/Users/shady/AndroidStudioProjects/Freelance/Tayer/tayer_client/build/app/intermediates/cxx/RelWithDebInfo/4z330674/obj/arm64-v8a

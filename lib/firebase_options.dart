@@ -50,19 +50,20 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBst5jzKwtgZB19gm03egoIYG3OyViO4wY',
-    appId: '1:269151833269:android:e956f3ebe4df96335bc2fc',
+    apiKey: 'AIzaSyCbKpB9AhImvP7eELWNOc2uLGt7dY0jhGY',
+    appId: '1:269151833269:android:d6b2cbcd91bdde7c5bc2fc',
     messagingSenderId: '269151833269',
     projectId: 'mrtayer-dcf3c',
     storageBucket: 'mrtayer-dcf3c.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAiA_aRNEOM1aYJjYrdHfJ9-RWgQ54UPlk',
+    apiKey: 'AIzaSyD2R6kWBkEeUQTEH5LXBztwzy_J5tiEhZI',
     appId: '1:269151833269:ios:ba90a57a6b46e88a5bc2fc',
     messagingSenderId: '269151833269',
     projectId: 'mrtayer-dcf3c',
     storageBucket: 'mrtayer-dcf3c.firebasestorage.app',
     iosBundleId: 'com.onmrhost.mrtayer',
   );
+
 }

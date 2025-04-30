@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.mrtayer.app">
+    package="com.tayer">
     <!-- io.flutter.app.FlutterApplication is an android.app.Application that
          calls FlutterMain.startInitialization(this); in its onCreate method.
          In most cases you can leave this as-is, but you if you want to provide
@@ -34,7 +34,7 @@
         android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher">
         <meta-data android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyBst5jzKwtgZB19gm03egoIYG3OyViO4wY"/>
+            android:value="AIzaSyCbKpB9AhImvP7eELWNOc2uLGt7dY0jhGY"/>
 
         <activity
             android:name=".MainActivity"
@@ -84,7 +84,7 @@
         <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
 
         <activity
-            android:name="com.mrtayer.app.sign_in_with_apple.SignInWithAppleCallback"
+            android:name="com.tayer.sign_in_with_apple.SignInWithAppleCallback"
             android:exported="true"
             >
             <intent-filter>
