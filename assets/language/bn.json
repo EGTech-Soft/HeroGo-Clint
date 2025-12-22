@@ -477,9 +477,7 @@
   "register_as_delivery_man_and_earn_money": "ডেলিভারি ম্যান হিসাবে নিবন্ধন করুন এবং অর্থ উপার্জন করুন",
 
   "version_1.4": "সংস্করণ 1.4",
-  "street_number": "রাস্তা নম্বর",
-  "house": "গৃহ",
-  "floor": "মেঝে",
+  "write_location": "অবস্থান লিখুন",
   "sender_address": "প্রেরকের ঠিকানা",
   "optional": "Al চ্ছিক",
   "set_from_saved_address": "সংরক্ষিত ঠিকানা থেকে সেট করুন",

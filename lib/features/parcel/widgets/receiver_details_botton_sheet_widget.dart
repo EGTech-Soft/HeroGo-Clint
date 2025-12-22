@@ -23,30 +23,22 @@ class ReceiverDetailsBottomSheetWidget extends StatefulWidget {
 class _ReceiverDetailsBottomSheetWidgetState extends State<ReceiverDetailsBottomSheetWidget> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
-  final TextEditingController _streetNumberController = TextEditingController();
-  final TextEditingController _houseController = TextEditingController();
-  final TextEditingController _floorController = TextEditingController();
+  final TextEditingController _locationController = TextEditingController();
   final FocusNode _nameNode = FocusNode();
   final FocusNode _phoneNode = FocusNode();
-  final FocusNode _streetNode = FocusNode();
-  final FocusNode _houseNode = FocusNode();
-  final FocusNode _floorNode = FocusNode();
+  final FocusNode _locationNode = FocusNode();
 
   @override
   void initState() {
     super.initState();
 
-    _streetNumberController.text = Get.find<ParcelController>().destinationAddress!.streetNumber!;
-    _houseController.text = Get.find<ParcelController>().destinationAddress!.house!;
-    _floorController.text = Get.find<ParcelController>().destinationAddress!.floor!;
+    _locationController.text = Get.find<ParcelController>().destinationAddress!.location ?? '';
   }
 
   @override
   void dispose() {
     super.dispose();
-    _streetNumberController.dispose();
-    _houseController.dispose();
-    _floorController.dispose();
+    _locationController.dispose();
   }
 
 
@@ -87,35 +79,17 @@ class _ReceiverDetailsBottomSheetWidgetState extends State<ReceiverDetailsBottom
             hintText: 'receiver_phone_number'.tr,
             inputType: TextInputType.phone,
             focusNode: _phoneNode,
-            nextFocus: _streetNode,
+            nextFocus: _locationNode,
             controller: _phoneController,
           ),
           const SizedBox(height: Dimensions.paddingSizeDefault),
 
           MyTextField(
-            hintText: "${'street_number'.tr} (${'optional'.tr})",
+            hintText: "${'location'.tr} (${'optional'.tr})",
             inputType: TextInputType.streetAddress,
-            focusNode: _streetNode,
-            nextFocus: _houseNode,
-            controller: _streetNumberController,
-          ),
-          const SizedBox(height: Dimensions.paddingSizeDefault),
-
-          MyTextField(
-            hintText: "${'house'.tr} (${'optional'.tr})",
-            inputType: TextInputType.text,
-            focusNode: _houseNode,
-            nextFocus: _floorNode,
-            controller: _houseController,
-          ),
-          const SizedBox(height: Dimensions.paddingSizeDefault),
-
-          MyTextField(
-            hintText: "${'floor'.tr} (${'optional'.tr})",
-            inputType: TextInputType.text,
-            focusNode: _floorNode,
+            focusNode: _locationNode,
             inputAction: TextInputAction.done,
-            controller: _floorController,
+            controller: _locationController,
           ),
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -124,9 +98,7 @@ class _ReceiverDetailsBottomSheetWidgetState extends State<ReceiverDetailsBottom
             onPressed: () {
               String name = _nameController.text.trim();
               String phone = _phoneController.text.trim();
-              String streetNumber = _streetNumberController.text.trim();
-              String house = _houseController.text.trim();
-              String floor = _floorController.text.trim();
+              String location = _locationController.text.trim();
 
               // String _additional = _additionalController.text.trim();
               if(name.isEmpty) {
@@ -137,9 +109,7 @@ class _ReceiverDetailsBottomSheetWidgetState extends State<ReceiverDetailsBottom
                 AddressModel address = Get.find<ParcelController>().destinationAddress!;
                 address.contactPersonName = name;
                 address.contactPersonNumber = phone;
-                address.streetNumber = streetNumber;
-                address.house = house;
-                address.floor = floor;
+                address.location = location;
 
                 // _address.additionalAddress = _additional;
                 Get.find<ParcelController>().setDestinationAddress(address);

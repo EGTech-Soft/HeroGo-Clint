@@ -18,18 +18,9 @@ class AddressDetailsWidget extends StatelessWidget {
       const SizedBox(height: 5),
 
       Wrap(children: [
-        (addressDetails!.streetNumber != null && addressDetails!.streetNumber!.isNotEmpty) ? Text('${'street_number'.tr}: ${addressDetails!.streetNumber!}',
+        (addressDetails!.location != null && addressDetails!.location!.isNotEmpty) ? Text('${'location'.tr}: ${addressDetails!.location!}',
           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
         ) : const SizedBox(),
-
-        (addressDetails!.house != null && addressDetails!.house!.isNotEmpty) ? Text('${addressDetails!.streetNumber != null ? ', ' : ''}${'house'.tr}: ${addressDetails!.house!}',
-          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
-        ) : const SizedBox(),
-
-        (addressDetails!.floor != null && addressDetails!.floor!.isNotEmpty) ? Text('${(addressDetails!.streetNumber != null || addressDetails!.house != null) ? ', ' : ''}${'floor'.tr}: ${addressDetails!.floor!}' ,
-          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
-        ) : const SizedBox(),
-
       ]),
     ]);
   }

@@ -32,9 +32,32 @@ class CustomValidator {
     bool isValid = kEmailValid.hasMatch(email.toString());
     return isValid;
   }
+  
+  static String convertArabicNumber(String input) {
+    const arabicToEnglish = {
+      '٠': '0',
+      '١': '1',
+      '٢': '2',
+      '٣': '3',
+      '٤': '4',
+      '٥': '5',
+      '٦': '6',
+      '٧': '7',
+      '٨': '8',
+      '٩': '9',
+    };
+
+    String output = input;
+    arabicToEnglish.forEach((arabic, english) {
+      output = output.replaceAll(arabic, english);
+    });
+
+    return output;
+  }
 
 }
 
+   
 class PhoneValid {
   bool isValid;
   String countryCode;

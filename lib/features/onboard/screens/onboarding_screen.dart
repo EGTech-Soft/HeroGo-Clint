@@ -87,7 +87,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                 showIndicatorAndButton ? Padding(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Row(children: [
-                    onBoardingController.selectedIndex == 2 ? const SizedBox() : Expanded(
+                    onBoardingController.selectedIndex == 2 ? const SizedBox() :
+                     Expanded(
                       child: CustomButton(
                         transparent: true,
                         onPressed: () {
@@ -96,18 +97,18 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         buttonText: 'skip'.tr,
                       ),
                     ),
-                    Expanded(
-                      child: CustomButton(
-                        buttonText: onBoardingController.selectedIndex != 2 ? 'next'.tr : 'get_started'.tr,
-                        onPressed: () {
-                          if(onBoardingController.selectedIndex != 2) {
-                            _pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.ease);
-                          } else {
-                            _configureToRouteInitialPage();
-                          }
-                        },
-                      ),
-                    ),
+                    // Expanded(
+                    //   child: CustomButton(
+                    //     buttonText: onBoardingController.selectedIndex != 2 ? 'next'.tr : 'get_started'.tr,
+                    //     onPressed: () {
+                    //       if(onBoardingController.selectedIndex != 2) {
+                    //         _pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.ease);
+                    //       } else {
+                    //         _configureToRouteInitialPage();
+                    //       }
+                    //     },
+                    //   ),
+                    // ),
                   ]),
                 ) : const SizedBox(),
 

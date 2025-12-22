@@ -35,7 +35,7 @@ class LanguageService implements LanguageServiceInterface {
         break;
       }
     }
-    return selectedIndex;
+    return 0;
   }
 
   @override

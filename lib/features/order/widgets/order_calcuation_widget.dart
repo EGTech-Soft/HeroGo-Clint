@@ -117,7 +117,7 @@ class OrderCalculationWidget extends StatelessWidget {
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                      Text("${Get.find<SplashController>().configModel!.additionalChargeName!}".tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text('(+) ${PriceConverter.convertPrice(order.additionalCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                           // textDirection: TextDirection.ltr
                       ),

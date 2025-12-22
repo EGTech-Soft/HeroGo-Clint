@@ -38,9 +38,9 @@ class TrackingStepperWidget extends StatelessWidget {
         CustomStepperWidget(
           title: 'order_confirmed'.tr, isActive: state > 0, haveLeftBar: true, haveRightBar: true, rightActive: state > 1,
         ),
-        CustomStepperWidget(
-          title: 'preparing_item'.tr, isActive: state > 1, haveLeftBar: true, haveRightBar: true, rightActive: state > 2,
-        ),
+        // CustomStepperWidget(
+        //   title: 'preparing_item'.tr, isActive: state > 1, haveLeftBar: true, haveRightBar: true, rightActive: state > 2,
+        // ),
         CustomStepperWidget(
           title: takeAway ? 'ready_for_handover'.tr : 'delivery_on_the_way'.tr, isActive: state > 2, haveLeftBar: true, haveRightBar: true, rightActive: state > 3,
         ),

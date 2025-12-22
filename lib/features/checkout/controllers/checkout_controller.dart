@@ -37,13 +37,12 @@ class CheckoutController extends GetxController implements GetxService {
 
   final TextEditingController couponController = TextEditingController();
   final TextEditingController noteController = TextEditingController();
-  final TextEditingController streetNumberController = TextEditingController();
-  final TextEditingController houseController = TextEditingController();
-  final TextEditingController floorController = TextEditingController();
+  final TextEditingController locationController = TextEditingController();
+  final TextEditingController areaNameController = TextEditingController();
+  final TextEditingController productTypeController = TextEditingController();
+  final TextEditingController productPriceController = TextEditingController();
   final TextEditingController tipController = TextEditingController();
-  final FocusNode streetNode = FocusNode();
-  final FocusNode houseNode = FocusNode();
-  final FocusNode floorNode = FocusNode();
+  final FocusNode locationNode = FocusNode();
 
   String? countryDialCode = Get.find<AuthController>().getUserCountryCode().isNotEmpty ? Get.find<AuthController>().getUserCountryCode()
       : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode ?? Get.find<LocalizationController>().locale.countryCode;

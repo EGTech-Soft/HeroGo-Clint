@@ -1,4 +1,4 @@
-package com.tayer
+package com.mrtayer.client
 
 import io.flutter.embedding.android.FlutterActivity
 

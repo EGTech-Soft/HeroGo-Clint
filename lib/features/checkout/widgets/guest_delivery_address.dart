@@ -134,9 +134,7 @@ class GuestDeliveryAddress extends StatelessWidget {
               addressInfo('email'.tr, checkoutController.guestAddress!.email!),
             ])),
             Expanded(flex: 4, child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
-              addressInfo('street'.tr, checkoutController.guestAddress!.streetNumber!),
-              addressInfo('house'.tr, checkoutController.guestAddress!.house!),
-              addressInfo('floor'.tr, checkoutController.guestAddress!.floor!),
+              addressInfo('location'.tr, checkoutController.guestAddress!.location!),
             ])),
           ])
         ]),

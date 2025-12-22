@@ -1,4 +1,4 @@
-import 'package:audioplayers/audioplayers.dart';
+//import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tayer/helper/notification_helper.dart';
@@ -22,13 +22,13 @@ class _NewRequestDialogState extends State<NotificationPopUpDialogWidget> {
   void initState() {
     super.initState();
 
-    _startAlarm();
+  //  _startAlarm();
   }
 
-  void _startAlarm() async {
-    AudioPlayer audio = AudioPlayer();
-    audio.play(AssetSource('notification.wav'));
-  }
+  // void _startAlarm() async {
+  //   AudioPlayer audio = AudioPlayer();
+  //   audio.play(AssetSource('notification.wav'));
+  // }
 
   @override
   Widget build(BuildContext context) {

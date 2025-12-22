@@ -12,12 +12,13 @@ class AddressModel {
   List<int>? zoneIds;
   String? method;
   String? contactPersonName;
-  String? streetNumber;
-  String? house;
-  String? floor;
+  String? location;
+  String? areaName;
   List<ZoneData>? zoneData;
   List<int>? areaIds;
   String? email;
+  String? productType;
+  String? productPrice;
 
   AddressModel({
     this.id,
@@ -31,12 +32,13 @@ class AddressModel {
     this.zoneIds,
     this.method,
     this.contactPersonName,
-    this.streetNumber,
-    this.house,
-    this.floor,
+    this.location,
     this.zoneData,
     this.areaIds,
     this.email,
+    this.productType,
+    this.productPrice,
+    this.areaName,
   });
 
   AddressModel.fromJson(Map<String, dynamic> json) {
@@ -51,9 +53,10 @@ class AddressModel {
     zoneIds = json['zone_ids']?.cast<int>();
     method = json['_method'];
     contactPersonName = json['contact_person_name'];
-    streetNumber = json['road'];
-    house = json['house'];
-    floor = json['floor'] ;
+    location = json['location'];
+    areaName = json['area_name'];
+    productType = json['product_type'];
+    productPrice = json['product_price'];
     if (json['zone_data'] != null) {
       zoneData = [];
       json['zone_data'].forEach((v) {
@@ -79,9 +82,10 @@ class AddressModel {
     data['zone_ids'] = zoneIds;
     data['_method'] = method;
     data['contact_person_name'] = contactPersonName;
-    data['road'] = streetNumber;
-    data['house'] = house;
-    data['floor'] = floor;
+    data['location'] = location;
+    data['area_name'] = areaName;
+    data['product_type'] = productType;
+    data['product_price'] = productPrice;
     if (zoneData != null) {
       data['zone_data'] = zoneData!.map((v) => v.toJson()).toList();
     }
@@ -90,5 +94,47 @@ class AddressModel {
       data['contact_person_email'] = email;
     }
     return data;
+  }
+
+  AddressModel copyWith({
+    int? id,
+    String? addressType,
+    String? contactPersonNumber,
+    String? address,
+    String? additionalAddress,
+    String? latitude,
+    String? longitude,
+    int? zoneId,
+    List<int>? zoneIds,
+    String? method,
+    String? contactPersonName,
+    String? location,
+    List<ZoneData>? zoneData,
+    List<int>? areaIds,
+    String? email,
+    String? productType,
+    String? productPrice,
+    String? areaName,
+  }) {
+    return AddressModel(
+      id: id ?? this.id,
+      addressType: addressType ?? this.addressType,
+      contactPersonNumber: contactPersonNumber ?? this.contactPersonNumber,
+      address: address ?? this.address,
+      additionalAddress: additionalAddress ?? this.additionalAddress,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      zoneId: zoneId ?? this.zoneId,
+      zoneIds: zoneIds ?? this.zoneIds,
+      method: method ?? this.method,
+      contactPersonName: contactPersonName ?? this.contactPersonName,
+      location: location ?? this.location,
+      zoneData: zoneData ?? this.zoneData,
+      areaIds: areaIds ?? this.areaIds,
+      email: email ?? this.email,
+      productType: productType ?? this.productType,
+      productPrice: productPrice ?? this.productPrice,
+      areaName: areaName ?? this.areaName,
+    );
   }
 }

@@ -147,9 +147,7 @@ class Address {
   String? contactPersonEmail;
   String? addressType;
   String? address;
-  String? floor;
-  String? road;
-  String? house;
+  String? location;
   String? longitude;
   String? latitude;
 
@@ -159,9 +157,7 @@ class Address {
         this.contactPersonEmail,
         this.addressType,
         this.address,
-        this.floor,
-        this.road,
-        this.house,
+        this.location,
         this.longitude,
         this.latitude});
 
@@ -171,9 +167,7 @@ class Address {
     contactPersonEmail = json['contact_person_email'];
     addressType = json['address_type'];
     address = json['address'];
-    floor = json['floor'];
-    road = json['road'];
-    house = json['house'];
+    location = json['location'];
     longitude = json['longitude'];
     latitude = json['latitude'];
   }
@@ -185,9 +179,7 @@ class Address {
     data['contact_person_email'] = contactPersonEmail;
     data['address_type'] = addressType;
     data['address'] = address;
-    data['floor'] = floor;
-    data['road'] = road;
-    data['house'] = house;
+    data['location'] = location;
     data['longitude'] = longitude;
     data['latitude'] = latitude;
     return data;

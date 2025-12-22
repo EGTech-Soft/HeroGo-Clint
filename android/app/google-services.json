@@ -1,54 +1,54 @@
 {
-  "project_info": {
-    "project_number": "269151833269",
-    "project_id": "mrtayer-dcf3c",
-    "storage_bucket": "mrtayer-dcf3c.firebasestorage.app"
-  },
-  "client": [
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:269151833269:android:d6b2cbcd91bdde7c5bc2fc",
-        "android_client_info": {
-          "package_name": "com.mrtayer.client"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCbKpB9AhImvP7eELWNOc2uLGt7dY0jhGY"
-        },
-        {
-          "current_key": "AIzaSyBst5jzKwtgZB19gm03egoIYG3OyViO4wY"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:269151833269:android:1803f489a608c5eb5bc2fc",
-        "android_client_info": {
-          "package_name": "com.tayarman.app"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCbKpB9AhImvP7eELWNOc2uLGt7dY0jhGY"
-        },
-        {
-          "current_key": "AIzaSyBst5jzKwtgZB19gm03egoIYG3OyViO4wY"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    }
-  ],
-  "configuration_version": "1"
+"project_info": {
+"project_number": "269151833269",
+"project_id": "mrtayer-dcf3c",
+"storage_bucket": "mrtayer-dcf3c.firebasestorage.app"
+},
+"client": [
+{
+"client_info": {
+"mobilesdk_app_id": "1:269151833269:android:d6b2cbcd91bdde7c5bc2fc",
+"android_client_info": {
+"package_name": "com.mrtayer.client"
+}
+},
+"oauth_client": [],
+"api_key": [
+{
+"current_key": "AIzaSyCbKpB9AhImvP7eELWNOc2uLGt7dY0jhGY"
+},
+{
+"current_key": "AIzaSyBst5jzKwtgZB19gm03egoIYG3OyViO4wY"
+}
+],
+"services": {
+"appinvite_service": {
+"other_platform_oauth_client": []
+}
+}
+},
+{
+"client_info": {
+"mobilesdk_app_id": "1:269151833269:android:1803f489a608c5eb5bc2fc",
+"android_client_info": {
+"package_name": "com.tayarman.app"
+}
+},
+"oauth_client": [],
+"api_key": [
+{
+"current_key": "AIzaSyCbKpB9AhImvP7eELWNOc2uLGt7dY0jhGY"
+},
+{
+"current_key": "AIzaSyBst5jzKwtgZB19gm03egoIYG3OyViO4wY"
+}
+],
+"services": {
+"appinvite_service": {
+"other_platform_oauth_client": []
+}
+}
+}
+],
+"configuration_version": "1"
 }

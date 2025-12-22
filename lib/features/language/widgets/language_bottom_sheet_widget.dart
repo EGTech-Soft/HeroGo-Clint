@@ -86,6 +86,11 @@ class _LanguageBottomSheetWidgetState extends State<LanguageBottomSheetWidget> {
             ),
           ),
 
+          // for bottom padding
+          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+
         ]),
 
       );

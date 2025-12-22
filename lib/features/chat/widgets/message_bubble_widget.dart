@@ -221,11 +221,8 @@ class MessageBubbleWidget extends StatelessWidget {
                   text: TextSpan(
                     style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color, fontSize: Dimensions.fontSizeSmall,),
                     children: [
-                      if(order.deliveryAddress != null && order.deliveryAddress!.house != null && order.deliveryAddress!.house!.isNotEmpty)
-                      TextSpan(text: '${'house'.tr}:${order.deliveryAddress?.house ?? 0}, '),
-
-                      if(order.deliveryAddress != null && order.deliveryAddress!.road != null && order.deliveryAddress!.road!.isNotEmpty)
-                      TextSpan(text: '${'road'.tr}:${order.deliveryAddress?.road ?? 0}, '),
+                      if(order.deliveryAddress != null && order.deliveryAddress!.location != null && order.deliveryAddress!.location!.isNotEmpty)
+                      TextSpan(text: '${'location'.tr}:${order.deliveryAddress?.location ?? ''}, '),
 
                       TextSpan(text: order.deliveryAddress?.address??''),
                     ],

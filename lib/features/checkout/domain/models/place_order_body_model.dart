@@ -25,9 +25,10 @@ class PlaceOrderBodyModel {
   String? _addressType;
   String? _parcelCategoryId;
   String? _chargePayer;
-  String? _streetNumber;
-  String? _house;
-  String? _floor;
+  String? _location;
+  String? _areaName;
+  String? _productType;
+  String? _productPrice;
   String? _dmTips;
   String? _unavailableItemNote;
   String? _deliveryInstruction;
@@ -63,9 +64,10 @@ class PlaceOrderBodyModel {
     required String? addressType,
     required String? parcelCategoryId,
     required String? chargePayer,
-    required String streetNumber,
-    required String house,
-    required String floor,
+    required String location,
+    required String areaName,
+    required String productType,
+    required String productPrice,
     required String dmTips,
     required String unavailableItemNote,
     required String deliveryInstruction,
@@ -100,9 +102,10 @@ class PlaceOrderBodyModel {
     _addressType = addressType;
     _parcelCategoryId = parcelCategoryId;
     _chargePayer = chargePayer;
-    _streetNumber = streetNumber;
-    _house = house;
-    _floor = floor;
+    _location = location;
+    _areaName = areaName;
+    _productType = productType;
+    _productPrice = productPrice;
     _dmTips = dmTips;
     _unavailableItemNote = unavailableItemNote;
     _deliveryInstruction = deliveryInstruction;
@@ -137,9 +140,10 @@ class PlaceOrderBodyModel {
   String? get contactPersonNumber => _contactPersonNumber;
   String? get parcelCategoryId => _parcelCategoryId;
   String? get chargePayer => _chargePayer;
-  String? get streetNumber => _streetNumber;
-  String? get house => _house;
-  String? get floor => _floor;
+  String? get location => _location;
+  String? get areaName => _areaName;
+  String? get productType => _productType;
+  String? get productPrice => _productPrice;
   String? get dmTips => _dmTips;
   String? get unavailableItemNote => _unavailableItemNote;
   String? get deliveryInstruction => _deliveryInstruction;
@@ -181,9 +185,10 @@ class PlaceOrderBodyModel {
     _addressType = json['address_type'];
     _parcelCategoryId = json['parcel_category_id'];
     _chargePayer = json['charge_payer'];
-    _streetNumber = json['road'];
-    _house = json['apartment'];
-    _floor = json['floor'];
+    _location = json['location'];
+    _areaName = json['area_name'];
+    _productType = json['product_type'];
+    _productPrice = json['product_price'];
     _dmTips = json['dm_tips'];
     _unavailableItemNote = json['unavailable_item_note'];
     _deliveryInstruction = json['delivery_instruction'];
@@ -241,9 +246,10 @@ class PlaceOrderBodyModel {
     if (_chargePayer != null) {
       data['charge_payer'] = _chargePayer!;
     }
-    data['road'] = _streetNumber.toString();
-    data['house'] = _house.toString();
-    data['floor'] = _floor.toString();
+    data['location'] = _location.toString();
+    data['area_name'] = _areaName.toString();
+    data['product_type'] = _productType.toString();
+    data['product_price'] = _productPrice.toString();
     data['dm_tips'] = _dmTips.toString();
     data['unavailable_item_note'] = _unavailableItemNote.toString();
     data['delivery_instruction'] = _deliveryInstruction.toString();

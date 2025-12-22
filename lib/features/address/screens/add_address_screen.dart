@@ -48,17 +48,13 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _contactPersonNameController = TextEditingController();
   final TextEditingController _contactPersonNumberController = TextEditingController();
-  final TextEditingController _streetNumberController = TextEditingController();
-  final TextEditingController _houseController = TextEditingController();
-  final TextEditingController _floorController = TextEditingController();
+  final TextEditingController _locationController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final FocusNode _addressNode = FocusNode();
   final FocusNode _levelNode = FocusNode();
   final FocusNode _nameNode = FocusNode();
   final FocusNode _numberNode = FocusNode();
-  final FocusNode _streetNode = FocusNode();
-  final FocusNode _houseNode = FocusNode();
-  final FocusNode _floorNode = FocusNode();
+  final FocusNode _locationNode = FocusNode();
   final FocusNode _emailFocus = FocusNode();
   CameraPosition? _cameraPosition;
   late LatLng _initialPosition;
@@ -75,9 +71,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       splitPhoneNumber(widget.address!.contactPersonNumber!);
       _contactPersonNameController.text = widget.address!.contactPersonName ?? '';
       _emailController.text = widget.address!.email ?? '';
-      _streetNumberController.text = widget.address!.streetNumber ?? '';
-      _houseController.text = widget.address!.house ?? '';
-      _floorController.text = widget.address!.floor ?? '';
+      _locationController.text = widget.address!.location ?? '';
 
     }else if(Get.find<ProfileController>().userInfoModel != null && _contactPersonNameController.text.isEmpty) {
       _contactPersonNameController.text = '${Get.find<ProfileController>().userInfoModel!.fName} ${Get.find<ProfileController>().userInfoModel!.lName}';
@@ -381,7 +375,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                           showLabelText: false,
                                           controller: _contactPersonNumberController,
                                           focusNode: _numberNode,
-                                          nextFocus: widget.forGuest ? _emailFocus :_streetNode,
+                                          nextFocus: widget.forGuest ? _emailFocus : _locationNode,
                                           inputType: TextInputType.phone,
                                           isPhone: true,
                                           onCountryChanged: (CountryCode countryCode) {
@@ -398,51 +392,21 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                           showLabelText: false,
                                           controller: _emailController,
                                           focusNode: _emailFocus,
-                                          nextFocus: _streetNode,
+                                          nextFocus: _locationNode,
                                           inputType: TextInputType.emailAddress,
                                         ) : const SizedBox(),
                                         SizedBox(height: widget.forGuest ? Dimensions.paddingSizeLarge : 0),
 
                                         CustomTextField(
                                           showTitle: true,
-                                          hintText: 'street_number'.tr,
-                                          titleText: '${'street_number'.tr} (${'optional'.tr})',
+                                          hintText: 'write_location'.tr,
+                                          titleText: '${'location'.tr} (${'optional'.tr})',
                                           showLabelText: false,
-                                          inputType: TextInputType.streetAddress,
-                                          focusNode: _streetNode,
-                                          nextFocus: _houseNode,
-                                          controller: _streetNumberController,
+                                          inputType: TextInputType.text,
+                                          focusNode: _locationNode,
+                                          inputAction: TextInputAction.done,
+                                          controller: _locationController,
                                         ),
-                                        const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                                        Row(children: [
-                                          Expanded(
-                                            child: CustomTextField(
-                                              showTitle: true,
-                                              hintText: 'house_name'.tr,
-                                              titleText: '${'house'.tr} (${'optional'.tr})',
-                                              showLabelText: false,
-                                              inputType: TextInputType.text,
-                                              focusNode: _houseNode,
-                                              nextFocus: _floorNode,
-                                              controller: _houseController,
-                                            ),
-                                          ),
-                                          const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                                          Expanded(
-                                            child: CustomTextField(
-                                              hintText: 'floor_number'.tr,
-                                              showLabelText: false,
-                                              showTitle: true,
-                                              titleText: "${'floor'.tr} (${'optional'.tr})",
-                                              inputType: TextInputType.text,
-                                              focusNode: _floorNode,
-                                              inputAction: TextInputAction.done,
-                                              controller: _floorController,
-                                            ),
-                                          ),
-                                        ]),
                                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
                                         button(locationController),
@@ -662,7 +626,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                     titleText: 'write_number'.tr,
                     controller: _contactPersonNumberController,
                     focusNode: _numberNode,
-                    nextFocus: widget.forGuest ? _emailFocus : _streetNode,
+                    nextFocus: widget.forGuest ? _emailFocus : _locationNode,
                     inputType: TextInputType.phone,
                     isPhone: true,
                     onCountryChanged: (CountryCode countryCode) {
@@ -677,46 +641,20 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                     titleText: 'enter_email'.tr,
                     controller: _emailController,
                     focusNode: _emailFocus,
-                    nextFocus: _streetNode,
+                    nextFocus: _locationNode,
                     inputType: TextInputType.emailAddress,
                     prefixIcon: Icons.mail,
                   ) : const SizedBox(),
                   SizedBox(height: widget.forGuest ? Dimensions.paddingSizeExtremeLarge : 0),
 
                   CustomTextField(
-                    labelText: '${'street_number'.tr} (${'optional'.tr})',
-                    titleText: 'write_street_number'.tr,
-                    inputType: TextInputType.streetAddress,
-                    focusNode: _streetNode,
-                    nextFocus: _houseNode,
-                    controller: _streetNumberController,
+                    labelText: '${'location'.tr} (${'optional'.tr})',
+                    titleText: 'write_location'.tr,
+                    inputType: TextInputType.text,
+                    focusNode: _locationNode,
+                    inputAction: TextInputAction.done,
+                    controller: _locationController,
                   ),
-                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
-
-                  Row(children: [
-                    Expanded(
-                      child: CustomTextField(
-                        labelText: '${'house'.tr} (${'optional'.tr})',
-                        titleText: 'write_house_number'.tr,
-                        inputType: TextInputType.text,
-                        focusNode: _houseNode,
-                        nextFocus: _floorNode,
-                        controller: _houseController,
-                      ),
-                    ),
-                    const SizedBox(width: Dimensions.paddingSizeExtremeLarge),
-
-                    Expanded(
-                      child: CustomTextField(
-                        labelText: "${'floor'.tr} (${'optional'.tr})",
-                        titleText: 'write_floor_number'.tr,
-                        inputType: TextInputType.text,
-                        focusNode: _floorNode,
-                        inputAction: TextInputAction.done,
-                        controller: _floorController,
-                      ),
-                    ),
-                  ]),
 
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -809,9 +747,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         latitude: locationController.position.latitude.toString(),
         longitude: locationController.position.longitude.toString(),
         zoneId: locationController.zoneID,
-        streetNumber: _streetNumberController.text,
-        house: _houseController.text,
-        floor: _floorController.text,
+        location: _locationController.text,
       );
       return addressModel;
     }

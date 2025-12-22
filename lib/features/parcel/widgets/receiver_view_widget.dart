@@ -25,14 +25,10 @@ class ReceiverViewWidget extends StatefulWidget {
 
 class _ReceiverViewWidgetState extends State<ReceiverViewWidget> {
 
-  final TextEditingController _streetNumberController = TextEditingController();
-  final TextEditingController _houseController = TextEditingController();
-  final TextEditingController _floorController = TextEditingController();
+  final TextEditingController _locationController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
-  final FocusNode _streetNode = FocusNode();
-  final FocusNode _houseNode = FocusNode();
-  final FocusNode _floorNode = FocusNode();
+  final FocusNode _locationNode = FocusNode();
   final FocusNode _nameNode = FocusNode();
   final FocusNode _phoneNode = FocusNode();
 
@@ -54,9 +50,7 @@ class _ReceiverViewWidgetState extends State<ReceiverViewWidget> {
   @override
   void dispose() {
     super.dispose();
-    _streetNumberController.dispose();
-    _houseController.dispose();
-    _floorController.dispose();
+    _locationController.dispose();
   }
   @override
   Widget build(BuildContext context) {
@@ -89,9 +83,7 @@ class _ReceiverViewWidgetState extends State<ReceiverViewWidget> {
                             child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: false, route:'', onPicked: (AddressModel address) {
                               if(parcelController.isPickedUp!) {
                                 parcelController.setPickupAddress(address, true);
-                                _streetNumberController.text = '';
-                                _houseController.text = '';
-                                _floorController.text = '';
+                                _locationController.text = '';
                               }else {
                                 parcelController.setDestinationAddress(address);
                               }
@@ -104,9 +96,7 @@ class _ReceiverViewWidgetState extends State<ReceiverViewWidget> {
                         fromSignUp: false, fromAddAddress: false, canRoute: false, route: '', onPicked: (AddressModel address) {
                         if(parcelController.isPickedUp!) {
                           parcelController.setPickupAddress(address, true);
-                          _streetNumberController.text = '';
-                          _houseController.text = '';
-                          _floorController.text = '';
+                          _locationController.text = '';
                         }else {
                           parcelController.setDestinationAddress(address);
                         }
@@ -167,41 +157,13 @@ class _ReceiverViewWidgetState extends State<ReceiverViewWidget> {
 
               TextFieldShadow(
                 child: MyTextField(
-                  hintText: "${'street_number'.tr} (${'optional'.tr})",
+                  hintText: "${'location'.tr} (${'optional'.tr})",
                   inputType: TextInputType.streetAddress,
-                  focusNode: _streetNode,
-                  nextFocus: _houseNode,
-                  controller: _streetNumberController,
+                  focusNode: _locationNode,
+                  inputAction: TextInputAction.done,
+                  controller: _locationController,
                 ),
               ),
-              const SizedBox(height: Dimensions.paddingSizeDefault),
-
-              Row(children: [
-                Expanded(
-                  child: TextFieldShadow(
-                    child: MyTextField(
-                      hintText: "${'house'.tr} (${'optional'.tr})",
-                      inputType: TextInputType.text,
-                      focusNode: _houseNode,
-                      nextFocus: _floorNode,
-                      controller: _houseController,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                Expanded(
-                  child: TextFieldShadow(
-                    child: MyTextField(
-                      hintText: "${'floor'.tr} (${'optional'.tr})",
-                      inputType: TextInputType.text,
-                      focusNode: _floorNode,
-                      inputAction: TextInputAction.done,
-                      controller: _floorController,
-                    ),
-                  ),
-                ),
-              ]),
               const SizedBox(height: Dimensions.paddingSizeLarge),
             ]),
 

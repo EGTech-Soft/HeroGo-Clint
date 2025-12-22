@@ -538,7 +538,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 SizedBox(height: Get.find<SplashController>().configModel!.additionalChargeStatus! ? Dimensions.paddingSizeSmall : 0),
 
                 Get.find<SplashController>().configModel!.additionalChargeStatus! ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
+                  Text("${Get.find<SplashController>().configModel!.additionalChargeName!}".tr, style: robotoRegular),
                   Text(
                     '(+) ${PriceConverter.convertPrice(Get.find<SplashController>().configModel!.additionCharge)}',
                     style: robotoRegular,
@@ -612,8 +612,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             addressType: widget.pickedUpAddress.addressType,
             contactPersonName: widget.pickedUpAddress.contactPersonName ?? '',
             contactPersonNumber: widget.pickedUpAddress.contactPersonNumber ?? '',
-            streetNumber: widget.pickedUpAddress.streetNumber ?? '', house: widget.pickedUpAddress.house ?? '',
-            floor: widget.pickedUpAddress.floor ?? '',
+            location: widget.pickedUpAddress.location ?? '',
+            areaName: widget.pickedUpAddress.areaName ?? '',
+            productType: widget.pickedUpAddress.productType ?? '',
+            productPrice: widget.pickedUpAddress.productPrice ?? "0",
             discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: parcelController.tips.toString(),
             cutlery: 0, unavailableItemNote: '',

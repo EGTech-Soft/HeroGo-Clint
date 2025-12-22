@@ -84,6 +84,7 @@ class OrderViewWidget extends StatelessWidget {
                           ) : null,
                           child: CustomInkWell(
                             onTap: () {
+
                               Get.toNamed(
                                 RouteHelper.getOrderDetailsRoute(paginatedOrderModel!.orders![index].id),
                                 arguments: OrderDetailsScreen(

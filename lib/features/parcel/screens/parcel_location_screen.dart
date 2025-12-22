@@ -35,14 +35,14 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
    final TextEditingController _senderPhoneController = TextEditingController();
    final TextEditingController _receiverNameController = TextEditingController();
    final TextEditingController _receiverPhoneController = TextEditingController();
-   final TextEditingController _senderStreetNumberController = TextEditingController();
-   final TextEditingController _senderHouseController = TextEditingController();
-   final TextEditingController _senderFloorController = TextEditingController();
-   final TextEditingController _receiverStreetNumberController = TextEditingController();
-   final TextEditingController _receiverHouseController = TextEditingController();
-   final TextEditingController _receiverFloorController = TextEditingController();
+   final TextEditingController _senderLocationController = TextEditingController();
+   final TextEditingController _receiverLocationController = TextEditingController();
    final TextEditingController _guestSenderEmailController = TextEditingController();
     final TextEditingController _guestReceiverEmailController = TextEditingController();
+    final TextEditingController _senderAreaNameController = TextEditingController();
+    final TextEditingController _receiverAreaNameController = TextEditingController();
+    final TextEditingController _senderProductTypeController = TextEditingController();
+    final TextEditingController _senderProductPriceController = TextEditingController();
 
   TabController? _tabController;
   String? _countryDialCode;
@@ -118,12 +118,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     _senderPhoneController.dispose();
     _receiverNameController.dispose();
     _receiverPhoneController.dispose();
-    _senderStreetNumberController.dispose();
-    _senderHouseController.dispose();
-    _senderFloorController.dispose();
-    _receiverStreetNumberController.dispose();
-    _receiverHouseController.dispose();
-    _receiverFloorController.dispose();
+    _senderLocationController.dispose();
+    _receiverLocationController.dispose();
     _guestSenderEmailController.dispose();
     _guestReceiverEmailController.dispose();
     _tabController?.dispose();
@@ -185,12 +181,15 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                 children: [
                   ParcelViewWidget(
                     isSender: true, nameController: _senderNameController, phoneController: _senderPhoneController, bottomButton: _bottomButton(),
-                    streetController: _senderStreetNumberController, floorController: _senderFloorController, houseController: _senderHouseController,
+                    locationController: _senderLocationController,
+                    areaNameController: _senderAreaNameController,
                     countryCode: parcelController.senderCountryCode, guestEmailController: _guestSenderEmailController,
+                    productTypeController: _senderProductTypeController, productPriceController: _senderProductPriceController,
                   ),
                   ParcelViewWidget(
                     isSender: false, nameController: _receiverNameController, phoneController: _receiverPhoneController, bottomButton: _bottomButton(),
-                    streetController: _receiverStreetNumberController, floorController: _receiverFloorController, houseController: _receiverHouseController,
+                    locationController: _receiverLocationController,
+                    areaNameController: _receiverAreaNameController,
                     countryCode: parcelController.receiverCountryCode, guestEmailController: _guestReceiverEmailController,
                   ),
                 ],
@@ -231,7 +230,15 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
               }
               else if (!phoneValid.isValid) {
                 showCustomSnackBar('invalid_phone_number'.tr);
+              } else if(_receiverAreaNameController.text.isEmpty){
+                showCustomSnackBar('enter_area_name'.tr);
+              } else if (_receiverLocationController.text.isEmpty){
+                showCustomSnackBar('enter_detailed_location'.tr);
               }
+              else if(AuthHelper.isGuestLoggedIn() && _guestReceiverEmailController.text.isEmpty){
+                showCustomSnackBar('please_enter_receiver_email'.tr);
+              }
+              
               else {
                 AddressModel destination = AddressModel(
                   address: parcelController.destinationAddress!.address,
@@ -245,11 +252,10 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                   zoneId: parcelController.destinationAddress!.zoneId,
                   zoneIds: parcelController.destinationAddress!.zoneIds,
                   id: parcelController.destinationAddress!.id,
-                  streetNumber: _receiverStreetNumberController.text.trim(),
-                  house: _receiverHouseController.text.trim(),
-                  floor: _receiverFloorController.text.trim(),
+                  location: _receiverLocationController.text.trim(),
                   email: _guestReceiverEmailController.text.trim(),
                   zoneData: parcelController.destinationAddress!.zoneData,
+                  areaName: _receiverAreaNameController.text.trim(),
                 );
 
                 parcelController.setDestinationAddress(destination);
@@ -271,6 +277,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     String numberWithCountryCode = '${parcelController.senderCountryCode??''}${_senderPhoneController.text.trim()}';
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
+    // if price written in arabic numerals, convert it to english numerals
+    _senderProductPriceController.text = CustomValidator.convertArabicNumber(_senderProductPriceController.text);
 
     if(parcelController.pickupAddress == null) {
       showCustomSnackBar('select_pickup_address'.tr);
@@ -290,7 +298,24 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     }else if(AuthHelper.isGuestLoggedIn() && !CustomValidator.isEmailValid(_guestSenderEmailController.text.trim())){
       showCustomSnackBar('enter_valid_email_address'.tr);
       _tabController!.animateTo(0);
-    } else{
+    } else if(_senderProductTypeController.text.isEmpty){
+      showCustomSnackBar('enter_product_type'.tr);
+      _tabController!.animateTo(0);
+    } else if(_senderProductPriceController.text.isEmpty){
+      showCustomSnackBar('enter_product_price'.tr);
+      _tabController!.animateTo(0);
+    } else if (_senderProductPriceController.text.contains(RegExp(r'[A-Za-z]'))){
+      showCustomSnackBar('product_price_must_be_number'.tr);
+      _tabController!.animateTo(0);
+    }
+    else if(_senderAreaNameController.text.isEmpty){
+      showCustomSnackBar('enter_area_name'.tr);
+      _tabController!.animateTo(0);
+    } else if (_senderLocationController.text.isEmpty){
+      showCustomSnackBar('enter_detailed_location'.tr);
+      _tabController!.animateTo(0);
+    }
+    else{
       AddressModel pickup = AddressModel(
         address: parcelController.pickupAddress!.address,
         additionalAddress: parcelController.pickupAddress!.additionalAddress,
@@ -303,11 +328,13 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
         zoneId: parcelController.pickupAddress!.zoneId,
         id: parcelController.pickupAddress!.id,
         zoneIds: parcelController.pickupAddress!.zoneIds,
-        streetNumber: _senderStreetNumberController.text.trim(),
-        house: _senderHouseController.text.trim(),
-        floor: _senderFloorController.text.trim(),
+        location: _senderLocationController.text.trim(),
         email: _guestSenderEmailController.text.trim(),
         zoneData: parcelController.pickupAddress!.zoneData,
+        productType: _senderProductTypeController.text.trim(),
+        productPrice: _senderProductPriceController.text.trim(),
+        areaName: _senderAreaNameController.text.trim(),
+        
       );
       parcelController.setPickupAddress(pickup, true);
       _tabController!.animateTo(1);

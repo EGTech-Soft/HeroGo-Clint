@@ -67,8 +67,9 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
   @override
   void initState() {
     super.initState();
-
     _loadData(context, false);
+
+
 
     _startApiCall();
   }
@@ -119,6 +120,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
           bool taxIncluded = false;
           bool ongoing = false;
           bool showChatPermission = true;
+          int deliveryManDeliveredOrdersCount = 0;
           if(orderController.orderDetails != null  && order != null) {
             parcel = order.orderType == 'parcel';
             prescriptionOrder = order.prescriptionOrder!;
@@ -131,6 +133,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
             additionalCharge = order.additionalCharge!;
             extraPackagingCharge = order.extraPackagingAmount!;
             referrerBonusAmount = order.referrerBonusAmount!;
+            deliveryManDeliveredOrdersCount = widget.orderModel!.deliveryManDeliveredOrdersCount ?? 0;
+            
             if(prescriptionOrder) {
               double orderAmount = order.orderAmount ?? 0;
               itemsPrice = (orderAmount + discount) - ((taxIncluded ? 0 : tax) + deliveryCharge) - dmTips - additionalCharge;
@@ -194,6 +198,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     Expanded(
                       flex: 6,
                       child : OrderInfoWidget(
+                        deliveryManDeliveredOrdersCount: deliveryManDeliveredOrdersCount,
                         order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder,
                         timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(),
                         orderController: orderController, showChatPermission: showChatPermission,
@@ -215,6 +220,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ]) : const SizedBox(),
 
                   ResponsiveHelper.isDesktop(context) ? const SizedBox() : OrderInfoWidget(
+                    deliveryManDeliveredOrdersCount: deliveryManDeliveredOrdersCount,
                     order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder,
                     timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(),
                     orderController: orderController, showChatPermission: showChatPermission,

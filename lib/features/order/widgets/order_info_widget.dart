@@ -35,8 +35,9 @@ class OrderInfoWidget extends StatelessWidget {
   final Function timerCancel;
   final Function startApiCall;
   final bool showChatPermission;
+  final int deliveryManDeliveredOrdersCount;
   const OrderInfoWidget({super.key, required this.order, required this.ongoing, required this.parcel, required this.prescriptionOrder, required this.orderController,
-    required this.timerCancel, required this.startApiCall, required this.showChatPermission});
+    required this.timerCancel, required this.startApiCall, required this.showChatPermission, required this.deliveryManDeliveredOrdersCount});
 
   @override
   Widget build(BuildContext context) {
@@ -436,9 +437,18 @@ class OrderInfoWidget extends StatelessWidget {
                     '${order.deliveryMan!.fName} ${order.deliveryMan!.lName}', maxLines: 1, overflow: TextOverflow.ellipsis,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                   ),
-                  RatingBar(
-                    rating: order.deliveryMan!.avgRating, size: 10,
-                    ratingCount: order.deliveryMan!.ratingCount,
+                  Row(
+                    children: [
+                      RatingBar(
+                        rating: order.deliveryMan!.avgRating, size: 10,
+                        ratingCount: order.deliveryMan!.ratingCount,
+                      ),
+                      SizedBox(width: order.deliveryMan!.avgRating != 0 ? Dimensions.paddingSizeExtraSmall : 0),
+                      Text(deliveryManDeliveredOrdersCount != null ? '(${'previous_orders'.tr} : ${deliveryManDeliveredOrdersCount} )' : '',
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall,),
+                      ),
+                    ],
+
                   ),
                 ])),
 

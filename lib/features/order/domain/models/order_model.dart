@@ -96,6 +96,10 @@ class OrderModel {
   double? flashStoreDiscountAmount;
   double? extraPackagingAmount;
   double? referrerBonusAmount;
+  String? areaName;
+  String? productType;
+  String? productPrice;
+  int? deliveryManDeliveredOrdersCount;
 
   OrderModel(
       {this.id,
@@ -158,6 +162,10 @@ class OrderModel {
         this.flashStoreDiscountAmount,
         this.extraPackagingAmount,
         this.referrerBonusAmount,
+        this.areaName,
+        this.productType,
+        this.productPrice,
+        this.deliveryManDeliveredOrdersCount
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -240,6 +248,10 @@ class OrderModel {
     flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble();
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble();
     referrerBonusAmount = json['ref_bonus_amount']?.toDouble();
+    areaName = json['area_name'];
+    productType = json['product_type'];
+    productPrice = json['product_price'];
+    deliveryManDeliveredOrdersCount = json['delivery_man_delivered_orders_count'];
   }
 
   Map<String, dynamic> toJson() {
@@ -318,6 +330,10 @@ class OrderModel {
     data['flash_store_discount_amount'] = flashStoreDiscountAmount;
     data['extra_packaging_amount'] = extraPackagingAmount;
     data['ref_bonus_amount'] = referrerBonusAmount;
+    data['area_name'] = areaName;
+    data['product_type'] = productType;
+    data['product_price'] = productPrice;
+    data['delivery_man_delivered_orders_count'] = deliveryManDeliveredOrdersCount;
     return data;
   }
 }

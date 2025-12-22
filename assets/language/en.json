@@ -1,9 +1,9 @@
 {
-  "ِapp_name": "Mr Tayer",
+  "ِapp_name": "HiroGo",
   "connection_to_api_server_failed": "Connection to API server failed due to internet connection",
   "select_language": "Select Language",
   "save": "Save",
-  "suffix_name": "مقاضيك توصلك بلمحة بصر",
+  "suffix_name": "طلباتك توصلك بسرعة",
   "select_a_language": "Select a language",
   "on_boarding_1_title": "Get Favorite Items",
   "on_boarding_2_title": "Easy Payment",
@@ -478,9 +478,7 @@
   "register_as_delivery_man_and_earn_money": "Register as delivery man and earn money",
 
   "version_1.4": "Version 1.4",
-  "street_number": "Street Number",
-  "house": "House",
-  "floor": "Floor",
+  "write_location": "Write location",
   "sender_address": "Sender Address",
   "optional": "Optional",
   "set_from_saved_address": "Set from Saved Address",
@@ -834,7 +832,7 @@
   "add_more_delivery_instruction": "Add More Delivery Instruction",
   "it_s_a_great_way_to_show_your_appreciation_for_their_hard_work": "It's a great way to show your appreciation for their hard work",
   "schedule_time_tool_tip": "You can order instantly or you can also order by scheduling the time",
-  "your_food_will_delivered_within": "Your food will delivered within",
+  "your_food_will_delivered_within": "Your Order will delivered within",
   "general_info": "General Info",
   "order_date": "Order date",
   "item_info": "Item Info",
@@ -1339,5 +1337,23 @@
   "we_have_a_verification_code" : "We’ve sent a verification code to",
   "password_reset_successfully" : "Password reset successfully",
   "enter_name" : "Enter Name",
-  "timed_out_please_try_again_after_few_minutes" : "Timed out. Please try again after few minutes"
+  "timed_out_please_try_again_after_few_minutes" : "Timed out. Please try again after few minutes",
+  "area_name": "Area Name",
+  "product_information": "Product Information",
+  "product_type": "Product Type",
+  "product_price": "Product Price",
+  "enter_product_type": "Enter Product Type",
+  "enter_product_price": "Enter Product Price",
+  "enter_area_name": "Enter Area Name",
+  "Additional Charge": "Additional Charge",
+  "product_price_must_be_number": "Product price must be number",
+  "detailed_location": "Detailed Location - e.g. street, house no., floor, etc.",
+  "address_location": "Location",
+   "add_sender_location": "Add Sender Location",
+  "add_receiver_location": "Add Receiver Location",
+  "enter_detailed_location": "Enter Detailed Location",
+  "please_enter_receiver_email": "Please enter receiver email",
+   "previous_orders": "Previous Orders"
+
+
 }
