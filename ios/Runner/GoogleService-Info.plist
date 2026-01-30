@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyD2R6kWBkEeUQTEH5LXBztwzy_J5tiEhZI</string>
+	<string>AIzaSyA6p2Wb2NU5_6OZ9tfNZ-FYve3a9NIrTnI</string>
 	<key>GCM_SENDER_ID</key>
-	<string>269151833269</string>
+	<string>683406990675</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.onmrhost.mrtayer</string>
+	<string>com.hero.herogo</string>
 	<key>PROJECT_ID</key>
-	<string>mrtayer-dcf3c</string>
+	<string>hero-go-87db0</string>
 	<key>STORAGE_BUCKET</key>
-	<string>mrtayer-dcf3c.firebasestorage.app</string>
+	<string>hero-go-87db0.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:269151833269:ios:ba90a57a6b46e88a5bc2fc</string>
+	<string>1:683406990675:ios:825a657bd90652eed495a6</string>
 </dict>
 </plist>

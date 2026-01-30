@@ -178,7 +178,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
           }
           double subTotal = itemsPrice + addOns;
-          double total = itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips + additionalCharge + extraPackagingCharge - referrerBonusAmount;
+          double total = double.parse(widget.orderModel!.productPrice!)+itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips + additionalCharge + extraPackagingCharge - referrerBonusAmount;
 
           return orderController.orderDetails != null && order != null && orderController.trackModel != null ? Column(children: [
             ResponsiveHelper.isDesktop(context) ? Container(

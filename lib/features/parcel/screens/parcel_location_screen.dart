@@ -240,6 +240,15 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
               }
               
               else {
+                  final bool isConfirmed = await _confirmSenderLocation(
+    location_name: parcelController.destinationAddress!.address!,
+  );
+
+  if (!isConfirmed) {
+    // user wants to edit location
+    return;
+  }
+
                 AddressModel destination = AddressModel(
                   address: parcelController.destinationAddress!.address,
                   additionalAddress: parcelController.destinationAddress!.additionalAddress,
@@ -315,30 +324,104 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
       showCustomSnackBar('enter_detailed_location'.tr);
       _tabController!.animateTo(0);
     }
-    else{
-      AddressModel pickup = AddressModel(
-        address: parcelController.pickupAddress!.address,
-        additionalAddress: parcelController.pickupAddress!.additionalAddress,
-        addressType: parcelController.pickupAddress!.addressType,
-        contactPersonName: _senderNameController.text.trim(),
-        contactPersonNumber: numberWithCountryCode,
-        latitude: parcelController.pickupAddress!.latitude,
-        longitude: parcelController.pickupAddress!.longitude,
-        method: parcelController.pickupAddress!.method,
-        zoneId: parcelController.pickupAddress!.zoneId,
-        id: parcelController.pickupAddress!.id,
-        zoneIds: parcelController.pickupAddress!.zoneIds,
-        location: _senderLocationController.text.trim(),
-        email: _guestSenderEmailController.text.trim(),
-        zoneData: parcelController.pickupAddress!.zoneData,
-        productType: _senderProductTypeController.text.trim(),
-        productPrice: _senderProductPriceController.text.trim(),
-        areaName: _senderAreaNameController.text.trim(),
-        
-      );
-      parcelController.setPickupAddress(pickup, true);
-      _tabController!.animateTo(1);
-    }
+  else {
+  final bool isConfirmed = await _confirmSenderLocation(
+    location_name: parcelController.pickupAddress!.address!,
+  );
+
+  if (!isConfirmed) {
+    // user wants to edit location
+    return;
   }
+
+  AddressModel pickup = AddressModel(
+    address: parcelController.pickupAddress!.address,
+    additionalAddress: parcelController.pickupAddress!.additionalAddress,
+    addressType: parcelController.pickupAddress!.addressType,
+    contactPersonName: _senderNameController.text.trim(),
+    contactPersonNumber: numberWithCountryCode,
+    latitude: parcelController.pickupAddress!.latitude,
+    longitude: parcelController.pickupAddress!.longitude,
+    method: parcelController.pickupAddress!.method,
+    zoneId: parcelController.pickupAddress!.zoneId,
+    id: parcelController.pickupAddress!.id,
+    zoneIds: parcelController.pickupAddress!.zoneIds,
+    location: _senderLocationController.text.trim(),
+    email: _guestSenderEmailController.text.trim(),
+    zoneData: parcelController.pickupAddress!.zoneData,
+    productType: _senderProductTypeController.text.trim(),
+    productPrice: _senderProductPriceController.text.trim(),
+    areaName: _senderAreaNameController.text.trim(),
+  );
+
+  parcelController.setPickupAddress(pickup, true);
+  _tabController!.animateTo(1);
+}
+
+  }
+
+
+Future<bool> _confirmSenderLocation({
+  required String location_name,
+}) async {
+  bool confirmed = false;
+
+  await Get.dialog(
+    AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      title: Text(
+        'confirm_pickup_location'.tr,
+        style: robotoBold,
+        textAlign: TextAlign.start,
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'pickup_location_confirmation_desc'.tr,
+            style: robotoRegular,
+          ),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+          Row(
+            children: [
+              const Icon(Icons.location_on, size: 18),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  location_name,
+                  style: robotoMedium,
+                ),
+              ),
+            ],
+          ),
+         
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () {
+            confirmed = false;
+            Get.back();
+          },
+          child: Text('edit'.tr),
+        ),
+        ElevatedButton(
+          onPressed: () {
+            confirmed = true;
+            Get.back();
+          },
+          child: Text('confirm'.tr),
+        ),
+      ],
+    ),
+    barrierDismissible: false,
+  );
+
+  return confirmed;
+}
 
 }

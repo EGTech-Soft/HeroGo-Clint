@@ -1344,5 +1344,10 @@
   "add_receiver_location": "إضف موقع المستلم",
    "enter_detailed_location": "أدخل العنوان التفصيلي",
   "please_enter_receiver_email": "يرجى إدخال بريد المستلم الإلكتروني",
-   "previous_orders": "عدد الطلبات السابقة"
+   "previous_orders": "عدد الطلبات السابقة",
+    "order_price": "رسوم الطلب",
+      "confirm_pickup_location": "تأكيد موقع الاستلام",
+  "pickup_location_confirmation_desc": "من فضلك تأكد أن موقع الاستلام التالي صحيح:",
+  "confirm": "تأكيد",
+  "edit": "تعديل"
 }

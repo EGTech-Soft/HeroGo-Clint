@@ -98,16 +98,22 @@ class OrderCalculationWidget extends StatelessWidget {
               child: Column(
                 children: [
                   parcel ? Column(children: [
-
+                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        Text('order_price'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                        Text('(+) ${order.productPrice}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            // textDirection: TextDirection.ltr
+                        ),
+                    ]),
+                    const SizedBox(height: 10),
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      
                       Text('delivery_fee'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text(
                         '(+) ${order.deliveryCharge}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                         // textDirection: TextDirection.ltr,
                       ),
                     ]),
-                    const SizedBox(height: 10),
-
+                     const SizedBox(height: 10),
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                         Text('delivery_man_tips'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                         Text('(+) ${order.dmTips}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),

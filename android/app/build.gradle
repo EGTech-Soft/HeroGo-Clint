@@ -30,7 +30,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace "com.mrtayer.client"
+    namespace "com.hero.herogo"
     compileSdk 35
     ndkVersion flutter.ndkVersion
     ndkVersion = "27.0.12077973"
@@ -49,7 +49,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.mrtayer.client"
+        applicationId "com.hero.herogo"
         minSdkVersion 23
         targetSdkVersion 34
         versionCode flutterVersionCode.toInteger()

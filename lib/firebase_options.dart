@@ -50,20 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCbKpB9AhImvP7eELWNOc2uLGt7dY0jhGY',
-    appId: '1:269151833269:android:d6b2cbcd91bdde7c5bc2fc',
-    messagingSenderId: '269151833269',
-    projectId: 'mrtayer-dcf3c',
-    storageBucket: 'mrtayer-dcf3c.firebasestorage.app',
+    apiKey: 'AIzaSyB70FJ55LGWYfpNIo_7jYdN_mngtIBK6cc',
+    appId: '1:683406990675:android:56b4f980680d86a2d495a6',
+    messagingSenderId: '683406990675',
+    projectId: 'hero-go-87db0',
+    storageBucket: 'hero-go-87db0.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyD2R6kWBkEeUQTEH5LXBztwzy_J5tiEhZI',
-    appId: '1:269151833269:ios:ba90a57a6b46e88a5bc2fc',
-    messagingSenderId: '269151833269',
-    projectId: 'mrtayer-dcf3c',
-    storageBucket: 'mrtayer-dcf3c.firebasestorage.app',
-    iosBundleId: 'com.onmrhost.mrtayer',
+    apiKey: 'AIzaSyA6p2Wb2NU5_6OZ9tfNZ-FYve3a9NIrTnI',
+    appId: '1:683406990675:ios:825a657bd90652eed495a6',
+    messagingSenderId: '683406990675',
+    projectId: 'hero-go-87db0',
+    storageBucket: 'hero-go-87db0.firebasestorage.app',
+    iosBundleId: 'com.hero.herogo',
   );
-
 }

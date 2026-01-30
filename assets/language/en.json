@@ -1353,7 +1353,13 @@
   "add_receiver_location": "Add Receiver Location",
   "enter_detailed_location": "Enter Detailed Location",
   "please_enter_receiver_email": "Please enter receiver email",
-   "previous_orders": "Previous Orders"
+   "previous_orders": "Previous Orders",
+     "order_price": "Order Price",
+       "confirm_pickup_location": "Confirm pickup location",
+  "pickup_location_confirmation_desc": "Please confirm the following pickup location:",
+  "confirm": "Confirm",
+  "edit": "Edit"
+
 
 
 }
