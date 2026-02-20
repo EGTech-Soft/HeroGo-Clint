@@ -164,7 +164,10 @@ class OrderViewWidget extends StatelessWidget {
                                         )),
                                       ),
                                     ) : const SizedBox(),
-
+                                     Text(
+                                      "${'from'.tr} ${paginatedOrderModel.orders![index].areaName} - ${'to'.tr} ${paginatedOrderModel.orders![index].receiverDetails!.areaName}",
+                                      style: robotoRegular.copyWith(color: Theme.of(context).dividerColor, fontSize: Dimensions.fontSizeSmall),
+                                    ),
                                     Text(
                                       DateConverter.dateTimeStringToDateTime(paginatedOrderModel.orders![index].createdAt!),
                                       style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),

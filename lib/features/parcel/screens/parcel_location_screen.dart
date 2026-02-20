@@ -1,6 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:tayer/features/splash/controllers/splash_controller.dart';
 import 'package:tayer/features/profile/controllers/profile_controller.dart';
@@ -43,6 +44,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     final TextEditingController _receiverAreaNameController = TextEditingController();
     final TextEditingController _senderProductTypeController = TextEditingController();
     final TextEditingController _senderProductPriceController = TextEditingController();
+      final storage = GetStorage(); 
 
   TabController? _tabController;
   String? _countryDialCode;
@@ -82,6 +84,10 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
         _countryDialCode = await splitPhoneNumber(Get.find<ProfileController>().userInfoModel != null ? Get.find<ProfileController>().userInfoModel!.phone! : '', true);
         _senderPhoneController.text = await splitPhoneNumber(Get.find<ProfileController>().userInfoModel != null ? Get.find<ProfileController>().userInfoModel!.phone! : '', false);
       }
+
+       // Load cached sender location data
+      _loadCachedSenderData();
+
       Get.find<ParcelController>().setCountryCode(_countryDialCode!, true);
       Get.find<ParcelController>().setCountryCode(_countryDialCode!, false);
       setState(() {});
@@ -92,6 +98,25 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
       Get.find<ParcelController>().setIsPickedUp(_tabController!.index == 0, false);
       Get.find<ParcelController>().setIsSender(_tabController!.index == 0, true);
     });
+  }
+
+  void _loadCachedSenderData() {
+    String? cachedAreaName = storage.read('sender_area_name');
+    String? cachedLocation = storage.read('sender_location');
+    
+    if (cachedAreaName != null && cachedAreaName.isNotEmpty) {
+      _senderAreaNameController.text = cachedAreaName;
+    }
+    
+    if (cachedLocation != null && cachedLocation.isNotEmpty) {
+      _senderLocationController.text = cachedLocation;
+    }
+  }
+
+  // Add method to save cached data
+  Future<void> _saveSenderData() async {
+    await storage.write('sender_area_name', _senderAreaNameController.text.trim());
+    await storage.write('sender_location', _senderLocationController.text.trim());
   }
 
    Future<String> splitPhoneNumber(String number, bool returnCountyCode) async {
@@ -333,6 +358,9 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     // user wants to edit location
     return;
   }
+
+   // Save sender data to cache BEFORE moving to next tab
+      await _saveSenderData();
 
   AddressModel pickup = AddressModel(
     address: parcelController.pickupAddress!.address,

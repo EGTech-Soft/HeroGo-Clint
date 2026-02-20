@@ -14,6 +14,7 @@ import 'package:tayer/features/notification/domain/models/notification_body_mode
 import 'package:tayer/firebase_options.dart';
 import 'package:tayer/helper/address_helper.dart';
 import 'package:tayer/helper/auth_helper.dart';
+import 'package:tayer/helper/get_di.dart' as GetStorage;
 import 'package:tayer/helper/notification_helper.dart';
 import 'package:tayer/helper/responsive_helper.dart';
 import 'package:tayer/helper/route_helper.dart';
@@ -40,10 +41,11 @@ Future<void> main() async {
   }
   setPathUrlStrategy();
 
-
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  
+  await GetStorage.init();
 
   FlutterError.onError = (errorDetails) {
     FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);

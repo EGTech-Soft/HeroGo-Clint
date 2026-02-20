@@ -120,7 +120,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
           if(parcelController.distance != -1 && parcelController.extraCharge != null) {
             charge = _calculateParcelDeliveryCharge(parcelController: parcelController, parcelCategory: widget.parcelCategory, zoneId: widget.pickedUpAddress.zoneId!);
             dmTips = parcelController.tips;
-            total = charge + dmTips + additionalCharge;
+            total = charge + dmTips + additionalCharge + (widget.pickedUpAddress.productPrice != null ? double.parse(widget.pickedUpAddress.productPrice!) : 0);
           }
 
 
@@ -515,6 +515,14 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Text('order_summary'.tr, style: robotoMedium),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text('cash_on_delivery'.tr, style: robotoRegular),
+                  Text(
+                    widget.pickedUpAddress.productPrice != null ? PriceConverter.convertPrice(double.parse(widget.pickedUpAddress.productPrice!)) : PriceConverter.convertPrice(0),
+                    style: robotoRegular.copyWith(color: parcelController.distance == -1 ? Colors.red : Theme.of(context).textTheme.bodyMedium!.color),
+                  ),
+                ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

@@ -65,6 +65,7 @@ dependencies:
 #  universal_io: ^2.2.2
   rename_app:
   change_app_package_name:
+  get_storage:
 
 dependency_overrides:
   collection: ^1.19.1
