@@ -58,7 +58,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).cardColor,
-      appBar: ResponsiveHelper.isDesktop(context) ? null : CustomAppBar(title: 'forgot_password'.tr),
+      appBar: ResponsiveHelper.isDesktop(context) ? null : CustomAppBar(title: 'forgot_password_without_question_mark'.tr),
       body: Center(child: SingleChildScrollView(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(),

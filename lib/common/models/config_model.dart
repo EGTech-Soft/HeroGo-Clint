@@ -81,6 +81,12 @@ class ConfigModel {
   bool? countryPickerStatus;
   bool? firebaseOtpVerification;
   CentralizeLoginSetup? centralizeLoginSetup;
+  int? parcelBaseDistance;
+  int? parcelBaseFare;
+  int? parcelPerKmAfterBase;
+  int? parcelMaxDistance;
+  int? parcelMaxFare;
+
 
   ConfigModel({
     this.businessName,
@@ -161,6 +167,11 @@ class ConfigModel {
     this.countryPickerStatus,
     this.firebaseOtpVerification,
     this.centralizeLoginSetup,
+    this.parcelBaseDistance,
+    this.parcelBaseFare,
+    this.parcelPerKmAfterBase,
+    this.parcelMaxDistance,
+    this.parcelMaxFare,
   });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -268,6 +279,11 @@ class ConfigModel {
     countryPickerStatus = json['country_picker_status'] == 1;
     firebaseOtpVerification = json['firebase_otp_verification'] == 1;
     centralizeLoginSetup = json['centralize_login'] != null ? CentralizeLoginSetup.fromJson(json['centralize_login']) : null;
+    parcelBaseDistance = json['parcel_base_distance'];
+    parcelBaseFare = json['parcel_base_fare'];
+    parcelPerKmAfterBase = json['parcel_per_km_after_base'];
+    parcelMaxDistance = json['parcel_max_distance'];
+    parcelMaxFare = json['parcel_max_fare'];
   }
 
   Map<String, dynamic> toJson() {
@@ -368,6 +384,11 @@ class ConfigModel {
     data['subscription_free_trial_type'] = subscriptionFreeTrialType;
     data['country_picker_status'] = countryPickerStatus;
     data['firebase_otp_verification'] = firebaseOtpVerification;
+    data['parcel_base_distance'] = parcelBaseDistance;
+    data['parcel_base_fare'] = parcelBaseFare;
+    data['parcel_per_km_after_base'] = parcelPerKmAfterBase;
+    data['parcel_max_distance'] = parcelMaxDistance;
+    data['parcel_max_fare'] = parcelMaxFare;
     if (centralizeLoginSetup != null) {
       data['centralize_login'] = centralizeLoginSetup!.toJson();
     }

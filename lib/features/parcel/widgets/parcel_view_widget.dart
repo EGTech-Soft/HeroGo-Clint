@@ -270,7 +270,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                           titleText: 'product_price'.tr,
                           labelText: 'product_price'.tr,
                           controller: widget.productPriceController,
-                          inputType: TextInputType.text,
+                          inputType: TextInputType.number,
                           focusNode: productPriceNode,
                           nextFocus: nameNode,
                           inputAction: TextInputAction.done,

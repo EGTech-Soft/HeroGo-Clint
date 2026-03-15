@@ -20,7 +20,8 @@
   "password": "كلمه المرور",
   "confirm_password": "تأكيد كلمة المرور",
   "remember_me": "تذكرنى",
-  "forgot_password": "هل نسيت كلمة المرور",
+  "forgot_password": "هل نسيت كلمة المرور ؟",
+  "forgot_password_without_question_mark" :"هل نسيت كلمة المرور",
   "first_name": "الاسم الأول",
   "last_name": "الكنية",
   "phone": "هاتف",
@@ -839,7 +840,7 @@
   "yes_accept": "نعم اقبل",
   "guest_user": "حساب زائر",
   "login_to_view_all_feature": "تسجيل الدخول لعرض جميع الميزات",
-  "login": "دخول",
+  "login": "تسجيل الدخول",
   "loading": "تحميل...",
   "please_login_to_continue": "الرجاء تسجيل الدخول للمتابعة",
   "upload_profile_picture": "تحميل ملف تعريف \n صورة",
@@ -1349,5 +1350,6 @@
       "confirm_pickup_location": "تأكيد موقع الاستلام",
   "pickup_location_confirmation_desc": "من فضلك تأكد أن موقع الاستلام التالي صحيح:",
   "confirm": "تأكيد",
-  "edit": "تعديل"
+  "edit": "تعديل",
+  "InvalidPhoneNumberOrPassword":"رقم الهاتف أو كلمة المرور غير صحيحة"
 }

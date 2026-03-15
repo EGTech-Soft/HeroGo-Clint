@@ -224,7 +224,7 @@ class _SignInViewState extends State<SignInView> {
               _processSuccessSetup(authController, phone, isPhone, password, status);
             }
           } else {
-            showCustomSnackBar(status.message);
+            showCustomSnackBar(status.message=="User credential does not match"?"InvalidPhoneNumberOrPassword".tr:status.message);
           }
         });
       }

@@ -39,10 +39,13 @@ class ManualLoginWidget extends StatelessWidget {
       }
       
       return Column(mainAxisSize: MainAxisSize.min, children: [
-        Align(
-          alignment: Alignment.topLeft,
-          child: Text('login'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
-        ),
+       'login'.tr=="تسجيل الدخول"? Align(
+              alignment: Alignment.topRight,
+              child: Text('login'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+            ):Align(
+              alignment: Alignment.topLeft,
+              child: Text('login'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+            ),
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
         CustomTextField(
@@ -126,7 +129,7 @@ class ManualLoginWidget extends StatelessWidget {
             onPressed: () {
               Get.toNamed(RouteHelper.getForgotPassRoute());
             },
-            child: Text('${'forgot_password'.tr}?', style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+            child: Text('${'forgot_password'.tr}', style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
           ),
         ]),
 
@@ -192,7 +195,10 @@ class ManualLoginWidget extends StatelessWidget {
         Expanded(
           flex: 6,
           child: Column(children: [
-            Align(
+           'login'.tr=="تسجيل الدخول"? Align(
+              alignment: Alignment.topRight,
+              child: Text('login'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+            ):Align(
               alignment: Alignment.topLeft,
               child: Text('login'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
             ),
@@ -288,7 +294,7 @@ class ManualLoginWidget extends StatelessWidget {
                     Get.toNamed(RouteHelper.getForgotPassRoute());
                   }
                 },
-                child: Text('${'forgot_password'.tr}?', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                child: Text('${'forgot_password'.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
               ),
             ]),
 
