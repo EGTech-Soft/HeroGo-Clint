@@ -196,7 +196,8 @@ class DashboardScreenState extends State<DashboardScreen> {
                               const MenuScreen()
                             ];
                             return Container(
-                              width: size.width, height: GetPlatform.isIOS ? 80 : 65,
+                              width: size.width, height: GetPlatform.isIOS ? 80 : 65 + MediaQuery.of(context).padding.bottom,
+                              padding: EdgeInsets.only(bottom: GetPlatform.isIOS ? 0 : MediaQuery.of(context).padding.bottom),
                               decoration: BoxDecoration(
                                 color: Theme.of(context).cardColor,
                                 borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
@@ -268,7 +269,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ]),
 
-                  persistentContentHeight: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? 0 : GetPlatform.isIOS ? 110 : 100,
+                  persistentContentHeight: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? 0 : GetPlatform.isIOS ? 110 : 100 + MediaQuery.of(context).padding.bottom,
 
                   onIsContractedCallback: () {
                     if(!orderController.showOneOrder) {
