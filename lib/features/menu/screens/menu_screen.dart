@@ -274,7 +274,7 @@ class _MenuScreenState extends State<MenuScreen> {
                         Get.find<FavouriteController>().removeFavourite();
                         await Get.find<AuthController>().clearSharedData();
                         Get.find<HomeController>().forcefullyNullCashBackOffers();
-                        Get.offAllNamed(RouteHelper.getInitialRoute());
+                        Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
                       }), useSafeArea: false);
                     }else {
                       Get.find<FavouriteController>().removeFavourite();

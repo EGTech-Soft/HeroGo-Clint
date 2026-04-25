@@ -100,7 +100,7 @@ class OrderCalculationWidget extends StatelessWidget {
                   parcel ? Column(children: [
                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                         Text('order_price'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                        Text('(+) ${order.productPrice}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                        Text('(+) ${order.productPrice ?? 0}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                             // textDirection: TextDirection.ltr
                         ),
                     ]),
@@ -109,14 +109,14 @@ class OrderCalculationWidget extends StatelessWidget {
                       
                       Text('delivery_fee'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text(
-                        '(+) ${order.deliveryCharge}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                        '(+) ${order.deliveryCharge ?? 0}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                         // textDirection: TextDirection.ltr,
                       ),
                     ]),
                      const SizedBox(height: 10),
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                         Text('delivery_man_tips'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                        Text('(+) ${order.dmTips}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                        Text('(+) ${order.dmTips ?? 0}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                             // textDirection: TextDirection.ltr
                         ),
                     ]),
@@ -317,9 +317,9 @@ class OrderCalculationWidget extends StatelessWidget {
             AuthHelper.isLoggedIn() ? TextButton(
               onPressed: () async {
                 if(ResponsiveHelper.isDesktop(context)) {
-                  await Get.dialog(Dialog(child: SupportReasonBottomSheet(orderId: order.id!, timerCancel: timerCancel, startApiCall: startApiCall,)));
+                  await Get.dialog(Dialog(child: SupportReasonBottomSheet(orderId: order.id ?? 0, timerCancel: timerCancel, startApiCall: startApiCall,)));
                 } else {
-                  await Get.bottomSheet(SupportReasonBottomSheet(orderId: order.id!, timerCancel: timerCancel, startApiCall: startApiCall,), backgroundColor: Colors.transparent, isScrollControlled: true,);
+                  await Get.bottomSheet(SupportReasonBottomSheet(orderId: order.id ?? 0, timerCancel: timerCancel, startApiCall: startApiCall,), backgroundColor: Colors.transparent, isScrollControlled: true,);
                 }
               },
               child: Row(

@@ -137,8 +137,6 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
           Get.find<AuthController>().socialLogout();
           Get.find<FavouriteController>().removeFavourite();
           if(ResponsiveHelper.isDesktop(Get.context)) {
-            Get.offAllNamed(RouteHelper.getInitialRoute());
-          }else{
             Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
           }
         }), useSafeArea: false);

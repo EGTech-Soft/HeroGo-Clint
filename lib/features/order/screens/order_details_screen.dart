@@ -133,7 +133,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
             additionalCharge = order.additionalCharge!;
             extraPackagingCharge = order.extraPackagingAmount!;
             referrerBonusAmount = order.referrerBonusAmount!;
-            deliveryManDeliveredOrdersCount = widget.orderModel!.deliveryManDeliveredOrdersCount ?? 0;
+            deliveryManDeliveredOrdersCount = widget.orderModel?.deliveryManDeliveredOrdersCount ?? 0;
             
             if(prescriptionOrder) {
               double orderAmount = order.orderAmount ?? 0;
@@ -178,7 +178,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
           }
           double subTotal = itemsPrice + addOns;
-          double total = double.parse(widget.orderModel!.productPrice!)+itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips + additionalCharge + extraPackagingCharge - referrerBonusAmount;
+          double total = (double.tryParse(widget.orderModel?.productPrice ?? '0') ?? 0) + itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips + additionalCharge + extraPackagingCharge - referrerBonusAmount;
 
           return orderController.orderDetails != null && order != null && orderController.trackModel != null ? Column(children: [
             ResponsiveHelper.isDesktop(context) ? Container(

@@ -28,7 +28,11 @@ ThemeData light({Color color = const Color(0xFF2E7D32)}) => ThemeData(
     foregroundColor: color,
     elevation: 0,
     iconTheme: IconThemeData(color: color),
-    titleTextStyle: TextStyle(color: const Color(0xFF263238), fontSize: 18, fontFamily: AppConstants.fontFamily),
+    titleTextStyle: TextStyle(
+      color: const Color(0xFF263238),
+      fontSize: 18,
+      fontFamily: AppConstants.fontFamily,
+    ),
   ),
   textButtonTheme: TextButtonThemeData(
     style: TextButton.styleFrom(foregroundColor: color),
@@ -39,17 +43,24 @@ ThemeData light({Color color = const Color(0xFF2E7D32)}) => ThemeData(
     onPrimary: Colors.white,
     onSurface: const Color(0xFF263238),
   ).copyWith(surface: const Color(0xFFFCFCFC), error: const Color(0xFFE84D4F)),
-  popupMenuTheme: const PopupMenuThemeData(color: Colors.white, surfaceTintColor: Colors.white),
+  popupMenuTheme: const PopupMenuThemeData(
+    color: Colors.white,
+    surfaceTintColor: Colors.white,
+  ),
   dialogTheme: const DialogThemeData(surfaceTintColor: Colors.white),
   floatingActionButtonTheme: FloatingActionButtonThemeData(
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(500)),
     backgroundColor: color,
     foregroundColor: Colors.white,
   ),
-  bottomAppBarTheme: const BottomAppBarTheme(
-    surfaceTintColor: Colors.white, height: 60,
+  bottomAppBarTheme: const BottomAppBarThemeData(
+    surfaceTintColor: Colors.white,
+    height: 60,
     padding: EdgeInsets.symmetric(vertical: 5),
   ),
-  dividerTheme: const DividerThemeData(thickness: 0.2, color: Color(0xFFBDBDBD)),
+  dividerTheme: const DividerThemeData(
+    thickness: 0.2,
+    color: Color(0xFFBDBDBD),
+  ),
   tabBarTheme: const TabBarThemeData(dividerColor: Colors.transparent),
 );

@@ -1,4 +1,5 @@
 import 'package:tayer/features/review/controllers/review_controller.dart';
+import 'package:tayer/helper/route_helper.dart';
 import 'package:tayer/features/review/domain/models/review_body_model.dart';
 import 'package:tayer/features/order/domain/models/order_details_model.dart';
 import 'package:tayer/helper/price_converter.dart';
@@ -148,6 +149,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                             if (value.isSuccess) {
                               showCustomSnackBar(value.message, isError: false);
                               reviewController.setReview(index, '');
+                              Get.offAllNamed(RouteHelper.getInitialRoute());
                             } else {
                               showCustomSnackBar(value.message);
                             }
