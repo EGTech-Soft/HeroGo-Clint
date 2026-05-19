@@ -33,17 +33,28 @@ class SplashScreenState extends State<SplashScreen> {
     super.initState();
 
     bool firstTime = true;
-    _onConnectivityChanged = Connectivity().onConnectivityChanged.listen((List<ConnectivityResult> result) {
-      bool isConnected = result.contains(ConnectivityResult.wifi) || result.contains(ConnectivityResult.mobile);
+    _onConnectivityChanged = Connectivity().onConnectivityChanged.listen((
+      List<ConnectivityResult> result,
+    ) {
+      bool isConnected =
+          result.contains(ConnectivityResult.wifi) ||
+          result.contains(ConnectivityResult.mobile);
 
-      if(!firstTime) {
-        isConnected ? ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar() : const SizedBox();
-        ScaffoldMessenger.of(Get.context!).showSnackBar(SnackBar(
-          backgroundColor: isConnected ? Colors.green : Colors.red,
-          duration: Duration(seconds: isConnected ? 3 : 6000),
-          content: Text(isConnected ? 'connected'.tr : 'no_connection'.tr, textAlign: TextAlign.center),
-        ));
-        if(isConnected) {
+      if (!firstTime) {
+        isConnected
+            ? ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar()
+            : const SizedBox();
+        ScaffoldMessenger.of(Get.context!).showSnackBar(
+          SnackBar(
+            backgroundColor: isConnected ? Colors.green : Colors.red,
+            duration: Duration(seconds: isConnected ? 3 : 6000),
+            content: Text(
+              isConnected ? 'connected'.tr : 'no_connection'.tr,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        );
+        if (isConnected) {
           _route();
         }
       }
@@ -52,11 +63,11 @@ class SplashScreenState extends State<SplashScreen> {
     });
 
     Get.find<SplashController>().initSharedData();
-    if((AuthHelper.getGuestId().isNotEmpty || AuthHelper.isLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
+    if ((AuthHelper.getGuestId().isNotEmpty || AuthHelper.isLoggedIn()) &&
+        Get.find<SplashController>().cacheModule != null) {
       Get.find<CartController>().getCartDataOnline();
     }
     _route();
-
   }
 
   @override
@@ -68,18 +79,19 @@ class SplashScreenState extends State<SplashScreen> {
 
   void _route() {
     Get.find<SplashController>().getConfigData().then((isSuccess) {
-      if(isSuccess) {
+      if (isSuccess) {
         Timer(const Duration(seconds: 1), () async {
           double? minimumVersion = _getMinimumVersion();
-          bool isMaintenanceMode = Get.find<SplashController>().configModel!.maintenanceMode!;
+          bool isMaintenanceMode =
+              Get.find<SplashController>().configModel!.maintenanceMode!;
           bool needsUpdate = AppConstants.appVersion < minimumVersion!;
 
-          if(needsUpdate || isMaintenanceMode) {
+          if (needsUpdate || isMaintenanceMode) {
             Get.offNamed(RouteHelper.getUpdateRoute(needsUpdate));
-          }else {
-            if(widget.body != null) {
+          } else {
+            if (widget.body != null) {
               _forNotificationRouteProcess(widget.body);
-            }else {
+            } else {
               _handleUserRouting();
             }
           }
@@ -101,16 +113,34 @@ class SplashScreenState extends State<SplashScreen> {
     final notificationType = notificationBody?.notificationType;
 
     final Map<NotificationType, Function> notificationActions = {
-      NotificationType.order: () => Get.toNamed(RouteHelper.getOrderDetailsRoute(widget.body!.orderId, fromNotification: true)),
-      NotificationType.block: () => Get.offNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
-      NotificationType.unblock: () => Get.offNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
-      NotificationType.message: () =>  Get.toNamed(RouteHelper.getChatRoute(notificationBody: widget.body, conversationID: widget.body!.conversationId, fromNotification: true)),
+      NotificationType.order: () => Get.toNamed(
+        RouteHelper.getOrderDetailsRoute(
+          widget.body!.orderId,
+          fromNotification: true,
+        ),
+      ),
+      NotificationType.block: () =>
+          Get.offNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
+      NotificationType.unblock: () =>
+          Get.offNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
+      NotificationType.message: () => Get.toNamed(
+        RouteHelper.getChatRoute(
+          notificationBody: widget.body,
+          conversationID: widget.body!.conversationId,
+          fromNotification: true,
+        ),
+      ),
       NotificationType.otp: () => null,
-      NotificationType.add_fund: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
-      NotificationType.referral_earn: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
-      NotificationType.cashback: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
-      NotificationType.loyalty_point: () => Get.toNamed(RouteHelper.getLoyaltyRoute(fromNotification: true)),
-      NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
+      NotificationType.add_fund: () =>
+          Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+      NotificationType.referral_earn: () =>
+          Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+      NotificationType.cashback: () =>
+          Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+      NotificationType.loyalty_point: () =>
+          Get.toNamed(RouteHelper.getLoyaltyRoute(fromNotification: true)),
+      NotificationType.general: () =>
+          Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
     };
 
     notificationActions[notificationType]?.call();
@@ -119,19 +149,22 @@ class SplashScreenState extends State<SplashScreen> {
   Future<void> _forLoggedInUserRouteProcess() async {
     Get.find<AuthController>().updateToken();
     if (AddressHelper.getUserAddressFromSharedPref() != null) {
-      if(Get.find<SplashController>().module != null) {
+      if (Get.find<SplashController>().module != null) {
         await Get.find<FavouriteController>().getFavouriteList();
       }
       Get.offNamed(RouteHelper.getInitialRoute(fromSplash: true));
     } else {
-      Get.find<LocationController>().navigateToLocationScreen('splash', offNamed: true);
+      Get.find<LocationController>().navigateToLocationScreen(
+        'splash',
+        offNamed: true,
+      );
     }
   }
 
   void _newlyRegisteredRouteProcess() {
-    if(AppConstants.languages.length > 1) {
+    if (AppConstants.languages.length > 1) {
       Get.offNamed(RouteHelper.getLanguageRoute('splash'));
-    }else {
+    } else {
       Get.offNamed(RouteHelper.getOnBoardingRoute());
     }
   }
@@ -140,7 +173,10 @@ class SplashScreenState extends State<SplashScreen> {
     if (AddressHelper.getUserAddressFromSharedPref() != null) {
       Get.offNamed(RouteHelper.getInitialRoute(fromSplash: true));
     } else {
-      Get.find<LocationController>().navigateToLocationScreen('splash', offNamed: true);
+      Get.find<LocationController>().navigateToLocationScreen(
+        'splash',
+        offNamed: true,
+      );
     }
   }
 
@@ -149,40 +185,45 @@ class SplashScreenState extends State<SplashScreen> {
       _forLoggedInUserRouteProcess();
     } else if (Get.find<SplashController>().showIntro() == true) {
       _newlyRegisteredRouteProcess();
-    } else if (AuthHelper.isGuestLoggedIn()) {
-      _forGuestUserRouteProcess();
     } else {
-      await Get.find<AuthController>().guestLogin();
-      _forGuestUserRouteProcess();
+      Get.offNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     Get.find<SplashController>().initSharedData();
-    if(AddressHelper.getUserAddressFromSharedPref() != null && AddressHelper.getUserAddressFromSharedPref()!.zoneIds == null) {
+    if (AddressHelper.getUserAddressFromSharedPref() != null &&
+        AddressHelper.getUserAddressFromSharedPref()!.zoneIds == null) {
       Get.find<AuthController>().clearSharedAddress();
     }
 
     return Scaffold(
       key: _globalKey,
-      body: GetBuilder<SplashController>(builder: (splashController) {
-        return Center(
-          child: splashController.hasConnection ? Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset(Images.logo, width: 200),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-              Text('suffix_name'.tr,
-                  style: TextStyle(
-                    fontSize: 22.0,
-                    fontFamily: 'Roboto',
-                    fontWeight: FontWeight.w500,
-                  ), textAlign: TextAlign.center),
-            ],
-          ) : NoInternetScreen(child: SplashScreen(body: widget.body)),
-        );
-      }),
+      body: GetBuilder<SplashController>(
+        builder: (splashController) {
+          return Center(
+            child: splashController.hasConnection
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(Images.logo, width: 200),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
+                      Text(
+                        'suffix_name'.tr,
+                        style: TextStyle(
+                          fontSize: 22.0,
+                          fontFamily: 'Roboto',
+                          fontWeight: FontWeight.w500,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  )
+                : NoInternetScreen(child: SplashScreen(body: widget.body)),
+          );
+        },
+      ),
     );
   }
 }
