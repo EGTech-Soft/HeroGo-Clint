@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -233,9 +235,12 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
                                 controller: _tabController,
                                 labelColor: Theme.of(context).primaryColor,
                                 unselectedLabelColor: Colors.black,
-                                onTap: (int index) {
+                                onTap: (int index) async {
                                   if (index == 1) {
-                                    _validateSender(parcelController);
+                                    await _validateLocations(
+                                      parcelController,
+                                      fromTabTap: true,
+                                    );
                                   }
                                 },
                                 unselectedLabelStyle: robotoRegular.copyWith(
@@ -252,7 +257,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
                                       vertical: Dimensions.paddingSizeSmall,
                                     ),
                                     child: Text(
-                                      'sender_info'.tr,
+                                      'parcel_locations_tab'.tr,
                                       style: robotoMedium.copyWith(
                                         fontSize: Dimensions.fontSizeLarge,
                                         color: parcelController.isSender
@@ -264,7 +269,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
                                     ),
                                   ),
                                   Text(
-                                    'receiver_info'.tr,
+                                    'parcel_order_details_tab'.tr,
                                     style: robotoMedium.copyWith(
                                       fontSize: Dimensions.fontSizeLarge,
                                       color: !parcelController.isSender
@@ -287,19 +292,54 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
                           controller: _tabController,
                           physics: const NeverScrollableScrollPhysics(),
                           children: [
-                            ParcelViewWidget(
-                              isSender: true,
-                              nameController: _senderNameController,
-                              phoneController: _senderPhoneController,
-                              bottomButton: _bottomButton(),
-                              locationController: _senderLocationController,
-                              areaNameController: _senderAreaNameController,
-                              countryCode: parcelController.senderCountryCode,
-                              guestEmailController: _guestSenderEmailController,
-                              productTypeController:
-                                  _senderProductTypeController,
-                              productPriceController:
-                                  _senderProductPriceController,
+                            Column(
+                              children: [
+                                ParcelViewWidget(
+                                  isSender: true,
+                                  nameController: _senderNameController,
+                                  phoneController: _senderPhoneController,
+                                  bottomButton: _bottomButton(),
+                                  locationController: _senderLocationController,
+                                  areaNameController: _senderAreaNameController,
+                                  countryCode:
+                                      parcelController.senderCountryCode,
+                                  guestEmailController:
+                                      _guestSenderEmailController,
+                                  showLocationSection: true,
+                                  showAreaNameField: false,
+                                  showDetailedLocationField: false,
+                                  showProductInfoSection: false,
+                                  showContactInfoSection: false,
+                                  enableInternalScroll: false,
+                                  useFooterView: false,
+                                  compactSpacing: true,
+                                ),
+                                const SizedBox(
+                                  height: Dimensions.paddingSizeSmall,
+                                ),
+                                ParcelViewWidget(
+                                  isSender: false,
+                                  nameController: _receiverNameController,
+                                  phoneController: _receiverPhoneController,
+                                  bottomButton: _bottomButton(),
+                                  locationController:
+                                      _receiverLocationController,
+                                  areaNameController:
+                                      _receiverAreaNameController,
+                                  countryCode:
+                                      parcelController.receiverCountryCode,
+                                  guestEmailController:
+                                      _guestReceiverEmailController,
+                                  showLocationSection: true,
+                                  showAreaNameField: false,
+                                  showDetailedLocationField: false,
+                                  showProductInfoSection: false,
+                                  showContactInfoSection: false,
+                                  enableInternalScroll: false,
+                                  useFooterView: false,
+                                  compactSpacing: true,
+                                ),
+                              ],
                             ),
                             ParcelViewWidget(
                               isSender: false,
@@ -308,9 +348,21 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
                               bottomButton: _bottomButton(),
                               locationController: _receiverLocationController,
                               areaNameController: _receiverAreaNameController,
+                              secondaryAreaNameController:
+                                  _senderAreaNameController,
                               countryCode: parcelController.receiverCountryCode,
                               guestEmailController:
                                   _guestReceiverEmailController,
+                              showLocationSection: false,
+                              showAreaNameField: true,
+                              showDetailedLocationField: false,
+                              showProductInfoSection: true,
+                              showContactInfoSection: true,
+                              compactSpacing: true,
+                              productTypeController:
+                                  _senderProductTypeController,
+                              productPriceController:
+                                  _senderProductPriceController,
                             ),
                           ],
                         ),
@@ -337,12 +389,12 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
           margin: ResponsiveHelper.isDesktop(context)
               ? null
               : const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          buttonText: parcelController.isSender
+          buttonText: _tabController?.index == 0
               ? 'continue'.tr
               : 'save_and_continue'.tr,
           onPressed: () async {
             if (_tabController!.index == 0) {
-              _validateSender(parcelController);
+              _validateLocations(parcelController);
             } else {
               String numberWithCountryCode =
                   '${parcelController.receiverCountryCode ?? ''}${_receiverPhoneController.text.trim()}';
@@ -361,20 +413,39 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
                 showCustomSnackBar('invalid_phone_number'.tr);
               } else if (_receiverAreaNameController.text.isEmpty) {
                 showCustomSnackBar('enter_area_name'.tr);
-              } else if (_receiverLocationController.text.isEmpty) {
-                showCustomSnackBar('enter_detailed_location'.tr);
-              } else if (AuthHelper.isGuestLoggedIn() &&
+              }
+              // Detailed location is optional by request (not required).
+              // else if (_receiverLocationController.text.isEmpty) {
+              //   showCustomSnackBar('enter_detailed_location'.tr);
+              // }
+              else if (AuthHelper.isGuestLoggedIn() &&
                   _guestReceiverEmailController.text.isEmpty) {
                 showCustomSnackBar('please_enter_receiver_email'.tr);
+              } else if (_senderProductTypeController.text.isEmpty) {
+                showCustomSnackBar('enter_product_type'.tr);
+              } else if (_senderProductPriceController.text.isEmpty) {
+                showCustomSnackBar('enter_product_price'.tr);
+              } else if (_senderProductPriceController.text.contains(
+                RegExp(r'[A-Za-z]'),
+              )) {
+                showCustomSnackBar('product_price_must_be_number'.tr);
               } else {
-                final bool isConfirmed = await _confirmSenderLocation(
-                  location_name: parcelController.destinationAddress!.address!,
-                );
-
-                if (!isConfirmed) {
-                  // user wants to edit location
-                  return;
-                }
+                _senderProductPriceController.text =
+                    CustomValidator.convertArabicNumber(
+                      _senderProductPriceController.text,
+                    );
+                final String senderName =
+                    _senderNameController.text.trim().isNotEmpty
+                    ? _senderNameController.text.trim()
+                    : (Get.find<ProfileController>().userInfoModel != null
+                          ? '${Get.find<ProfileController>().userInfoModel!.fName ?? ''} ${Get.find<ProfileController>().userInfoModel!.lName ?? ''}'
+                                .trim()
+                          : '');
+                final String senderPhone =
+                    _senderPhoneController.text.trim().isNotEmpty
+                    ? '${parcelController.senderCountryCode ?? ''}${_senderPhoneController.text.trim()}'
+                    : (Get.find<ProfileController>().userInfoModel?.phone ??
+                          '');
 
                 AddressModel destination = AddressModel(
                   address: parcelController.destinationAddress!.address,
@@ -392,10 +463,35 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
                   location: _receiverLocationController.text.trim(),
                   email: _guestReceiverEmailController.text.trim(),
                   zoneData: parcelController.destinationAddress!.zoneData,
-                  areaName: _receiverAreaNameController.text.trim(),
+                  areaName: _receiverAreaNameController.text.trim() ?? '',
                 );
 
                 parcelController.setDestinationAddress(destination);
+                AddressModel pickup = AddressModel(
+                  address: parcelController.pickupAddress!.address,
+                  additionalAddress:
+                      parcelController.pickupAddress!.additionalAddress,
+                  addressType: parcelController.pickupAddress!.addressType,
+                  contactPersonName: senderName,
+                  contactPersonNumber: senderPhone,
+                  latitude: parcelController.pickupAddress!.latitude,
+                  longitude: parcelController.pickupAddress!.longitude,
+                  method: parcelController.pickupAddress!.method,
+                  zoneId: parcelController.pickupAddress!.zoneId,
+                  id: parcelController.pickupAddress!.id,
+                  zoneIds: parcelController.pickupAddress!.zoneIds,
+                  location: _senderLocationController.text.trim(),
+                  email: _guestSenderEmailController.text.trim(),
+                  zoneData: parcelController.pickupAddress!.zoneData,
+                  productType: _senderProductTypeController.text.trim(),
+                  productPrice: _senderProductPriceController.text.trim(),
+                  areaName: _senderAreaNameController.text.trim(),
+                );
+                parcelController.setPickupAddress(pickup, true);
+
+                log(
+                  "pickupAddress: ${parcelController.pickupAddress!.toJson()}, destinationAddress: ${parcelController.destinationAddress!.toJson()}",
+                );
 
                 Get.toNamed(
                   RouteHelper.getParcelRequestRoute(
@@ -412,103 +508,54 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
     );
   }
 
-  Future<void> _validateSender(ParcelController parcelController) async {
-    String numberWithCountryCode =
-        '${parcelController.senderCountryCode ?? ''}${_senderPhoneController.text.trim()}';
-    PhoneValid phoneValid = await CustomValidator.isPhoneValid(
-      numberWithCountryCode,
-    );
-    numberWithCountryCode = phoneValid.phone;
-    // if price written in arabic numerals, convert it to english numerals
-    _senderProductPriceController.text = CustomValidator.convertArabicNumber(
-      _senderProductPriceController.text,
-    );
-
+  Future<void> _validateLocations(
+    ParcelController parcelController, {
+    bool fromTabTap = false,
+  }) async {
     if (parcelController.pickupAddress == null) {
       showCustomSnackBar('select_pickup_address'.tr);
-      _tabController!.animateTo(0);
-    } else if (_senderNameController.text.isEmpty) {
-      showCustomSnackBar('enter_sender_name'.tr);
-      _tabController!.animateTo(0);
-    } else if (_senderPhoneController.text.isEmpty) {
-      showCustomSnackBar('enter_sender_phone_number'.tr);
-      _tabController!.animateTo(0);
-    } else if (!phoneValid.isValid) {
-      showCustomSnackBar('invalid_phone_number'.tr);
-      _tabController!.animateTo(0);
-    } else if (AuthHelper.isGuestLoggedIn() &&
-        _guestSenderEmailController.text.isEmpty) {
-      showCustomSnackBar('please_enter_sender_email'.tr);
-      _tabController!.animateTo(0);
-    } else if (AuthHelper.isGuestLoggedIn() &&
-        !CustomValidator.isEmailValid(
-          _guestSenderEmailController.text.trim(),
-        )) {
-      showCustomSnackBar('enter_valid_email_address'.tr);
-      _tabController!.animateTo(0);
-    } else if (_senderProductTypeController.text.isEmpty) {
-      showCustomSnackBar('enter_product_type'.tr);
-      _tabController!.animateTo(0);
-    } else if (_senderProductPriceController.text.isEmpty) {
-      showCustomSnackBar('enter_product_price'.tr);
-      _tabController!.animateTo(0);
-    } else if (_senderProductPriceController.text.contains(
-      RegExp(r'[A-Za-z]'),
-    )) {
-      showCustomSnackBar('product_price_must_be_number'.tr);
-      _tabController!.animateTo(0);
-    } else if (_senderAreaNameController.text.isEmpty) {
-      showCustomSnackBar('enter_area_name'.tr);
-      _tabController!.animateTo(0);
-    } else if (_senderLocationController.text.isEmpty) {
-      showCustomSnackBar('enter_detailed_location'.tr);
-      _tabController!.animateTo(0);
+      if (fromTabTap) {
+        _tabController!.animateTo(0);
+      }
+    } else if (parcelController.destinationAddress == null) {
+      showCustomSnackBar('select_destination_address'.tr);
+      if (fromTabTap) {
+        _tabController!.animateTo(0);
+      }
     } else {
-      final bool isConfirmed = await _confirmSenderLocation(
-        location_name: parcelController.pickupAddress!.address!,
+      final bool pickupConfirmed = await _confirmLocation(
+        locationName: parcelController.pickupAddress!.address ?? '',
+        isPickup: true,
       );
-
-      if (!isConfirmed) {
-        // user wants to edit location
+      if (!pickupConfirmed) {
+        _tabController!.animateTo(0);
         return;
       }
-
-      // Save sender data to cache BEFORE moving to next tab
-      await _saveSenderData();
-
-      AddressModel pickup = AddressModel(
-        address: parcelController.pickupAddress!.address,
-        additionalAddress: parcelController.pickupAddress!.additionalAddress,
-        addressType: parcelController.pickupAddress!.addressType,
-        contactPersonName: _senderNameController.text.trim(),
-        contactPersonNumber: numberWithCountryCode,
-        latitude: parcelController.pickupAddress!.latitude,
-        longitude: parcelController.pickupAddress!.longitude,
-        method: parcelController.pickupAddress!.method,
-        zoneId: parcelController.pickupAddress!.zoneId,
-        id: parcelController.pickupAddress!.id,
-        zoneIds: parcelController.pickupAddress!.zoneIds,
-        location: _senderLocationController.text.trim(),
-        email: _guestSenderEmailController.text.trim(),
-        zoneData: parcelController.pickupAddress!.zoneData,
-        productType: _senderProductTypeController.text.trim(),
-        productPrice: _senderProductPriceController.text.trim(),
-        areaName: _senderAreaNameController.text.trim(),
+      final bool deliveryConfirmed = await _confirmLocation(
+        locationName: parcelController.destinationAddress!.address ?? '',
+        isPickup: false,
       );
-
-      parcelController.setPickupAddress(pickup, true);
+      if (!deliveryConfirmed) {
+        _tabController!.animateTo(0);
+        return;
+      }
       _tabController!.animateTo(1);
     }
   }
 
-  Future<bool> _confirmSenderLocation({required String location_name}) async {
+  Future<bool> _confirmLocation({
+    required String locationName,
+    required bool isPickup,
+  }) async {
     bool confirmed = false;
 
     await Get.dialog(
       AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         title: Text(
-          'confirm_pickup_location'.tr,
+          isPickup
+              ? 'confirm_pickup_location'.tr
+              : 'confirm_delivery_location'.tr,
           style: robotoBold,
           textAlign: TextAlign.start,
         ),
@@ -516,14 +563,19 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('pickup_location_confirmation_desc'.tr, style: robotoRegular),
+            Text(
+              isPickup
+                  ? 'pickup_location_confirmation_desc'.tr
+                  : 'delivery_location_confirmation_desc'.tr,
+              style: robotoRegular,
+            ),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Row(
               children: [
                 const Icon(Icons.location_on, size: 18),
                 const SizedBox(width: 6),
-                Expanded(child: Text(location_name, style: robotoMedium)),
+                Expanded(child: Text(locationName, style: robotoMedium)),
               ],
             ),
           ],

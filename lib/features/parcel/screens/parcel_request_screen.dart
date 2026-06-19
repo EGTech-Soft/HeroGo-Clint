@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -1348,7 +1350,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                                               MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
-                                              "${Get.find<SplashController>().configModel!.additionalChargeName!}"
+                                              Get.find<SplashController>()
+                                                  .configModel!
+                                                  .additionalChargeName!
                                                   .tr,
                                               style: robotoRegular,
                                             ),
@@ -1532,6 +1536,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                       : 0,
                   password: _guestPasswordController.text,
                 );
+                // log(placeOrderBody.toJson().toString());
+                log(
+                  "areaName : ${widget.pickedUpAddress.areaName}, productType : ${widget.pickedUpAddress.productType} productPrice : ${widget.pickedUpAddress.productPrice}",
+                );
 
                 if (parcelController.paymentIndex == 3) {
                   Get.toNamed(
@@ -1595,7 +1603,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       } else if (distance >= maxDistance) {
         charge = maxFare.toDouble();
       } else {
-        charge = baseFare + ((distance - baseDistance) * perKmAfterBase)+1;
+        charge = baseFare + ((distance - baseDistance) * perKmAfterBase) + 1;
       }
 
       if (zoneData != null && zoneData.increaseDeliveryFeeStatus == 1) {

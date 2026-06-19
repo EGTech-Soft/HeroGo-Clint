@@ -8,7 +8,6 @@ import 'package:tayer/features/address/controllers/address_controller.dart';
 import 'package:tayer/features/address/domain/models/address_model.dart';
 import 'package:tayer/features/location/domain/models/zone_response_model.dart';
 import 'package:tayer/features/parcel/controllers/parcel_controller.dart';
-import 'package:tayer/helper/address_helper.dart';
 import 'package:tayer/helper/auth_helper.dart';
 import 'package:tayer/helper/responsive_helper.dart';
 import 'package:tayer/helper/route_helper.dart';
@@ -27,10 +26,19 @@ class ParcelViewWidget extends StatefulWidget {
   final TextEditingController phoneController;
   final TextEditingController locationController;
   final TextEditingController areaNameController;
+  final TextEditingController? secondaryAreaNameController;
   final TextEditingController? guestEmailController;
   final String? countryCode;
   final TextEditingController? productTypeController;
   final TextEditingController? productPriceController;
+  final bool showLocationSection;
+  final bool showAreaNameField;
+  final bool showDetailedLocationField;
+  final bool showProductInfoSection;
+  final bool showContactInfoSection;
+  final bool enableInternalScroll;
+  final bool useFooterView;
+  final bool compactSpacing;
 
   const ParcelViewWidget({
     super.key,
@@ -39,11 +47,20 @@ class ParcelViewWidget extends StatefulWidget {
     required this.phoneController,
     required this.locationController,
     required this.areaNameController,
+    this.secondaryAreaNameController,
     required this.bottomButton,
     required this.countryCode,
     this.guestEmailController,
     this.productTypeController,
     this.productPriceController,
+    this.showLocationSection = true,
+    this.showAreaNameField = true,
+    this.showDetailedLocationField = true,
+    this.showProductInfoSection = true,
+    this.showContactInfoSection = true,
+    this.enableInternalScroll = true,
+    this.useFooterView = true,
+    this.compactSpacing = false,
   });
 
   @override
@@ -55,6 +72,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
   final FocusNode nameNode = FocusNode();
   final FocusNode phoneNode = FocusNode();
   final FocusNode areaNameNode = FocusNode();
+  final FocusNode secondaryAreaNameNode = FocusNode();
   final FocusNode guestEmailNode = FocusNode();
   final FocusNode productTypeNode = FocusNode();
   final FocusNode productPriceNode = FocusNode();
@@ -70,9 +88,29 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
 
   @override
   Widget build(BuildContext context) {
-    bool isDesktop = ResponsiveHelper.isDesktop(context);
     _countryCode = _addressCountryCode ?? widget.countryCode;
     String? countryDialCode;
+    final double sectionPadding = widget.compactSpacing
+        ? Dimensions.paddingSizeSmall
+        : Dimensions.paddingSizeDefault;
+    final double sectionSpacing = widget.compactSpacing
+        ? Dimensions.paddingSizeSmall
+        : Dimensions.paddingSizeLarge;
+    final double sectionTitleSpacing = widget.compactSpacing
+        ? Dimensions.paddingSizeExtraSmall
+        : Dimensions.paddingSizeSmall;
+    String areaNameTitle = widget.isSender
+        ? 'اسم منطقة الاستلام'
+        : 'اسم منطقة التسليم';
+    String areaNameLabel = widget.isSender
+        ? 'اسم منطقة الاستلام'
+        : 'اسم منطقة التسليم';
+    String secondaryAreaNameTitle = widget.isSender
+        ? 'اسم منطقة التسليم'
+        : 'اسم منطقة الاستلام';
+    String secondaryAreaNameLabel = widget.isSender
+        ? 'اسم منطقة التسليم'
+        : 'اسم منطقة الاستلام';
 
     return SizedBox(
       width: Dimensions.webMaxWidth,
@@ -109,25 +147,24 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                 destinationAddress: parcelController.destinationAddress,
               );
 
-              return SingleChildScrollView(
-                controller: ScrollController(),
-                child: Center(
-                  child: FooterView(
-                    child: SizedBox(
-                      width: Dimensions.webMaxWidth,
-                      child: Padding(
-                        padding: const EdgeInsets.all(0),
-                        child: Column(
-                          children: [
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
+              Widget formContent = SizedBox(
+                width: Dimensions.webMaxWidth,
+                child: Padding(
+                  padding: const EdgeInsets.all(0),
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: widget.compactSpacing
+                            ? 0
+                            : Dimensions.paddingSizeSmall,
+                      ),
 
-                            Container(
+                      widget.showLocationSection
+                          ? Container(
                               decoration: BoxDecoration(
                                 color: Theme.of(context).cardColor,
                               ),
-                              padding: const EdgeInsets.all(
-                                Dimensions.paddingSizeSmall,
-                              ),
+                              padding: EdgeInsets.all(sectionPadding),
                               child: Column(
                                 children: [
                                   Row(
@@ -135,9 +172,9 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        widget.isSender
-                                            ? 'pickup_location'.tr
-                                            : 'delivery_location'.tr,
+                                        widget.isSender ? "from".tr : "to".tr,
+                                        // ? 'pickup_location'.tr
+                                        // : 'delivery_location'.tr,
                                         style: robotoMedium,
                                       ),
 
@@ -202,8 +239,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                                             .zoneData,
                                                       );
 
-                                                      if (parcelController
-                                                          .isPickedUp!) {
+                                                      if (widget.isSender) {
                                                         parcelController
                                                             .setPickupAddress(
                                                               a,
@@ -232,8 +268,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                                 canRoute: false,
                                                 route: '',
                                                 onPicked: (AddressModel address) async {
-                                                  if (parcelController
-                                                      .isPickedUp!) {
+                                                  if (widget.isSender) {
                                                     ZoneResponseModel
                                                     responseModel =
                                                         await Get.find<
@@ -340,7 +375,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                         },
                                         icon: const Icon(Icons.add, size: 20),
                                         label: Text(
-                                          parcelController.isSender
+                                          widget.isSender
                                               ? 'add_sender_location'.tr
                                               : 'add_receiver_location'.tr,
                                           style: robotoMedium.copyWith(
@@ -368,7 +403,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                     ),
                                     child: CustomDropdown<int>(
                                       onChange: (int? value, int index) async {
-                                        if (parcelController.isSender) {
+                                        if (widget.isSender) {
                                           ZoneResponseModel responseModel =
                                               await Get.find<
                                                     LocationController
@@ -503,11 +538,11 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                           Dimensions.paddingSizeExtraSmall,
                                         ),
                                       ),
-                                      items: parcelController.isSender
+                                      items: widget.isSender
                                           ? senderAddressList
                                           : receiverAddressList,
                                       child:
-                                          (parcelController.isSender
+                                          (widget.isSender
                                               ? parcelController
                                                         .senderAddressIndex !=
                                                     null
@@ -515,7 +550,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                                         .receiverAddressIndex !=
                                                     null)
                                           ? AddressWidget(
-                                              address: parcelController.isSender
+                                              address: widget.isSender
                                                   ? senderAddress[parcelController
                                                         .senderAddressIndex!]
                                                   : receiverAddress[parcelController
@@ -553,154 +588,178 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                             ),
                                     ),
                                   ),
-                                  const SizedBox(
-                                    height: Dimensions.paddingSizeLarge,
+                                  SizedBox(height: sectionSpacing),
+
+                                  widget.showAreaNameField
+                                      ? Row(
+                                          children: [
+                                            Expanded(
+                                              child: CustomTextField(
+                                                titleText: areaNameTitle,
+                                                labelText: areaNameLabel,
+                                                inputType: TextInputType.text,
+                                                focusNode: areaNameNode,
+                                                nextFocus: locationNode,
+                                                controller:
+                                                    widget.areaNameController,
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      : const SizedBox(),
+                                  SizedBox(
+                                    height: widget.showAreaNameField
+                                        ? sectionSpacing
+                                        : 0,
                                   ),
 
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: CustomTextField(
-                                          titleText: 'area_name'.tr,
-                                          labelText: 'area_name'.tr,
-                                          inputType: TextInputType.text,
-                                          focusNode: areaNameNode,
-                                          nextFocus: locationNode,
-                                          controller: widget.areaNameController,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(
-                                    height: Dimensions.paddingSizeLarge,
-                                  ),
-
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: CustomTextField(
-                                          titleText: 'detailed_location'.tr,
-                                          labelText: 'detailed_location'.tr,
-                                          inputType:
-                                              TextInputType.streetAddress,
-                                          focusNode: locationNode,
-                                          nextFocus: productTypeNode,
-                                          controller: widget.locationController,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                  widget.showDetailedLocationField
+                                      ? Row(
+                                          children: [
+                                            Expanded(
+                                              child: CustomTextField(
+                                                titleText:
+                                                    'detailed_location'.tr,
+                                                labelText:
+                                                    'detailed_location'.tr,
+                                                inputType:
+                                                    TextInputType.streetAddress,
+                                                focusNode: locationNode,
+                                                nextFocus: productTypeNode,
+                                                controller:
+                                                    widget.locationController,
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      : const SizedBox(),
                                 ],
                               ),
-                            ),
+                            )
+                          : const SizedBox(),
 
-                            const SizedBox(
-                              height: Dimensions.paddingSizeExtraSmall,
-                            ),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                            parcelController.isSender
-                                ? Container(
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context).cardColor,
-                                    ),
-                                    padding: const EdgeInsets.all(
-                                      Dimensions.paddingSizeSmall,
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        const SizedBox(
-                                          height: Dimensions.paddingSizeSmall,
-                                        ),
-
-                                        Text(
-                                          'product_information'.tr,
-                                          style: robotoMedium,
-                                        ),
-                                        const SizedBox(
-                                          height: Dimensions.paddingSizeDefault,
-                                        ),
-
-                                        CustomTextField(
-                                          labelText: 'product_type'.tr,
-                                          titleText: 'product_type'.tr,
-                                          inputType: TextInputType.name,
-                                          focusNode: productTypeNode,
-                                          nextFocus: productPriceNode,
-                                          controller:
-                                              widget.productTypeController,
-                                        ),
-                                        const SizedBox(
-                                          height: Dimensions.paddingSizeLarge,
-                                        ),
-
-                                        CustomTextField(
-                                          titleText: 'product_price'.tr,
-                                          labelText: 'product_price'.tr,
-                                          controller:
-                                              widget.productPriceController,
-                                          inputType: TextInputType.number,
-                                          focusNode: productPriceNode,
-                                          nextFocus: nameNode,
-                                          inputAction: TextInputAction.done,
-                                        ),
-                                      ],
-                                    ),
-                                  )
-                                : SizedBox(),
-
-                            const SizedBox(
-                              height: Dimensions.paddingSizeExtraSmall,
-                            ),
-
-                            Container(
+                      (!widget.showLocationSection && widget.showAreaNameField)
+                          ? Container(
                               decoration: BoxDecoration(
                                 color: Theme.of(context).cardColor,
                               ),
-                              padding: const EdgeInsets.all(
-                                Dimensions.paddingSizeSmall,
+                              padding: EdgeInsets.all(sectionPadding),
+                              child: Column(
+                                children: [
+                                  CustomTextField(
+                                    titleText: areaNameTitle,
+                                    labelText: areaNameLabel,
+                                    inputType: TextInputType.text,
+                                    focusNode: areaNameNode,
+                                    nextFocus:
+                                        widget.secondaryAreaNameController !=
+                                            null
+                                        ? secondaryAreaNameNode
+                                        : nameNode,
+                                    controller: widget.areaNameController,
+                                  ),
+                                  widget.secondaryAreaNameController != null
+                                      ? SizedBox(height: sectionSpacing)
+                                      : const SizedBox(),
+                                  widget.secondaryAreaNameController != null
+                                      ? CustomTextField(
+                                          titleText: secondaryAreaNameTitle,
+                                          labelText: secondaryAreaNameLabel,
+                                          inputType: TextInputType.text,
+                                          focusNode: secondaryAreaNameNode,
+                                          nextFocus: nameNode,
+                                          controller: widget
+                                              .secondaryAreaNameController!,
+                                        )
+                                      : const SizedBox(),
+                                ],
                               ),
+                            )
+                          : const SizedBox(),
+
+                      (!widget.showLocationSection && widget.showAreaNameField)
+                          ? const SizedBox(
+                              height: Dimensions.paddingSizeExtraSmall,
+                            )
+                          : const SizedBox(),
+
+                      widget.showProductInfoSection &&
+                              widget.productTypeController != null &&
+                              widget.productPriceController != null
+                          ? Container(
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                              ),
+                              padding: EdgeInsets.all(sectionPadding),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const SizedBox(
-                                    height: Dimensions.paddingSizeSmall,
-                                  ),
+                                  SizedBox(height: sectionTitleSpacing),
 
                                   Text(
-                                    parcelController.isSender
-                                        ? 'sender_information'.tr
-                                        : 'receiver_information'.tr,
+                                    'product_information'.tr,
                                     style: robotoMedium,
                                   ),
-                                  const SizedBox(
-                                    height: Dimensions.paddingSizeDefault,
-                                  ),
+                                  SizedBox(height: sectionTitleSpacing),
 
                                   CustomTextField(
-                                    labelText: parcelController.isSender
-                                        ? 'sender_name'.tr
-                                        : 'receiver_name'.tr,
-                                    titleText: parcelController.isSender
-                                        ? 'sender_name'.tr
-                                        : 'receiver_name'.tr,
+                                    labelText: 'product_type'.tr,
+                                    titleText: 'product_type'.tr,
+                                    inputType: TextInputType.name,
+                                    focusNode: productTypeNode,
+                                    nextFocus: productPriceNode,
+                                    controller: widget.productTypeController,
+                                  ),
+                                  SizedBox(height: sectionSpacing),
+
+                                  CustomTextField(
+                                    titleText: 'product_price'.tr,
+                                    labelText: 'product_price'.tr,
+                                    controller: widget.productPriceController,
+                                    inputType: TextInputType.number,
+                                    focusNode: productPriceNode,
+                                    nextFocus: nameNode,
+                                    inputAction: TextInputAction.done,
+                                  ),
+                                ],
+                              ),
+                            )
+                          : const SizedBox(),
+
+                      SizedBox(height: sectionTitleSpacing),
+
+                      widget.showContactInfoSection
+                          ? Container(
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                              ),
+                              padding: EdgeInsets.all(sectionPadding),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(height: sectionTitleSpacing),
+
+                                  Text(
+                                    'receiver_information'.tr,
+                                    style: robotoMedium,
+                                  ),
+                                  SizedBox(height: sectionTitleSpacing),
+
+                                  CustomTextField(
+                                    labelText: 'receiver_name'.tr,
+                                    titleText: 'receiver_name'.tr,
                                     inputType: TextInputType.name,
                                     focusNode: nameNode,
                                     nextFocus: phoneNode,
                                     controller: widget.nameController,
                                   ),
-                                  const SizedBox(
-                                    height: Dimensions.paddingSizeLarge,
-                                  ),
+                                  SizedBox(height: sectionSpacing),
 
                                   CustomTextField(
-                                    titleText: parcelController.isSender
-                                        ? 'sender_phone_number'.tr
-                                        : 'receiver_phone_number'.tr,
-                                    labelText: parcelController.isSender
-                                        ? 'sender_phone_number'.tr
-                                        : 'receiver_phone_number'.tr,
+                                    titleText: 'receiver_phone_number'.tr,
+                                    labelText: 'receiver_phone_number'.tr,
                                     controller: widget.phoneController,
                                     focusNode: phoneNode,
                                     inputType: TextInputType.phone,
@@ -714,7 +773,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                               countryCode.dialCode;
                                           parcelController.setCountryCode(
                                             countryDialCode!,
-                                            parcelController.isSender,
+                                            widget.isSender,
                                           );
                                         },
                                     countryDialCode:
@@ -722,18 +781,14 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                   ),
                                   SizedBox(
                                     height: AuthHelper.isGuestLoggedIn()
-                                        ? Dimensions.paddingSizeLarge
+                                        ? sectionSpacing
                                         : 0,
                                   ),
 
                                   AuthHelper.isGuestLoggedIn()
                                       ? CustomTextField(
-                                          titleText: parcelController.isSender
-                                              ? 'sender_email'.tr
-                                              : 'receiver_email'.tr,
-                                          labelText: parcelController.isSender
-                                              ? 'sender_email'.tr
-                                              : 'receiver_email'.tr,
+                                          titleText: 'receiver_email'.tr,
+                                          labelText: 'receiver_email'.tr,
                                           controller:
                                               widget.guestEmailController,
                                           inputType: TextInputType.emailAddress,
@@ -743,33 +798,53 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                         )
                                       : const SizedBox(),
 
-                                  const SizedBox(
-                                    height: Dimensions.paddingSizeDefault,
-                                  ),
+                                  SizedBox(height: sectionTitleSpacing),
                                 ],
                               ),
-                            ),
+                            )
+                          : const SizedBox(),
 
-                            ResponsiveHelper.isDesktop(context)
-                                ? Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      vertical: Dimensions.fontSizeSmall,
-                                    ),
-                                    child: widget.bottomButton,
-                                  )
-                                : const SizedBox(),
-                          ],
-                        ),
-                      ),
-                    ),
+                      ResponsiveHelper.isDesktop(context)
+                          ? Padding(
+                              padding: EdgeInsets.symmetric(
+                                vertical: Dimensions.fontSizeSmall,
+                              ),
+                              child: widget.bottomButton,
+                            )
+                          : const SizedBox(),
+                    ],
                   ),
                 ),
               );
+
+              Widget content = widget.useFooterView
+                  ? Center(child: FooterView(child: formContent))
+                  : Center(child: formContent);
+
+              return widget.enableInternalScroll
+                  ? SingleChildScrollView(
+                      controller: ScrollController(),
+                      child: content,
+                    )
+                  : content;
             },
           );
         },
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    areaNameNode.dispose();
+    secondaryAreaNameNode.dispose();
+    guestEmailNode.dispose();
+    productTypeNode.dispose();
+    productPriceNode.dispose();
+    locationNode.dispose();
+    nameNode.dispose();
+    phoneNode.dispose();
+    super.dispose();
   }
 
   List<DropdownItem<int>> _getDropdownAddressList({
