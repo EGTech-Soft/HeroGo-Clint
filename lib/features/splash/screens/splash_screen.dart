@@ -10,8 +10,6 @@ import 'package:tayer/helper/address_helper.dart';
 import 'package:tayer/helper/auth_helper.dart';
 import 'package:tayer/helper/route_helper.dart';
 import 'package:tayer/util/app_constants.dart';
-import 'package:tayer/util/dimensions.dart';
-import 'package:tayer/util/images.dart';
 import 'package:tayer/common/widgets/no_internet_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -201,26 +199,9 @@ class SplashScreenState extends State<SplashScreen> {
       key: _globalKey,
       body: GetBuilder<SplashController>(
         builder: (splashController) {
-          return Center(
-            child: splashController.hasConnection
-                ? Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Image.asset(Images.logo, width: 200),
-                      const SizedBox(height: Dimensions.paddingSizeSmall),
-                      Text(
-                        'suffix_name'.tr,
-                        style: TextStyle(
-                          fontSize: 22.0,
-                          fontFamily: 'Roboto',
-                          fontWeight: FontWeight.w500,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  )
-                : NoInternetScreen(child: SplashScreen(body: widget.body)),
-          );
+          return splashController.hasConnection
+              ? const SizedBox.expand()
+              : NoInternetScreen(child: SplashScreen(body: widget.body));
         },
       ),
     );

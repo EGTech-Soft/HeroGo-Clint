@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -13,7 +14,6 @@ import 'package:tayer/features/notification/domain/models/notification_body_mode
 import 'package:tayer/firebase_options.dart';
 import 'package:tayer/helper/address_helper.dart';
 import 'package:tayer/helper/auth_helper.dart';
-import 'package:tayer/helper/get_di.dart' as GetStorage;
 import 'package:tayer/helper/notification_helper.dart';
 import 'package:tayer/helper/responsive_helper.dart';
 import 'package:tayer/helper/route_helper.dart';
@@ -42,33 +42,16 @@ Future<void> main() async {
 
   setPathUrlStrategy();
 
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  await GetStorage.init();
-
-  FlutterError.onError = (errorDetails) {
-    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-  };
-  // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
-  PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    return true;
-  };
-
   Map<String, Map<String, String>> languages = await di.init();
 
+  final Future<NotificationBodyModel?> mobileServices =
+      _initializeMobileServices();
   NotificationBodyModel? body;
-  try {
-    if (GetPlatform.isMobile) {
-      final RemoteMessage? remoteMessage = await FirebaseMessaging.instance
-          .getInitialMessage();
-      if (remoteMessage != null) {
-        body = NotificationHelper.convertNotification(remoteMessage.data);
-      }
-      await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
-      FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
-    }
-  } catch (_) {}
+  if (GetPlatform.isWeb) {
+    try {
+      body = await mobileServices.timeout(const Duration(seconds: 2));
+    } catch (_) {}
+  }
 
   if (ResponsiveHelper.isWeb()) {
     await FacebookAuth.instance.webAndDesktopInitialize(
@@ -81,6 +64,40 @@ Future<void> main() async {
   handleError();
 
   runApp(MyApp(languages: languages, body: body));
+
+  if (body == null) {
+    unawaited(
+      mobileServices
+          .then((NotificationBodyModel? lateBody) async {
+            if (lateBody == null) return;
+            await Future<void>.delayed(const Duration(milliseconds: 800));
+            NotificationHelper.routeNotification(lateBody);
+          })
+          .catchError((Object _) => null),
+    );
+  }
+}
+
+Future<NotificationBodyModel?> _initializeMobileServices() async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  FlutterError.onError = (errorDetails) {
+    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    return true;
+  };
+
+  if (!GetPlatform.isMobile) return null;
+
+  FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
+  await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
+  final RemoteMessage? remoteMessage = await FirebaseMessaging.instance
+      .getInitialMessage();
+  return remoteMessage == null
+      ? null
+      : NotificationHelper.convertNotification(remoteMessage.data);
 }
 
 class MyApp extends StatefulWidget {

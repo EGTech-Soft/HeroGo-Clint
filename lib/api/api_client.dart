@@ -15,7 +15,7 @@ class ApiClient extends GetxService {
   final String appBaseUrl;
   final SharedPreferences sharedPreferences;
   static final String noInternetMessage = 'connection_to_api_server_failed'.tr;
-  final int timeoutInSeconds = 20;
+  final int timeoutInSeconds = 12;
 
   String? token;
   late Map<String, String> _mainHeaders;
@@ -77,8 +77,10 @@ class ApiClient extends GetxService {
           languageCode ?? AppConstants.languages[0].languageCode!,
       AppConstants.latitude: latitude != null ? jsonEncode(latitude) : '',
       AppConstants.longitude: longitude != null ? jsonEncode(longitude) : '',
-      'Authorization': 'Bearer $token',
     });
+    if (token != null && token.trim().isNotEmpty) {
+      header['Authorization'] = 'Bearer ${token.trim()}';
+    }
     if (setHeader) {
       _mainHeaders = header;
     }
@@ -90,6 +92,7 @@ class ApiClient extends GetxService {
     Map<String, dynamic>? query,
     Map<String, String>? headers,
     bool handleError = true,
+    int? timeout,
   }) async {
     try {
       if (kDebugMode) {
@@ -97,7 +100,7 @@ class ApiClient extends GetxService {
       }
       http.Response response = await http
           .get(Uri.parse(appBaseUrl + uri), headers: headers ?? _mainHeaders)
-          .timeout(Duration(seconds: timeoutInSeconds));
+          .timeout(Duration(seconds: timeout ?? timeoutInSeconds));
       return handleResponse(response, uri, handleError);
     } catch (e) {
       if (kDebugMode) {

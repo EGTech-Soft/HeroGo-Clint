@@ -464,6 +464,35 @@ class NotificationHelper {
     }
   }
 
+  static void routeNotification(NotificationBodyModel payload) {
+    final Map<NotificationType, void Function()> notificationActions = {
+      NotificationType.order: () => _openOrderNotification(payload),
+      NotificationType.block: () =>
+          Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
+      NotificationType.unblock: () =>
+          Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
+      NotificationType.message: () => Get.toNamed(
+        RouteHelper.getChatRoute(
+          notificationBody: payload,
+          conversationID: payload.conversationId,
+          fromNotification: true,
+        ),
+      ),
+      NotificationType.otp: () {},
+      NotificationType.add_fund: () =>
+          Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+      NotificationType.referral_earn: () =>
+          Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+      NotificationType.cashback: () =>
+          Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+      NotificationType.loyalty_point: () =>
+          Get.toNamed(RouteHelper.getLoyaltyRoute(fromNotification: true)),
+      NotificationType.general: () =>
+          Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
+    };
+    notificationActions[payload.notificationType]?.call();
+  }
+
   static NotificationBodyModel _handleMessageNotification(
     Map<String, dynamic> data,
   ) {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/rendering.dart';
 import 'package:tayer/common/controllers/theme_controller.dart';
@@ -49,14 +51,11 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   static Future<void> loadData(bool reload, {bool fromModule = false}) async {
-    final List<Future<dynamic>> criticalRequests = <Future<dynamic>>[
-      Get.find<LocationController>().syncZoneData(),
-      Get.find<CartController>().getCartDataOnline(),
-    ];
+    unawaited(Get.find<LocationController>().syncZoneData());
+    unawaited(Get.find<CartController>().getCartDataOnline());
     if (AuthHelper.isLoggedIn()) {
-      criticalRequests.add(Get.find<ProfileController>().getUserInfo());
+      unawaited(Get.find<ProfileController>().getUserInfo());
     }
-    await Future.wait(criticalRequests);
     Get.find<FlashSaleController>().setEmptyFlashSale(fromModule: fromModule);
     if (Get.find<SplashController>().module != null &&
         !Get.find<SplashController>()
