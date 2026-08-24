@@ -80,7 +80,7 @@ class SplashScreenState extends State<SplashScreen> {
   void _route() {
     Get.find<SplashController>().getConfigData().then((isSuccess) {
       if (isSuccess) {
-        Timer(const Duration(seconds: 1), () async {
+        () async {
           double? minimumVersion = _getMinimumVersion();
           bool isMaintenanceMode =
               Get.find<SplashController>().configModel!.maintenanceMode!;
@@ -95,7 +95,7 @@ class SplashScreenState extends State<SplashScreen> {
               _handleUserRouting();
             }
           }
-        });
+        }();
       }
     });
   }
@@ -192,7 +192,6 @@ class SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Get.find<SplashController>().initSharedData();
     if (AddressHelper.getUserAddressFromSharedPref() != null &&
         AddressHelper.getUserAddressFromSharedPref()!.zoneIds == null) {
       Get.find<AuthController>().clearSharedAddress();

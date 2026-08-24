@@ -1,4 +1,4 @@
-enum NotificationType{
+enum NotificationType {
   message,
   order,
   general,
@@ -14,7 +14,7 @@ enum NotificationType{
   //ignore: constant_identifier_names
   cashback,
   //ignore: constant_identifier_names
-  loyalty_point
+  loyalty_point,
 }
 
 class NotificationBodyModel {
@@ -29,7 +29,6 @@ class NotificationBodyModel {
   String? image;
   String? name;
   String? receiverType;
-
 
   NotificationBodyModel({
     this.notificationType,
@@ -47,13 +46,13 @@ class NotificationBodyModel {
 
   NotificationBodyModel.fromJson(Map<String, dynamic> json) {
     notificationType = convertToEnum(json['order_notification']);
-    orderId = json['order_id'];
-    adminId = json['admin_id'];
-    deliverymanId = json['deliveryman_id'];
-    restaurantId = json['restaurant_id'];
+    orderId = int.tryParse('${json['order_id'] ?? ''}');
+    adminId = int.tryParse('${json['admin_id'] ?? ''}');
+    deliverymanId = int.tryParse('${json['deliveryman_id'] ?? ''}');
+    restaurantId = int.tryParse('${json['restaurant_id'] ?? ''}');
     type = json['type'];
-    conversationId = json['conversation_id'];
-    index = json['index'];
+    conversationId = int.tryParse('${json['conversation_id'] ?? ''}');
+    index = int.tryParse('${json['index'] ?? ''}');
     image = json['image'];
     name = json['name'];
     receiverType = json['receiver_type'];
@@ -92,5 +91,4 @@ class NotificationBodyModel {
 
     return enumMap[enumString] ?? NotificationType.general;
   }
-
 }

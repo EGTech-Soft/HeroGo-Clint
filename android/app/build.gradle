@@ -28,10 +28,12 @@ def keystorePropertiesFile = rootProject.file('key.properties')
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
+def configuredStoreFile = keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+def releaseStoreFile = configuredStoreFile?.exists() ? configuredStoreFile : file('my-release-key.jks')
 
 android {
     namespace "com.hero.herogo"
-    compileSdk 35
+    compileSdk 36
     ndkVersion flutter.ndkVersion
     ndkVersion = "27.0.12077973"
 
@@ -61,7 +63,7 @@ android {
         release {
             keyAlias keystoreProperties['keyAlias']
             keyPassword keystoreProperties['keyPassword']
-            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+            storeFile releaseStoreFile
             storePassword keystoreProperties['storePassword']
         }
     }

@@ -8,7 +8,6 @@ import 'package:tayer/features/home/controllers/home_controller.dart';
 import 'package:tayer/features/location/controllers/location_controller.dart';
 import 'package:tayer/features/splash/controllers/splash_controller.dart';
 import 'package:tayer/features/order/controllers/order_controller.dart';
-import 'package:tayer/features/order/domain/models/order_model.dart';
 import 'package:tayer/features/address/screens/address_screen.dart';
 import 'package:tayer/features/auth/controllers/auth_controller.dart';
 import 'package:tayer/features/dashboard/widgets/bottom_nav_item_widget.dart';
@@ -30,8 +29,6 @@ import 'package:tayer/features/menu/screens/menu_screen.dart';
 import 'package:tayer/features/order/screens/order_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../widgets/running_order_view_widget.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
@@ -91,10 +88,6 @@ class DashboardScreenState extends State<DashboardScreen> {
       const OrderScreen(),
       const MenuScreen(),
     ];
-
-    Future.delayed(const Duration(seconds: 1), () {
-      setState(() {});
-    });
   }
 
   _showRegistrationSuccessBottomSheet() {
@@ -196,243 +189,228 @@ class DashboardScreenState extends State<DashboardScreen> {
               }
             }
           },
-          child: GetBuilder<OrderController>(
-            builder: (orderController) {
-              List<OrderModel> runningOrder =
-                  orderController.runningOrderModel != null
-                  ? orderController.runningOrderModel!.orders!
-                  : [];
-
-              List<OrderModel> reversOrder = List.from(runningOrder.reversed);
-
-              return Scaffold(
-                key: _scaffoldKey,
-                body: Stack(
-                  children: [
-                    PageView.builder(
-                      controller: _pageController,
-                      itemCount: _screens.length,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return _screens[index];
-                      },
-                    ),
-
-                    ResponsiveHelper.isDesktop(context) || keyboardVisible
-                        ? const SizedBox()
-                        : Align(
-                            alignment: Alignment.bottomCenter,
-                            child: GetBuilder<SplashController>(
-                              builder: (splashController) {
-                                bool isParcel =
-                                    splashController.module != null &&
-                                    splashController
-                                        .configModel!
-                                        .moduleConfig!
-                                        .module!
-                                        .isParcel!;
-
-                                _screens = [
-                                  const HomeScreen(),
-                                  isParcel
-                                      ? const AddressScreen(fromDashboard: true)
-                                      : const FavouriteScreen(),
-                                  const SizedBox(),
-                                  const OrderScreen(),
-                                  const MenuScreen(),
-                                ];
-                                return Container(
-                                  width: size.width,
-                                  height: GetPlatform.isIOS
-                                      ? 80
-                                      : 65 +
-                                            MediaQuery.of(
-                                              context,
-                                            ).padding.bottom,
-                                  padding: EdgeInsets.only(
-                                    bottom: GetPlatform.isIOS
-                                        ? 0
-                                        : MediaQuery.of(context).padding.bottom,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Theme.of(context).cardColor,
-                                    borderRadius: const BorderRadius.vertical(
-                                      top: Radius.circular(
-                                        Dimensions.radiusLarge,
-                                      ),
-                                    ),
-                                    boxShadow: const [
-                                      BoxShadow(
-                                        color: Colors.black12,
-                                        blurRadius: 5,
-                                        spreadRadius: 1,
-                                      ),
-                                    ],
-                                  ),
-                                  child: Stack(
-                                    children: [
-                                      Center(
-                                        heightFactor: 0.6,
-                                        child:
-                                            ResponsiveHelper.isDesktop(context)
-                                            ? null
-                                            : (widget.fromSplash &&
-                                                  Get.find<LocationController>()
-                                                      .showLocationSuggestion &&
-                                                  active)
-                                            ? null
-                                            : Container(
-                                                width: 60,
-                                                height: 60,
-                                                decoration: BoxDecoration(
-                                                  border: Border.all(
-                                                    color: Theme.of(
-                                                      context,
-                                                    ).cardColor,
-                                                    width: 5,
-                                                  ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(30),
-                                                  boxShadow: const [
-                                                    BoxShadow(
-                                                      color: Colors.black12,
-                                                      blurRadius: 5,
-                                                      spreadRadius: 1,
-                                                    ),
-                                                  ],
-                                                ),
-                                                child: FloatingActionButton(
-                                                  backgroundColor: Theme.of(
-                                                    context,
-                                                  ).primaryColor,
-                                                  onPressed: () {
-                                                    if (isParcel) {
-                                                      showModalBottomSheet(
-                                                        context: context,
-                                                        isScrollControlled:
-                                                            true,
-                                                        backgroundColor:
-                                                            Colors.transparent,
-                                                        builder: (con) =>
-                                                            ParcelBottomSheetWidget(
-                                                              parcelCategoryList:
-                                                                  Get.find<
-                                                                        ParcelController
-                                                                      >()
-                                                                      .parcelCategoryList,
-                                                            ),
-                                                      );
-                                                    } else {
-                                                      Get.toNamed(
-                                                        RouteHelper.getCartRoute(),
-                                                      );
-                                                    }
-                                                  },
-                                                  elevation: 0,
-                                                  child: isParcel
-                                                      ? Icon(
-                                                          CupertinoIcons.add,
-                                                          size: 34,
-                                                          color: Theme.of(
-                                                            context,
-                                                          ).cardColor,
-                                                        )
-                                                      : CartWidget(
-                                                          color: Theme.of(
-                                                            context,
-                                                          ).cardColor,
-                                                          size: 22,
-                                                        ),
-                                                ),
-                                              ),
-                                      ),
-
-                                      ResponsiveHelper.isDesktop(context)
-                                          ? const SizedBox()
-                                          : (widget.fromSplash &&
-                                                Get.find<LocationController>()
-                                                    .showLocationSuggestion &&
-                                                active)
-                                          ? const SizedBox()
-                                          : Center(
-                                              child: SizedBox(
-                                                width: size.width,
-                                                height: 80,
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceEvenly,
-                                                  children: [
-                                                    BottomNavItemWidget(
-                                                      title: 'home'.tr,
-                                                      selectedIcon:
-                                                          Images.homeSelect,
-                                                      unSelectedIcon:
-                                                          Images.homeUnselect,
-                                                      isSelected:
-                                                          _pageIndex == 0,
-                                                      onTap: () => _setPage(0),
-                                                    ),
-                                                    BottomNavItemWidget(
-                                                      title: isParcel
-                                                          ? 'address'.tr
-                                                          : 'favourite'.tr,
-                                                      selectedIcon: isParcel
-                                                          ? Images.addressSelect
-                                                          : Images
-                                                                .favouriteSelect,
-                                                      unSelectedIcon: isParcel
-                                                          ? Images
-                                                                .addressUnselect
-                                                          : Images
-                                                                .favouriteUnselect,
-                                                      isSelected:
-                                                          _pageIndex == 1,
-                                                      onTap: () => _setPage(1),
-                                                    ),
-                                                    Container(
-                                                      width: size.width * 0.2,
-                                                    ),
-                                                    BottomNavItemWidget(
-                                                      title: 'orders'.tr,
-                                                      selectedIcon:
-                                                          Images.orderSelect,
-                                                      unSelectedIcon:
-                                                          Images.orderUnselect,
-                                                      isSelected:
-                                                          _pageIndex == 3,
-                                                      onTap: () => _setPage(3),
-                                                    ),
-                                                    BottomNavItemWidget(
-                                                      title: 'menu'.tr,
-                                                      selectedIcon: Images.menu,
-                                                      unSelectedIcon:
-                                                          Images.menu,
-                                                      isSelected:
-                                                          _pageIndex == 4,
-                                                      onTap: () => _setPage(4),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                  ],
+          child: Scaffold(
+            key: _scaffoldKey,
+            body: Stack(
+              children: [
+                PageView.builder(
+                  controller: _pageController,
+                  itemCount: _screens.length,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return _screens[index];
+                  },
                 ),
-              );
-            },
+
+                ResponsiveHelper.isDesktop(context) || keyboardVisible
+                    ? const SizedBox()
+                    : Align(
+                        alignment: Alignment.bottomCenter,
+                        child: GetBuilder<SplashController>(
+                          builder: (splashController) {
+                            bool isParcel =
+                                splashController.module != null &&
+                                splashController
+                                    .configModel!
+                                    .moduleConfig!
+                                    .module!
+                                    .isParcel!;
+
+                            _screens = [
+                              const HomeScreen(),
+                              isParcel
+                                  ? const AddressScreen(fromDashboard: true)
+                                  : const FavouriteScreen(),
+                              const SizedBox(),
+                              const OrderScreen(),
+                              const MenuScreen(),
+                            ];
+                            return Container(
+                              width: size.width,
+                              height: GetPlatform.isIOS
+                                  ? 80
+                                  : 65 + MediaQuery.of(context).padding.bottom,
+                              padding: EdgeInsets.only(
+                                bottom: GetPlatform.isIOS
+                                    ? 0
+                                    : MediaQuery.of(context).padding.bottom,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(Dimensions.radiusLarge),
+                                ),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Colors.black12,
+                                    blurRadius: 5,
+                                    spreadRadius: 1,
+                                  ),
+                                ],
+                              ),
+                              child: Stack(
+                                children: [
+                                  Center(
+                                    heightFactor: 0.6,
+                                    child: ResponsiveHelper.isDesktop(context)
+                                        ? null
+                                        : (widget.fromSplash &&
+                                              Get.find<LocationController>()
+                                                  .showLocationSuggestion &&
+                                              active)
+                                        ? null
+                                        : Container(
+                                            width: 60,
+                                            height: 60,
+                                            decoration: BoxDecoration(
+                                              border: Border.all(
+                                                color: Theme.of(
+                                                  context,
+                                                ).cardColor,
+                                                width: 5,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(30),
+                                              boxShadow: const [
+                                                BoxShadow(
+                                                  color: Colors.black12,
+                                                  blurRadius: 5,
+                                                  spreadRadius: 1,
+                                                ),
+                                              ],
+                                            ),
+                                            child: FloatingActionButton(
+                                              backgroundColor: Theme.of(
+                                                context,
+                                              ).primaryColor,
+                                              onPressed: () {
+                                                if (isParcel) {
+                                                  showModalBottomSheet(
+                                                    context: context,
+                                                    isScrollControlled: true,
+                                                    backgroundColor:
+                                                        Colors.transparent,
+                                                    builder: (con) =>
+                                                        ParcelBottomSheetWidget(
+                                                          parcelCategoryList:
+                                                              Get.find<
+                                                                    ParcelController
+                                                                  >()
+                                                                  .parcelCategoryList,
+                                                        ),
+                                                  );
+                                                } else {
+                                                  Get.toNamed(
+                                                    RouteHelper.getCartRoute(),
+                                                  );
+                                                }
+                                              },
+                                              elevation: 0,
+                                              child: isParcel
+                                                  ? Icon(
+                                                      CupertinoIcons.add,
+                                                      size: 34,
+                                                      color: Theme.of(
+                                                        context,
+                                                      ).cardColor,
+                                                    )
+                                                  : CartWidget(
+                                                      color: Theme.of(
+                                                        context,
+                                                      ).cardColor,
+                                                      size: 22,
+                                                    ),
+                                            ),
+                                          ),
+                                  ),
+
+                                  ResponsiveHelper.isDesktop(context)
+                                      ? const SizedBox()
+                                      : (widget.fromSplash &&
+                                            Get.find<LocationController>()
+                                                .showLocationSuggestion &&
+                                            active)
+                                      ? const SizedBox()
+                                      : Center(
+                                          child: SizedBox(
+                                            width: size.width,
+                                            height: 80,
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.spaceEvenly,
+                                              children: [
+                                                BottomNavItemWidget(
+                                                  title: 'home'.tr,
+                                                  selectedIcon:
+                                                      Images.homeSelect,
+                                                  unSelectedIcon:
+                                                      Images.homeUnselect,
+                                                  isSelected: _pageIndex == 0,
+                                                  onTap: () => _setPage(0),
+                                                ),
+                                                BottomNavItemWidget(
+                                                  title: isParcel
+                                                      ? 'address'.tr
+                                                      : 'favourite'.tr,
+                                                  selectedIcon: isParcel
+                                                      ? Images.addressSelect
+                                                      : Images.favouriteSelect,
+                                                  unSelectedIcon: isParcel
+                                                      ? Images.addressUnselect
+                                                      : Images
+                                                            .favouriteUnselect,
+                                                  isSelected: _pageIndex == 1,
+                                                  onTap: () => _setPage(1),
+                                                ),
+                                                Container(
+                                                  width: size.width * 0.2,
+                                                ),
+                                                BottomNavItemWidget(
+                                                  title: 'orders'.tr,
+                                                  selectedIcon:
+                                                      Images.orderSelect,
+                                                  unSelectedIcon:
+                                                      Images.orderUnselect,
+                                                  isSelected: _pageIndex == 3,
+                                                  onTap: () => _setPage(3),
+                                                ),
+                                                BottomNavItemWidget(
+                                                  title: 'menu'.tr,
+                                                  selectedIcon: Images.menu,
+                                                  unSelectedIcon: Images.menu,
+                                                  isSelected: _pageIndex == 4,
+                                                  onTap: () => _setPage(4),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+              ],
+            ),
           ),
         );
       },
     );
   }
 
-  void _setPage(int pageIndex) {
+  Future<void> _setPage(int pageIndex) async {
+    if (pageIndex == 0 &&
+        Get.find<SplashController>().module != null &&
+        Get.find<SplashController>()
+            .configModel!
+            .moduleConfig!
+            .module!
+            .isParcel!) {
+      await Get.find<SplashController>().setModule(null);
+      Get.find<StoreController>().resetStoreData();
+      await HomeScreen.loadData(true, fromModule: true);
+    }
     setState(() {
       _pageController!.jumpToPage(pageIndex);
       _pageIndex = pageIndex;
