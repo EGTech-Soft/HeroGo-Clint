@@ -51,10 +51,16 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   static Future<void> loadData(bool reload, {bool fromModule = false}) async {
-    unawaited(Get.find<LocationController>().syncZoneData());
-    unawaited(Get.find<CartController>().getCartDataOnline());
-    if (AuthHelper.isLoggedIn()) {
-      unawaited(Get.find<ProfileController>().getUserInfo());
+    // Zone, profile, notification and module metadata do not change when the
+    // user switches between business modules. Reloading them on every tap was
+    // producing duplicate HTTPS requests and keeping the whole page in a
+    // loading state for several seconds.
+    if (!fromModule) {
+      unawaited(Get.find<LocationController>().syncZoneData());
+      unawaited(Get.find<CartController>().getCartDataOnline());
+      if (AuthHelper.isLoggedIn()) {
+        unawaited(Get.find<ProfileController>().getUserInfo());
+      }
     }
     Get.find<FlashSaleController>().setEmptyFlashSale(fromModule: fromModule);
     if (Get.find<SplashController>().module != null &&
@@ -93,10 +99,14 @@ class HomeScreen extends StatefulWidget {
       Get.find<StoreController>().getVisitAgainStoreList(
         fromModule: fromModule,
       );
-      Get.find<NotificationController>().getNotificationList(reload);
-      Get.find<CouponController>().getCouponList();
+      if (!fromModule) {
+        Get.find<NotificationController>().getNotificationList(reload);
+        Get.find<CouponController>().getCouponList();
+      }
     }
-    Get.find<SplashController>().getModules();
+    if (!fromModule) {
+      Get.find<SplashController>().getModules();
+    }
     if (Get.find<SplashController>().module == null &&
         Get.find<SplashController>().configModel!.module == null) {
       Get.find<BannerController>().getFeaturedBanner();

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:tayer/common/models/response_model.dart';
 import 'package:tayer/features/banner/controllers/banner_controller.dart';
 import 'package:tayer/features/home/controllers/home_controller.dart';
@@ -211,12 +213,10 @@ class SplashController extends GetxController implements GetxService {
   void switchModule(int index, bool fromPhone) async {
     if (_module == null || _module!.id != _moduleList![index].id) {
       await Get.find<SplashController>().setModule(_moduleList![index]);
-      Get.find<CartController>().getCartDataOnline();
       if (AuthHelper.isLoggedIn()) {
-        Get.find<HomeController>().getCashBackOfferList();
         await _showInterestPage();
       }
-      HomeScreen.loadData(true, fromModule: true);
+      unawaited(HomeScreen.loadData(true, fromModule: true));
     }
   }
 
