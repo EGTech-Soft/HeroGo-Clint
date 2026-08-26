@@ -46,11 +46,41 @@ import 'package:get/get.dart';
 import 'package:tayer/features/home/widgets/module_view.dart';
 import 'package:tayer/features/parcel/screens/parcel_category_screen.dart';
 import 'package:tayer/features/cart/controllers/cart_controller.dart';
+import 'package:tayer/api/api_client.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  static Future<void> loadData(bool reload, {bool fromModule = false}) async {
+  static Future<void>? _inFlightLoad;
+  static String? _inFlightKey;
+
+  static Future<void> loadData(bool reload, {bool fromModule = false}) {
+    final address = AddressHelper.getUserAddressFromSharedPref();
+    final String key = [
+      Get.find<SplashController>().module?.id ?? 0,
+      address?.zoneIds?.join(',') ?? '',
+      address?.latitude ?? '',
+      address?.longitude ?? '',
+    ].join('|');
+    if (_inFlightLoad != null && _inFlightKey == key) {
+      return _inFlightLoad!;
+    }
+
+    final Future<void> load = _loadDataInternal(reload, fromModule: fromModule);
+    _inFlightKey = key;
+    _inFlightLoad = load;
+    return load.whenComplete(() {
+      if (identical(_inFlightLoad, load)) {
+        _inFlightLoad = null;
+        _inFlightKey = null;
+      }
+    });
+  }
+
+  static Future<void> _loadDataInternal(
+    bool reload, {
+    bool fromModule = false,
+  }) async {
     // Zone, profile, notification and module metadata do not change when the
     // user switches between business modules. Reloading them on every tap was
     // producing duplicate HTTPS requests and keeping the whole page in a
@@ -69,31 +99,74 @@ class HomeScreen extends StatefulWidget {
             .moduleConfig!
             .module!
             .isParcel!) {
-      Get.find<BannerController>().getBannerList(reload);
+      // One snapshot request primes the exact local endpoint caches used by
+      // the existing controllers. On repeat opens this completes from local
+      // storage, so the first useful frame does not wait for the network.
+      // Give the aggregate endpoint one short chance to seed all caches. A
+      // slow or older server must never hold the first frame hostage.
+      await Get.find<ApiClient>().preloadHomeSnapshot().timeout(
+        const Duration(milliseconds: 900),
+        onTimeout: () => false,
+      );
+
+      // Above-the-fold content is the only work allowed on the critical path.
+      await Future.wait<void>([
+        Get.find<BannerController>().getBannerList(reload),
+        Get.find<BannerController>().getPromotionalBannerList(reload),
+        Get.find<ItemController>().getDiscountedItemList(reload, false, 'all'),
+        Get.find<CategoryController>().getCategoryList(reload),
+        Get.find<StoreController>().getPopularStoreList(reload, 'all', false),
+      ]);
+
       if (Get.find<SplashController>().module!.moduleType.toString() ==
           AppConstants.grocery) {
-        Get.find<FlashSaleController>().getFlashSale(reload, false);
+        unawaited(Get.find<FlashSaleController>().getFlashSale(reload, false));
       }
       if (Get.find<SplashController>().module!.moduleType.toString() ==
           AppConstants.ecommerce) {
-        Get.find<ItemController>().getFeaturedCategoriesItemList(false, false);
-        Get.find<FlashSaleController>().getFlashSale(reload, false);
-        Get.find<BrandsController>().getBrandList();
+        unawaited(
+          Get.find<ItemController>().getFeaturedCategoriesItemList(
+            false,
+            false,
+          ),
+        );
+        unawaited(Get.find<FlashSaleController>().getFlashSale(reload, false));
+        unawaited(Get.find<BrandsController>().getBrandList());
       }
-      Get.find<BannerController>().getPromotionalBannerList(reload);
-      Get.find<ItemController>().getDiscountedItemList(reload, false, 'all');
-      Get.find<CategoryController>().getCategoryList(reload);
-      Get.find<StoreController>().getPopularStoreList(reload, 'all', false);
-      Get.find<CampaignController>().getBasicCampaignList(reload);
-      Get.find<CampaignController>().getItemCampaignList(reload);
-      Get.find<ItemController>().getPopularItemList(reload, 'all', false);
-      Get.find<StoreController>().getLatestStoreList(reload, 'all', false);
-      Get.find<StoreController>().getTopOfferStoreList(reload, false);
-      Get.find<ItemController>().getReviewedItemList(reload, 'all', false);
-      Get.find<ItemController>().getRecommendedItemList(reload, 'all', false);
-      Get.find<StoreController>().getStoreList(1, reload);
-      Get.find<StoreController>().getRecommendedStoreList();
-      Get.find<AdvertisementController>().getAdvertisementList();
+
+      // Everything below the first viewport is deliberately loaded in small
+      // batches after the first frame. This prevents the previous 15-request
+      // burst from saturating PHP/MySQL on a one-core server.
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      await _runBatch([
+        () => Get.find<CampaignController>().getBasicCampaignList(reload),
+        () => Get.find<CampaignController>().getItemCampaignList(reload),
+        () =>
+            Get.find<ItemController>().getPopularItemList(reload, 'all', false),
+      ]);
+      await _runBatch([
+        () => Get.find<StoreController>().getLatestStoreList(
+          reload,
+          'all',
+          false,
+        ),
+        () => Get.find<StoreController>().getTopOfferStoreList(reload, false),
+        () => Get.find<ItemController>().getReviewedItemList(
+          reload,
+          'all',
+          false,
+        ),
+      ]);
+      await _runBatch([
+        () => Get.find<ItemController>().getRecommendedItemList(
+          reload,
+          'all',
+          false,
+        ),
+        () => Get.find<StoreController>().getStoreList(1, reload),
+        () => Get.find<StoreController>().getRecommendedStoreList(),
+      ]);
+      unawaited(Get.find<AdvertisementController>().getAdvertisementList());
     }
     if (AuthHelper.isLoggedIn()) {
       Get.find<StoreController>().getVisitAgainStoreList(
@@ -136,6 +209,12 @@ class HomeScreen extends StatefulWidget {
         );
       }
     }
+  }
+
+  static Future<void> _runBatch(
+    List<Future<void> Function()> operations,
+  ) async {
+    await Future.wait<void>(operations.map((operation) => operation()));
   }
 
   @override

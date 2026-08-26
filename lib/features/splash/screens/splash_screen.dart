@@ -23,6 +23,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class SplashScreenState extends State<SplashScreen> {
+  bool _configFailed = false;
   final GlobalKey<ScaffoldState> _globalKey = GlobalKey();
   StreamSubscription<List<ConnectivityResult>>? _onConnectivityChanged;
 
@@ -76,6 +77,9 @@ class SplashScreenState extends State<SplashScreen> {
   }
 
   void _route() {
+    if (mounted) {
+      setState(() => _configFailed = false);
+    }
     Get.find<SplashController>().getConfigData().then((isSuccess) {
       if (isSuccess) {
         () async {
@@ -94,6 +98,8 @@ class SplashScreenState extends State<SplashScreen> {
             }
           }
         }();
+      } else if (mounted) {
+        setState(() => _configFailed = true);
       }
     });
   }
@@ -148,7 +154,10 @@ class SplashScreenState extends State<SplashScreen> {
     Get.find<AuthController>().updateToken();
     if (AddressHelper.getUserAddressFromSharedPref() != null) {
       if (Get.find<SplashController>().module != null) {
-        await Get.find<FavouriteController>().getFavouriteList();
+        // Favourites are not required to paint the home screen. Waiting for
+        // this authenticated request kept users on the startup screen for a
+        // full network timeout when the API was slow.
+        unawaited(Get.find<FavouriteController>().getFavouriteList());
       }
       Get.offNamed(RouteHelper.getInitialRoute(fromSplash: true));
     } else {
@@ -200,9 +209,78 @@ class SplashScreenState extends State<SplashScreen> {
       body: GetBuilder<SplashController>(
         builder: (splashController) {
           return splashController.hasConnection
-              ? const SizedBox.expand()
+              ? _StartupShell(failed: _configFailed, onRetry: _route)
               : NoInternetScreen(child: SplashScreen(body: widget.body));
         },
+      ),
+    );
+  }
+}
+
+class _StartupShell extends StatelessWidget {
+  final bool failed;
+  final VoidCallback onRetry;
+
+  const _StartupShell({required this.failed, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    final Color placeholder = Theme.of(
+      context,
+    ).disabledColor.withValues(alpha: 0.12);
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        child: failed
+            ? Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'connection_to_api_server_failed'.tr,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(onPressed: onRetry, child: Text('retry'.tr)),
+                  ],
+                ),
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    height: 18,
+                    width: 190,
+                    decoration: BoxDecoration(
+                      color: placeholder,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  Container(
+                    height: 150,
+                    decoration: BoxDecoration(
+                      color: placeholder,
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: List.generate(
+                      5,
+                      (_) => Container(
+                        width: 54,
+                        height: 54,
+                        decoration: BoxDecoration(
+                          color: placeholder,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
       ),
     );
   }

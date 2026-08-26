@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -429,13 +431,18 @@ class LocationController extends GetxController implements GetxService {
     await AddressHelper.saveUserAddressInSharedPref(address);
     if (AuthHelper.isLoggedIn()) {
       if (Get.find<SplashController>().module != null) {
-        await Get.find<FavouriteController>().getFavouriteList();
+        // Do not block location navigation on a secondary authenticated list.
+        // The destination can render from its public cache immediately while
+        // favourites refresh in the background.
+        unawaited(Get.find<FavouriteController>().getFavouriteList());
       } else {
-        Get.find<SplashController>().getConfigData();
+        unawaited(Get.find<SplashController>().getConfigData());
       }
       Get.find<AuthController>().updateZone();
     }
-    HomeScreen.loadData(true);
+    // The selected coordinates were already validated above. Reusing the
+    // module-change path avoids a second zone/config/profile request burst.
+    unawaited(HomeScreen.loadData(true, fromModule: true));
     Get.find<CheckoutController>().clearPrevData();
 
     if (ResponsiveHelper.isDesktop(Get.context) &&
