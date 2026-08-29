@@ -76,7 +76,9 @@ class AuthService implements AuthServiceInterface{
 
   Future<void> _updateHeaderFunctionality(AuthResponseModel authResponse, {bool alreadyInApp = false}) async {
     if(authResponse.isEmailVerified! && authResponse.isPhoneVerified! && authResponse.isPersonalInfo! && authResponse.token != null && authResponse.isExistUser == null) {
-      authRepositoryInterface.saveUserToken(authResponse.token??'', alreadyInApp: alreadyInApp);
+      // Persist the access token before any authenticated profile/cart request
+      // can be started by the post-login screen.
+      await authRepositoryInterface.saveUserToken(authResponse.token??'', alreadyInApp: alreadyInApp);
       await authRepositoryInterface.updateToken();
       await authRepositoryInterface.clearSharedPrefGuestId();
     }

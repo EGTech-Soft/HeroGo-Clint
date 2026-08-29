@@ -94,6 +94,26 @@ class ApiClient extends GetxService {
     return header;
   }
 
+  /// Returns whether an unauthorized response belongs to the token that is
+  /// still active now. Requests started before a login/logout can finish late;
+  /// such a stale 401 must never destroy the newer session.
+  bool isUnauthorizedForCurrentSession(Response response) {
+    final String? activeToken = token?.trim();
+    String? authorization;
+    for (final MapEntry<String, String> header
+        in response.request?.headers.entries ??
+            const <MapEntry<String, String>>[]) {
+      if (header.key.toLowerCase() == 'authorization') {
+        authorization = header.value;
+        break;
+      }
+    }
+    if (activeToken == null || activeToken.isEmpty || authorization == null) {
+      return false;
+    }
+    return authorization.trim() == 'Bearer $activeToken';
+  }
+
   Future<Response> getData(
     String uri, {
     Map<String, dynamic>? query,
@@ -508,12 +528,18 @@ class ApiClient extends GetxService {
         response0 = Response(
           statusCode: response0.statusCode,
           body: response0.body,
+          bodyString: response0.bodyString,
+          request: response0.request,
+          headers: response0.headers,
           statusText: errorResponse.errors![0].message,
         );
       } else if (response0.body.toString().startsWith('{message')) {
         response0 = Response(
           statusCode: response0.statusCode,
           body: response0.body,
+          bodyString: response0.bodyString,
+          request: response0.request,
+          headers: response0.headers,
           statusText: response0.body['message'],
         );
       }

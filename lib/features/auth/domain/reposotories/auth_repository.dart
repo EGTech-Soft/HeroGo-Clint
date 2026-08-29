@@ -330,13 +330,10 @@ class AuthRepository implements AuthRepositoryInterface {
         }, handleError: false);
       }
     }
-    sharedPreferences.remove(AppConstants.token);
-    sharedPreferences.remove(AppConstants.guestId);
-    sharedPreferences.setStringList(AppConstants.cartList, []);
-    // sharedPreferences.remove(AppConstants.userAddress);
     apiClient.token = null;
-    // apiClient.updateHeader(null, null, null, null, null, null, null);
-    await guestLogin();
+
+    // Remove the rejected bearer token before starting guest login. Keeping it
+    // in _mainHeaders allowed more 401 responses to race with a new login.
     if (sharedPreferences.getString(AppConstants.userAddress) != null) {
       AddressModel? addressModel = AddressModel.fromJson(
         jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!),
@@ -350,6 +347,28 @@ class AuthRepository implements AuthRepositoryInterface {
         addressModel.latitude,
         addressModel.longitude,
       );
+    } else {
+      apiClient.updateHeader(
+        null,
+        null,
+        null,
+        sharedPreferences.getString(AppConstants.languageCode),
+        ModuleHelper.getModule()?.id,
+        null,
+        null,
+      );
+    }
+
+    await Future.wait([
+      sharedPreferences.remove(AppConstants.token),
+      sharedPreferences.remove(AppConstants.guestId),
+      sharedPreferences.setStringList(AppConstants.cartList, []),
+    ]);
+
+    // If a new login completed while the old session was being cleared, do not
+    // create a guest identity on top of it.
+    if (apiClient.token == null || apiClient.token!.trim().isEmpty) {
+      await guestLogin();
     }
     return true;
   }
