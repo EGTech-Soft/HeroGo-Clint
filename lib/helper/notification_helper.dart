@@ -18,8 +18,15 @@ import 'package:path_provider/path_provider.dart';
 import 'package:http/http.dart' as http;
 import 'package:tayer/features/dashboard/screens/dashboard_screen.dart';
 import 'package:tayer/features/notification/widgets/notifiation_popup_dialog_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class NotificationHelper {
+  static const String _handledNotificationsKey =
+      'handled_remote_notification_ids_v1';
+  static const Duration _duplicateRetention = Duration(days: 7);
+  static const int _maxHandledNotifications = 100;
+  static final Set<String> _notificationsBeingHandled = <String>{};
+
   static Future<void> initialize(
     FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin,
   ) async {
@@ -87,7 +94,14 @@ class NotificationHelper {
       },
     );
 
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
+      if (await _isDuplicateNotification(message)) {
+        if (kDebugMode) {
+          print('Duplicate notification ignored: ${_notificationKey(message)}');
+        }
+        return;
+      }
+
       if (kDebugMode) {
         print("onMessage: ${message.data['type']}/${message.data}");
       }
@@ -267,6 +281,92 @@ class NotificationHelper {
         );
       }
     }
+  }
+
+  static Future<bool> _isDuplicateNotification(RemoteMessage message) async {
+    final String? key = _notificationKey(message);
+    if (key == null || key.isEmpty) {
+      return false;
+    }
+
+    if (!_notificationsBeingHandled.add(key)) {
+      return true;
+    }
+
+    try {
+      final SharedPreferences preferences = Get.find<SharedPreferences>();
+      final DateTime now = DateTime.now().toUtc();
+      final Map<String, dynamic> stored = _readHandledNotifications(
+        preferences.getString(_handledNotificationsKey),
+      );
+
+      stored.removeWhere((String _, dynamic timestamp) {
+        final DateTime? handledAt = DateTime.tryParse(timestamp.toString());
+        return handledAt == null ||
+            now.difference(handledAt) > _duplicateRetention;
+      });
+
+      if (stored.containsKey(key)) {
+        return true;
+      }
+
+      stored[key] = now.toIso8601String();
+      if (stored.length > _maxHandledNotifications) {
+        final List<MapEntry<String, dynamic>> ordered = stored.entries.toList()
+          ..sort(
+            (MapEntry<String, dynamic> a, MapEntry<String, dynamic> b) =>
+                a.value.toString().compareTo(b.value.toString()),
+          );
+        for (final MapEntry<String, dynamic> entry in ordered.take(
+          stored.length - _maxHandledNotifications,
+        )) {
+          stored.remove(entry.key);
+        }
+      }
+
+      await preferences.setString(_handledNotificationsKey, jsonEncode(stored));
+      return false;
+    } catch (_) {
+      // Notification delivery must continue if local persistence is unavailable.
+      return false;
+    } finally {
+      _notificationsBeingHandled.remove(key);
+    }
+  }
+
+  static Map<String, dynamic> _readHandledNotifications(String? raw) {
+    if (raw == null || raw.isEmpty) {
+      return <String, dynamic>{};
+    }
+
+    try {
+      final dynamic decoded = jsonDecode(raw);
+      return decoded is Map<String, dynamic>
+          ? Map<String, dynamic>.from(decoded)
+          : <String, dynamic>{};
+    } catch (_) {
+      return <String, dynamic>{};
+    }
+  }
+
+  static String? _notificationKey(RemoteMessage message) {
+    final String serverId = message.data['notification_id']?.toString() ?? '';
+    if (serverId.isNotEmpty) {
+      return 'server:$serverId';
+    }
+
+    final String type = message.data['type']?.toString() ?? '';
+    final String orderId = message.data['order_id']?.toString() ?? '';
+    if (type == 'order_status' && orderId.isNotEmpty) {
+      final String statusOrBody =
+          message.data['order_status']?.toString().isNotEmpty == true
+          ? message.data['order_status'].toString()
+          : message.data['body']?.toString() ?? '';
+      return 'legacy-order:$orderId:$statusOrBody';
+    }
+
+    final String firebaseMessageId = message.messageId ?? '';
+    return firebaseMessageId.isEmpty ? null : 'firebase:$firebaseMessageId';
   }
 
   static Future<void> showTextNotification(
