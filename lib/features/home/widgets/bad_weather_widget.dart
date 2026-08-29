@@ -1,64 +1,76 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:tayer/features/location/controllers/location_controller.dart';
 import 'package:tayer/features/location/domain/models/zone_response_model.dart';
 import 'package:tayer/helper/address_helper.dart';
 import 'package:tayer/helper/responsive_helper.dart';
 import 'package:tayer/util/dimensions.dart';
 import 'package:tayer/util/images.dart';
 import 'package:tayer/util/styles.dart';
-class BadWeatherWidget extends StatefulWidget {
+
+class BadWeatherWidget extends StatelessWidget {
   final bool inParcel;
   const BadWeatherWidget({super.key, this.inParcel = false});
 
   @override
-  State<BadWeatherWidget> createState() => _BadWeatherWidgetState();
-}
-
-class _BadWeatherWidgetState extends State<BadWeatherWidget> {
-  bool _showAlert = true;
-  String? _message;
-  @override
-  void initState() {
-    super.initState();
-
-    ZoneData? zoneData;
-    for (var data in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
-      if(data.id == AddressHelper.getUserAddressFromSharedPref()!.zoneId){
-        if(data.increaseDeliveryFeeStatus == 1 && data.increaseDeliveryFeeMessage != null){
-          zoneData = data;
-        }
-      }
-    }
-
-    if(zoneData != null){
-      _showAlert = zoneData.increaseDeliveryFeeStatus == 1;
-      _message = zoneData.increaseDeliveryFeeMessage;
-    }else{
-      _showAlert = false;
-    }
-
-  }
-
-  @override
   Widget build(BuildContext context) {
+    return GetBuilder<LocationController>(
+      builder: (_) {
+        final address = AddressHelper.getUserAddressFromSharedPref();
+        final List<ZoneData> zones = address?.zoneData ?? const <ZoneData>[];
+        final int? selectedZoneId = address?.zoneId;
 
-    return _showAlert && _message != null && _message!.isNotEmpty ? Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-        color: Theme.of(context).primaryColor.withOpacity(0.7),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
-      margin: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0 : widget.inParcel ? 0 : Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
-      child: Row(
-        children: [
-          Image.asset(Images.weather, height: 50, width: 50),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
+        ZoneData? selectedZone;
+        for (final ZoneData zone in zones) {
+          if (zone.id == selectedZoneId) {
+            selectedZone = zone;
+            break;
+          }
+        }
 
-          Expanded(child: Text(
-              _message!,
-              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.white),
-          )),
-        ],
-      ),
-    ) : const SizedBox();
+        final String message =
+            selectedZone?.increaseDeliveryFeeMessage?.trim() ?? '';
+        final bool showAlert =
+            selectedZone?.increaseDeliveryFeeStatus == 1 && message.isNotEmpty;
+
+        if (!showAlert) {
+          return const SizedBox.shrink();
+        }
+
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            color: Theme.of(context).primaryColor.withValues(alpha: 0.7),
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: Dimensions.paddingSizeDefault,
+            vertical: Dimensions.paddingSizeSmall,
+          ),
+          margin: EdgeInsets.symmetric(
+            horizontal: ResponsiveHelper.isDesktop(context)
+                ? 0
+                : inParcel
+                ? 0
+                : Dimensions.paddingSizeDefault,
+            vertical: Dimensions.paddingSizeLarge,
+          ),
+          child: Row(
+            children: [
+              Image.asset(Images.weather, height: 50, width: 50),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
+              Expanded(
+                child: Text(
+                  message,
+                  style: robotoMedium.copyWith(
+                    fontSize: Dimensions.fontSizeDefault,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }

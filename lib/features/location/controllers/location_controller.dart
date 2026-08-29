@@ -233,9 +233,12 @@ class LocationController extends GetxController implements GetxService {
     _inZone = responseModel.isSuccess;
     _zoneID = responseModel.zoneIds.isNotEmpty ? responseModel.zoneIds[0] : 0;
     if (updateInAddress && responseModel.isSuccess) {
-      AddressModel address = AddressHelper.getUserAddressFromSharedPref()!;
-      address.zoneData = responseModel.zoneData;
-      AddressHelper.saveUserAddressInSharedPref(address);
+      final AddressModel? address =
+          AddressHelper.getUserAddressFromSharedPref();
+      if (address != null) {
+        address.zoneData = List<ZoneData>.from(responseModel.zoneData);
+        await AddressHelper.saveUserAddressInSharedPref(address);
+      }
     }
     if (markerLoad) {
       _loading = false;
@@ -246,28 +249,49 @@ class LocationController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<void> syncZoneData() async {
-    ZoneResponseModel response = await getZone(
-      AddressHelper.getUserAddressFromSharedPref()!.latitude,
-      AddressHelper.getUserAddressFromSharedPref()!.longitude,
-      false,
-      updateInAddress: true,
-    );
-    if (response.zoneIds.isEmpty) {
-      await AddressHelper.saveUserAddressInSharedPref(AddressModel());
-      Get.toNamed(RouteHelper.getAccessLocationRoute(RouteHelper.splash));
-    } else {
-      AddressModel address = AddressHelper.getUserAddressFromSharedPref()!;
-      address.zoneId = response.zoneIds[0];
-      address.zoneIds = [];
-      address.zoneIds!.addAll(response.zoneIds);
-      address.zoneData = [];
-      address.zoneData!.addAll(response.zoneData);
-      address.areaIds = [];
-      address.areaIds!.addAll(response.areaIds);
-      await AddressHelper.saveUserAddressInSharedPref(address);
+  Future<void> syncZoneData({bool redirectIfUnavailable = true}) async {
+    final AddressModel? address = AddressHelper.getUserAddressFromSharedPref();
+    final String latitude = address?.latitude?.trim() ?? '';
+    final String longitude = address?.longitude?.trim() ?? '';
+    if (address == null || latitude.isEmpty || longitude.isEmpty) {
+      return;
     }
-    update();
+
+    try {
+      // This request deliberately bypasses getZone(): synchronising cached
+      // zone metadata must not switch on a page-level loading state while the
+      // cached home screen is already visible.
+      final ZoneResponseModel response = await locationServiceInterface.getZone(
+        latitude,
+        longitude,
+        handleError: false,
+      );
+
+      // A temporary network/API failure must never delete a valid cached
+      // address or push the customer away from the home screen.
+      if (!response.isSuccess) {
+        return;
+      }
+
+      if (response.zoneIds.isEmpty) {
+        if (redirectIfUnavailable) {
+          await AddressHelper.saveUserAddressInSharedPref(AddressModel());
+          Get.toNamed(RouteHelper.getAccessLocationRoute(RouteHelper.splash));
+        }
+        return;
+      }
+
+      address.zoneId = response.zoneIds.first;
+      address.zoneIds = List<int>.from(response.zoneIds);
+      address.zoneData = List<ZoneData>.from(response.zoneData);
+      address.areaIds = List<int>.from(response.areaIds);
+      await AddressHelper.saveUserAddressInSharedPref(address);
+      update();
+    } catch (error, stackTrace) {
+      if (kDebugMode) {
+        debugPrint('Background zone sync failed: $error\n$stackTrace');
+      }
+    }
   }
 
   void updatePosition(CameraPosition? position, bool fromAddress) async {
@@ -407,7 +431,7 @@ class LocationController extends GetxController implements GetxService {
           },
         ),
         barrierDismissible: false,
-        barrierColor: Colors.black.withOpacity(0.7),
+        barrierColor: Colors.black.withValues(alpha: 0.7),
       );
     } else {
       _saveDataAndFirebaseConfig(
@@ -438,7 +462,7 @@ class LocationController extends GetxController implements GetxService {
       } else {
         unawaited(Get.find<SplashController>().getConfigData());
       }
-      Get.find<AuthController>().updateZone();
+      unawaited(Get.find<AuthController>().updateZone());
     }
     // The selected coordinates were already validated above. Reusing the
     // module-change path avoids a second zone/config/profile request burst.

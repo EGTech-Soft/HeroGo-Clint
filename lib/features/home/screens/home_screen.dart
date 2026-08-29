@@ -86,7 +86,11 @@ class HomeScreen extends StatefulWidget {
     // producing duplicate HTTPS requests and keeping the whole page in a
     // loading state for several seconds.
     if (!fromModule) {
-      unawaited(Get.find<LocationController>().syncZoneData());
+      unawaited(
+        Get.find<LocationController>().syncZoneData(
+          redirectIfUnavailable: false,
+        ),
+      );
       unawaited(Get.find<CartController>().getCartDataOnline());
       if (AuthHelper.isLoggedIn()) {
         unawaited(Get.find<ProfileController>().getUserInfo());
@@ -564,6 +568,25 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     ),
                                                     child: GetBuilder<LocationController>(
                                                       builder: (locationController) {
+                                                        final savedAddress =
+                                                            AddressHelper.getUserAddressFromSharedPref();
+                                                        final String
+                                                        addressType =
+                                                            savedAddress
+                                                                ?.addressType
+                                                                ?.trim() ??
+                                                            '';
+                                                        final String
+                                                        addressText =
+                                                            savedAddress
+                                                                ?.address
+                                                                ?.trim() ??
+                                                            '';
+                                                        final String areaName =
+                                                            savedAddress
+                                                                ?.areaName
+                                                                ?.trim() ??
+                                                            '';
                                                         return Column(
                                                           crossAxisAlignment:
                                                               CrossAxisAlignment
@@ -571,9 +594,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           children: [
                                                             Text(
                                                               AuthHelper.isLoggedIn()
-                                                                  ? AddressHelper.getUserAddressFromSharedPref()!
-                                                                        .addressType!
-                                                                        .tr
+                                                                  ? (addressType
+                                                                            .isNotEmpty
+                                                                        ? addressType
+                                                                              .tr
+                                                                        : 'your_location'
+                                                                              .tr)
                                                                   : 'your_location'
                                                                         .tr,
                                                               style: robotoMedium.copyWith(
@@ -597,8 +623,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                                               children: [
                                                                 Flexible(
                                                                   child: Text(
-                                                                    AddressHelper.getUserAddressFromSharedPref()!
-                                                                        .address!,
+                                                                    addressText
+                                                                            .isNotEmpty
+                                                                        ? addressText
+                                                                        : areaName
+                                                                              .isNotEmpty
+                                                                        ? areaName
+                                                                        : 'your_location'
+                                                                              .tr,
                                                                     style: robotoRegular.copyWith(
                                                                       color: Theme.of(
                                                                         context,
@@ -733,8 +765,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           color:
                                                               Theme.of(context)
                                                                   .primaryColor
-                                                                  .withOpacity(
-                                                                    0.2,
+                                                                  .withValues(
+                                                                    alpha: 0.2,
                                                                   ),
                                                           width: 1,
                                                         ),

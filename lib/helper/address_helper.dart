@@ -8,32 +8,41 @@ import 'package:tayer/features/address/domain/models/address_model.dart';
 import 'package:tayer/util/app_constants.dart';
 
 class AddressHelper {
-
   static Future<bool> saveUserAddressInSharedPref(AddressModel address) async {
     SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
     String userAddress = jsonEncode(address.toJson());
     Get.find<ApiClient>().updateHeader(
       sharedPreferences.getString(AppConstants.token),
-      address.zoneIds,[],
+      address.zoneIds,
+      [],
       sharedPreferences.getString(AppConstants.languageCode),
       Get.find<SplashController>().module?.id,
       address.latitude,
       address.longitude,
     );
-    return await sharedPreferences.setString(AppConstants.userAddress, userAddress);
+    return await sharedPreferences.setString(
+      AppConstants.userAddress,
+      userAddress,
+    );
   }
 
   static AddressModel? getUserAddressFromSharedPref() {
     SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
-    AddressModel? addressModel;
+    final String? storedAddress = sharedPreferences.getString(
+      AppConstants.userAddress,
+    );
+    if (storedAddress == null || storedAddress.isEmpty) {
+      return null;
+    }
+
     try {
-      addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
-    }catch(e) {
-      if(!GetPlatform.isWeb) {
+      return AddressModel.fromJson(jsonDecode(storedAddress));
+    } catch (e) {
+      if (!GetPlatform.isWeb) {
         debugPrint('Address Catch exception : $e');
       }
+      return null;
     }
-    return addressModel;
   }
 
   static bool clearAddressFromSharedPref() {
@@ -41,5 +50,4 @@ class AddressHelper {
     sharedPreferences.remove(AppConstants.userAddress);
     return true;
   }
-
 }

@@ -235,33 +235,30 @@ class _MyAppState extends State<MyApp> {
 void handleError() {
   FlutterError.onError = (FlutterErrorDetails details) {
     if (kDebugMode) {
-      print("Caught an error in a widget: ${details.exceptionAsString()}");
+      FlutterError.presentError(details);
+      return;
     }
-    FlutterError.presentError(details);
-  };
-
-  ErrorWidget.builder = (FlutterErrorDetails details) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.error_outline_outlined, color: Colors.red, size: 34),
-          const SizedBox(height: 10),
-
-          const Text(
-            'Oops! Something went wrong.',
-            style: TextStyle(fontWeight: FontWeight.bold),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 10),
-
-          Text(
-            '${details.exception}',
-            style: const TextStyle(color: Colors.red),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
+    unawaited(
+      FirebaseCrashlytics.instance
+          .recordFlutterError(details)
+          .catchError((Object _) {}),
     );
   };
+
+  ErrorWidget.builder = (_) => const _SafeContentPlaceholder();
+}
+
+class _SafeContentPlaceholder extends StatelessWidget {
+  const _SafeContentPlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minHeight: 72),
+      decoration: BoxDecoration(
+        color: Theme.of(context).disabledColor.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(10),
+      ),
+    );
+  }
 }
