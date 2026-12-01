@@ -523,17 +523,19 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
         _tabController!.animateTo(0);
       }
     } else {
-      final bool pickupConfirmed = await _confirmLocation(
-        locationName: parcelController.pickupAddress!.address ?? '',
-        isPickup: true,
-      );
-      if (!pickupConfirmed) {
-        _tabController!.animateTo(0);
-        return;
-      }
+      // final bool pickupConfirmed = await _confirmLocation(
+      //   locationName: parcelController.pickupAddress!.address ?? '',
+      //   isPickup: true,
+      // );
+      // if (!pickupConfirmed) {
+      //   _tabController!.animateTo(0);
+      //   return;
+      // }
       final bool deliveryConfirmed = await _confirmLocation(
-        locationName: parcelController.destinationAddress!.address ?? '',
-        isPickup: false,
+        locationName: parcelController.pickupAddress!.address ?? '',
+        locationName2: parcelController.destinationAddress!.address ?? '',
+
+        // isPickup: false,
       );
       if (!deliveryConfirmed) {
         _tabController!.animateTo(0);
@@ -545,28 +547,36 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
 
   Future<bool> _confirmLocation({
     required String locationName,
-    required bool isPickup,
+    required String locationName2,
   }) async {
     bool confirmed = false;
 
     await Get.dialog(
       AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        title: Text(
-          isPickup
-              ? 'confirm_pickup_location'.tr
-              : 'confirm_delivery_location'.tr,
-          style: robotoBold,
-          textAlign: TextAlign.start,
-        ),
+        // title: Text(
+        //   'confirm_pickup_location'.tr + 'confirm_delivery_location'.tr,
+        //   style: robotoBold,
+        //   textAlign: TextAlign.start,
+        // ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Text('pickup_location_confirmation_desc'.tr, style: robotoRegular),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            Row(
+              children: [
+                const Icon(Icons.location_on, size: 18),
+                const SizedBox(width: 6),
+                Expanded(child: Text(locationName, style: robotoMedium)),
+              ],
+            ),
+            const SizedBox(height: 10),
+            // --------------------------------
             Text(
-              isPickup
-                  ? 'pickup_location_confirmation_desc'.tr
-                  : 'delivery_location_confirmation_desc'.tr,
+              'delivery_location_confirmation_desc'.tr,
               style: robotoRegular,
             ),
             const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -575,7 +585,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
               children: [
                 const Icon(Icons.location_on, size: 18),
                 const SizedBox(width: 6),
-                Expanded(child: Text(locationName, style: robotoMedium)),
+                Expanded(child: Text(locationName2, style: robotoMedium)),
               ],
             ),
           ],
@@ -586,7 +596,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen>
               confirmed = false;
               Get.back();
             },
-            child: Text('edit'.tr),
+            child: Text('cancel'.tr),
           ),
           ElevatedButton(
             onPressed: () {
