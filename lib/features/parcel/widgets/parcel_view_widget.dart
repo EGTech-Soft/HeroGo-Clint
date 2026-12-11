@@ -648,32 +648,28 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                               padding: EdgeInsets.all(sectionPadding),
                               child: Column(
                                 children: [
-                                  CustomTextField(
-                                    titleText: areaNameTitle,
-                                    labelText: areaNameLabel,
-                                    inputType: TextInputType.text,
-                                    focusNode: areaNameNode,
-                                    nextFocus:
-                                        widget.secondaryAreaNameController !=
-                                            null
-                                        ? secondaryAreaNameNode
-                                        : nameNode,
-                                    controller: widget.areaNameController,
-                                  ),
-                                  widget.secondaryAreaNameController != null
-                                      ? SizedBox(height: sectionSpacing)
-                                      : const SizedBox(),
                                   widget.secondaryAreaNameController != null
                                       ? CustomTextField(
                                           titleText: secondaryAreaNameTitle,
                                           labelText: secondaryAreaNameLabel,
                                           inputType: TextInputType.text,
                                           focusNode: secondaryAreaNameNode,
-                                          nextFocus: nameNode,
+                                          nextFocus: areaNameNode,
                                           controller: widget
                                               .secondaryAreaNameController!,
                                         )
                                       : const SizedBox(),
+                                  widget.secondaryAreaNameController != null
+                                      ? SizedBox(height: sectionSpacing)
+                                      : const SizedBox(),
+                                  CustomTextField(
+                                    titleText: areaNameTitle,
+                                    labelText: areaNameLabel,
+                                    inputType: TextInputType.text,
+                                    focusNode: areaNameNode,
+                                    nextFocus: nameNode,
+                                    controller: widget.areaNameController,
+                                  ),
                                 ],
                               ),
                             )
